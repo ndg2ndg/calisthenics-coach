@@ -39,114 +39,48 @@ li{margin:2px 0}
 .lv b{color:var(--ink);font-weight:600}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .row button{min-height:40px;padding:0 12px;font-size:15px;border-width:1.5px;color:var(--soft)}
+h3.sec{grid-column:1/-1;font:700 clamp(26px,4vw,34px)/1.1 "Avenir Next Condensed","Arial Narrow",system-ui,sans-serif;margin:10px 0 -6px}
+.view{font-size:14px;color:var(--soft);margin:0 0 4px}
 footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--soft);font-size:15px}
 </style>
 </head>
 <body>
 <header><div class="top">
-<div><a class="back" id="bk" href="./">‹ Back to the coach</a><h1 id="t">Exercise animations</h1><p id="s">Each figure loops one slow, controlled rep. The orange line names the part of the move you are in. The darker limbs are the near side.</p></div>
+<div><a class="back" id="bk" href="./">‹ Back to the coach</a><h1 id="t">Exercise animations</h1><p id="s">Every move in the plan, from warm-up to cool-down. Each figure loops one slow, controlled rep. The orange line names the part of the move you are in. The darker limbs are the near side.</p></div>
 <div class="ctl"><button id="en" aria-pressed="true">English</button><button id="gr" aria-pressed="false">Ελληνικά</button></div>
 </div></header>
 <main id="m"></main>
 <footer id="f">Simple stick figures to show the movement and timing; they are not medical advice. Stop for chest pain, dizziness or a racing heartbeat, as the plan says.</footer>
+<script src="moves.js"></script>
 <script>
 {
-const L={T:38,TH:26,SH:26,UA:19,FA:19};
+const MV=window.CCMoves;
 const txt={
-en:{t:'Exercise animations',s:'Each figure loops one slow, controlled rep. The orange line names the part of the move you are in. The darker limbs are the near side.',f:'Simple stick figures to show the movement and timing; they are not medical advice. Stop for chest pain, dizziness or a racing heartbeat, as the plan says.',pause:'Pause',play:'Play',easier:'Easier',harder:'Harder',bk:'‹ Back to the coach'},
-gr:{t:'Οι ασκήσεις σε κίνηση',s:'Κάθε φιγούρα επαναλαμβάνει μία αργή, ελεγχόμενη επανάληψη. Η πορτοκαλί γραμμή λέει σε ποιο σημείο της κίνησης είστε. Τα σκούρα άκρα είναι η κοντινή πλευρά.',f:'Απλές φιγούρες για να φαίνεται η κίνηση και ο ρυθμός· δεν είναι ιατρική συμβουλή. Σταματήστε αν νιώσετε πόνο στο στήθος, ζάλη ή γρήγορο χτύπο της καρδιάς, όπως λέει το πρόγραμμα.',pause:'Παύση',play:'Αναπαραγωγή',easier:'Ευκολότερη',harder:'Δυσκολότερη',bk:'‹ Πίσω στον προπονητή'}
+en:{t:'Exercise animations',s:'Every move in the plan, from warm-up to cool-down. Each figure loops one slow, controlled rep. The orange line names the part of the move you are in. The darker limbs are the near side.',f:'Simple stick figures to show the movement and timing; they are not medical advice. Stop for chest pain, dizziness or a racing heartbeat, as the plan says.',pause:'Pause',play:'Play',easier:'Easier',harder:'Harder',bk:'‹ Back to the coach',warm:'Warm-up, about 6 minutes',main:'The workout',cool:'Cool-down, about 5 minutes'},
+gr:{t:'Οι ασκήσεις σε κίνηση',s:'Όλες οι κινήσεις του προγράμματος, από την προθέρμανση ως την αποθεραπεία. Κάθε φιγούρα επαναλαμβάνει μία αργή, ελεγχόμενη επανάληψη. Η πορτοκαλί γραμμή λέει σε ποιο σημείο της κίνησης είστε. Τα σκούρα άκρα είναι η κοντινή πλευρά.',f:'Απλές φιγούρες για να φαίνεται η κίνηση και ο ρυθμός· δεν είναι ιατρική συμβουλή. Σταματήστε αν νιώσετε πόνο στο στήθος, ζάλη ή γρήγορο χτύπο της καρδιάς, όπως λέει το πρόγραμμα.',pause:'Παύση',play:'Αναπαραγωγή',easier:'Ευκολότερη',harder:'Δυσκολότερη',bk:'‹ Πίσω στον προπονητή',warm:'Προθέρμανση, περίπου 6 λεπτά',main:'Η προπόνηση',cool:'Αποθεραπεία, περίπου 5 λεπτά'}
 };
-const X=[
-{id:'pushup',en:{n:'Push-up',a:'Κάμψεις',c:['Body straight from head to heels','Elbows angled back about 45 degrees','Lower in 2 seconds, push up in 1'],e:'hands on a wall or counter, or from the knees',h:'pause 2 seconds just above the floor'},
- gr:{n:'Κάμψεις',a:'Push-up',c:['Σώμα ίσιο από το κεφάλι ως τις φτέρνες','Αγκώνες προς τα πίσω, περίπου 45 μοίρες','Κατεβείτε σε 2 δευτερόλεπτα, ανεβείτε σε 1'],e:'χέρια σε τοίχο ή πάγκο, ή από τα γόνατα',h:'παύση 2 δευτερολέπτων λίγο πάνω από το πάτωμα'},
- k:[{hip:[87.1,98],t:-25,kb:1,f1:[40,120],f2:[40.5,120],w1:[122,120],w2:[124,120],d:700,p:['Top: body straight','Πάνω: σώμα ίσιο']},
-    {hip:[91.7,114.2],t:-6.4,kb:1,f1:[40,120],f2:[40.5,120],w1:[122,120],w2:[124,120],d:2000,p:['Lower slowly','Κατεβείτε αργά']},
-    {hip:[91.7,114.2],t:-6.4,kb:1,f1:[40,120],f2:[40.5,120],w1:[122,120],w2:[124,120],d:300,p:['Chest just above the floor','Στήθος λίγο πάνω από το πάτωμα']},
-    {hip:[87.1,98],t:-25,kb:1,f1:[40,120],f2:[40.5,120],w1:[122,120],w2:[124,120],d:1000,p:['Push up','Σπρώξτε πάνω']}]},
-{id:'squat',chair:1,en:{n:'Squat',a:'Καθίσματα',c:['Weight in the heels, chest up','Knees point the same way as the toes','Touch the chair lightly, then stand'],e:'sit fully on the chair, hands on thighs',h:'3 seconds down, no chair'},
- gr:{n:'Καθίσματα',a:'Squat',c:['Βάρος στις φτέρνες, στήθος ψηλά','Γόνατα στην ίδια κατεύθυνση με τα δάχτυλα','Ακουμπήστε ελαφρά την καρέκλα και σηκωθείτε'],e:'καθίστε κανονικά στην καρέκλα, χέρια στους μηρούς',h:'3 δευτερόλεπτα κάτω, χωρίς καρέκλα'},
- k:[{hip:[100,68],t:-90,f1:[100,120],f2:[103,120],w1:[101,68],w2:[103,68],d:700,p:['Stand tall','Όρθιοι']},
-    {hip:[86,99],t:-60,f1:[100,120],f2:[103,120],w1:[143,66],w2:[145,66],d:2000,p:['Hips back and down','Λεκάνη πίσω και κάτω']},
-    {hip:[86,99],t:-60,f1:[100,120],f2:[103,120],w1:[143,66],w2:[145,66],d:300,p:['Touch the chair','Ακουμπήστε την καρέκλα']},
-    {hip:[100,68],t:-90,f1:[100,120],f2:[103,120],w1:[101,68],w2:[103,68],d:1100,p:['Stand up through the heels','Σηκωθείτε από τις φτέρνες']}]},
-{id:'lunge',en:{n:'Rear lunge',a:'Πίσω προβολή',c:['Step back, front knee stays over the ankle','Torso tall, hands on hips','Back knee stops just above the floor'],e:'hold a chair or wall, short step',h:'pause 2 seconds at the bottom'},
- gr:{n:'Πίσω προβολή',a:'Rear lunge',c:['Βήμα πίσω, το μπροστινό γόνατο πάνω από τον αστράγαλο','Κορμός όρθιος, χέρια στη μέση','Το πίσω γόνατο σταματά λίγο πριν το πάτωμα'],e:'κρατηθείτε από καρέκλα ή τοίχο, μικρό βήμα',h:'παύση 2 δευτερολέπτων κάτω'},
- k:[{hip:[99,68],t:-90,f1:[98,120],f2:[100,120],w1:[103,66],w2:[101,66],d:700,p:['Stand tall','Όρθιοι']},
-    {hip:[88,78],t:-88,f1:[70,112],f2:[100,120],w1:[92,76],w2:[90,76],d:700,p:['Step back','Βήμα πίσω']},
-    {hip:[74,92],t:-86,f1:[48,120],f2:[100,120],w1:[78,90],w2:[76,90],d:1300,p:['Lower straight down','Κατεβείτε κάθετα']},
-    {hip:[74,92],t:-86,f1:[48,120],f2:[100,120],w1:[78,90],w2:[76,90],d:400,p:['Knee just above the floor','Γόνατο λίγο πάνω από το πάτωμα']},
-    {hip:[88,78],t:-88,f1:[70,112],f2:[100,120],w1:[92,76],w2:[90,76],d:1000,p:['Push up through the front heel','Σπρώξτε από τη μπροστινή φτέρνα']}]},
-{id:'plank',guide:[[38,118],[140,96]],en:{n:'Plank',a:'Σανίδα',c:['Elbows under the shoulders','Straight line from head to heels','Tighten stomach and seat; keep breathing'],e:'forearms on a desk or counter, or from the knees',h:'straight arms, slow shoulder taps'},
- gr:{n:'Σανίδα',a:'Plank',c:['Αγκώνες κάτω από τους ώμους','Ευθεία γραμμή από το κεφάλι ως τις φτέρνες','Σφίξτε κοιλιά και γλουτούς· αναπνέετε κανονικά'],e:'πήχεις σε γραφείο ή πάγκο, ή από τα γόνατα',h:'τεντωμένα χέρια, αργά αγγίγματα στον ώμο'},
- k:[{hip:[90.8,109],t:-12.2,kb:1,f1:[40,120],f2:[40.5,120],w1:[147,120],w2:[149,120],d:1600,p:['Hold: breathe in','Κρατήστε: εισπνοή']},
-    {hip:[90.8,108.4],t:-12.6,kb:1,f1:[40,120],f2:[40.5,120],w1:[147,120],w2:[149,120],d:1600,p:['Hold: breathe out','Κρατήστε: εκπνοή']}]},
-{id:'flutter',en:{n:'Flutter kick',a:'Ψαλιδάκι',c:['On your back, hands under the hips','Small kicks a few inches off the floor','Lower back stays pressed to the floor'],e:'knees bent, march one foot at a time',h:'shoulders lifted off the floor'},
- gr:{n:'Ψαλιδάκι',a:'Flutter kick',c:['Ανάσκελα, χέρια κάτω από τη λεκάνη','Μικρά κτυπήματα λίγο πάνω από το πάτωμα','Η μέση μένει κολλημένη στο πάτωμα'],e:'γόνατα λυγισμένα, ένα πόδι τη φορά',h:'ώμοι σηκωμένοι από το πάτωμα'},
- k:[{hip:[85,113],t:0,f1:[36,102],f2:[36,111],w1:[86,115],w2:[88,115],eb:-1,d:550,p:['Left, right…','Αριστερό, δεξί…']},
-    {hip:[85,113],t:0,f1:[36,111],f2:[36,102],w1:[86,115],w2:[88,115],eb:-1,d:550,p:['Left, right…','Αριστερό, δεξί…']}]},
-{id:'yraise',en:{n:'Prone Y raise',a:'Άρσεις Y μπρούμυτα',c:['Face down, arms forward in a Y shape, thumbs up','Lift the arms, squeeze the shoulder blades','Forehead stays down; don’t arch the neck'],e:'lift the arms only an inch',h:'Y raise, then T raise, as one rep'},
- gr:{n:'Άρσεις Y μπρούμυτα',a:'Prone Y raise',c:['Μπρούμυτα, χέρια μπροστά σε σχήμα Y, αντίχειρες πάνω','Σηκώστε τα χέρια, σφίξτε τις ωμοπλάτες','Το μέτωπο μένει κάτω· μη γέρνετε τον αυχένα πίσω'],e:'σηκώστε τα χέρια μόνο λίγο',h:'άρση Y και μετά άρση T, ως μία επανάληψη'},
- k:[{hip:[80,113],t:0,kb:1,f1:[28,118],f2:[28.5,118.5],w1:[156,117],w2:[158,118],eb:-1,d:700,p:['Arms resting forward','Χέρια μπροστά στο πάτωμα']},
-    {hip:[80,113],t:0,kb:1,f1:[28,118],f2:[28.5,118.5],w1:[154,100],w2:[156,101],eb:-1,d:1000,p:['Lift','Σηκώστε']},
-    {hip:[80,113],t:0,kb:1,f1:[28,118],f2:[28.5,118.5],w1:[154,100],w2:[156,101],eb:-1,d:2000,p:['Hold 2 seconds','Κρατήστε 2 δευτερόλεπτα']},
-    {hip:[80,113],t:0,kb:1,f1:[28,118],f2:[28.5,118.5],w1:[156,117],w2:[158,118],eb:-1,d:1200,p:['Lower slowly','Κατεβάστε αργά']}]}
-];
 let lang='en';
 try{const c=JSON.parse(localStorage.getItem('cc-state')||'null');if(c&&(c.lang==='gr'||c.lang==='en'))lang=c.lang;else if(localStorage.getItem('exlang')==='gr')lang='gr'}catch(e){}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ns='http://www.w3.org/2000/svg';
-const lerp=(a,b,u)=>a+(b-a)*u;
-const ease=u=>0.5-Math.cos(Math.PI*u)/2;
-const dir=a=>[Math.cos(a*Math.PI/180),Math.sin(a*Math.PI/180)];
-function ik(a,b,l1,l2,s){
-  let dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||0.001;
-  const ux=dx/d,uy=dy/d;const dd=Math.min(Math.max(d,Math.abs(l1-l2)+0.01),l1+l2-0.01);
-  const al=(l1*l1-l2*l2+dd*dd)/(2*dd),h=Math.sqrt(Math.max(l1*l1-al*al,0));
-  const j=[a[0]+ux*al-uy*h*s,a[1]+uy*al+ux*h*s];
-  const ex=b[0]-j[0],ey=b[1]-j[1],ed=Math.hypot(ex,ey)||0.001;
-  return [j,[j[0]+ex/ed*l2,j[1]+ey/ed*l2]];
-}
-function pose(p,q,u){
-  const P=k=>[lerp(p[k][0],q[k][0],u),lerp(p[k][1],q[k][1],u)];
-  const hip=P('hip'),t=lerp(p.t,q.t,u),dv=dir(t);
-  const neck=[hip[0]+dv[0]*L.T,hip[1]+dv[1]*L.T],head=[neck[0]+dv[0]*10,neck[1]+dv[1]*10];
-  const kb=q.kb??-1,eb=q.eb??1;
-  return {hip,neck,head,l1:ik(hip,P('f1'),L.TH,L.SH,kb),l2:ik(hip,P('f2'),L.TH,L.SH,kb),a1:ik(neck,P('w1'),L.UA,L.FA,eb),a2:ik(neck,P('w2'),L.UA,L.FA,eb)};
-}
-const pl=(a,b,c)=>`${a[0].toFixed(1)},${a[1].toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)} ${c[0].toFixed(1)},${c[1].toFixed(1)}`;
-const cards=X.map(x=>{
-  const extra=(x.chair?'<g stroke="var(--floor)" stroke-width="3" fill="none" stroke-linecap="round"><line x1="70" y1="100" x2="92" y2="100"/><line x1="72" y1="100" x2="72" y2="120"/><line x1="90" y1="100" x2="90" y2="120"/><line x1="70" y1="100" x2="70" y2="66"/></g>':'')
-   +(x.guide?`<line x1="${x.guide[0][0]}" y1="${x.guide[0][1]}" x2="${x.guide[1][0]}" y2="${x.guide[1][1]}" stroke="var(--acc)" stroke-width="1.2" stroke-dasharray="4 4" opacity=".7"/>`:'');
-  return `<article id="${x.id}"><svg viewBox="0 0 190 128" role="img" aria-labelledby="${x.id}-n"><line x1="6" y1="121.5" x2="184" y2="121.5" stroke="var(--floor)" stroke-width="3" stroke-linecap="round"/>${extra}
-<g fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline class="L2" stroke="var(--far)" stroke-width="5"/><polyline class="A2" stroke="var(--far)" stroke-width="4.5"/><line class="B" stroke="var(--ink)" stroke-width="6"/><polyline class="L1" stroke="var(--ink)" stroke-width="5.5"/><polyline class="A1" stroke="var(--ink)" stroke-width="5"/></g><circle class="H" r="7.5" fill="var(--ink)"/></svg>
-<div class="row"><h2 id="${x.id}-n"></h2><button class="pp" aria-pressed="false"></button></div><p class="alt"></p><p class="phase" aria-live="off"></p><ul></ul><p class="lv e"></p><p class="lv h"></p></article>`;
-}).join('');
-document.getElementById('m').innerHTML=cards;
-const st=X.map(x=>{const el=document.getElementById(x.id);const q=s=>el.querySelector(s);
-  return {x,el,L1:q('.L1'),L2:q('.L2'),A1:q('.A1'),A2:q('.A2'),B:q('.B'),H:q('.H'),ph:q('.phase'),btn:q('.pp'),run:!reduce,t:0,last:-1,total:x.k.reduce((s,k)=>s+k.d,0)}});
-function draw(s){
-  const k=s.x.k,n=k.length;let t=s.t%s.total,i=0;
-  while(t>k[(i+1)%n].d){t-=k[(i+1)%n].d;i++}
-  const j=(i+1)%n,u=ease(Math.min(t/k[j].d,1));
-  const p=pose(k[i],k[j],u);
-  s.L1.setAttribute('points',pl(p.hip,p.l1[0],p.l1[1]));s.L2.setAttribute('points',pl(p.hip,p.l2[0],p.l2[1]));
-  s.A1.setAttribute('points',pl(p.neck,p.a1[0],p.a1[1]));s.A2.setAttribute('points',pl(p.neck,p.a2[0],p.a2[1]));
-  s.B.setAttribute('x1',p.hip[0]);s.B.setAttribute('y1',p.hip[1]);s.B.setAttribute('x2',p.neck[0]);s.B.setAttribute('y2',p.neck[1]);
-  s.H.setAttribute('cx',p.head[0]);s.H.setAttribute('cy',p.head[1]);
-  if(j!==s.last){s.last=j;s.ph.textContent=k[j].p[lang==='en'?0:1]}
-}
+// Warm-up rear lunge and push-up are the same moves as in the workout, so the warm-up shows only the new ones.
+const SECS=[['warm',['mr','br','sb','wm']],['main',MV.ORDER.main],['cool',MV.ORDER.cool]];
+let html='';
+for(const [g,ids] of SECS){html+=`<h3 class="sec" id="h-${g}"></h3>`;for(const id of ids)html+=`<article id="c-${id}">${MV.svg(id)}<div class="row"><h2></h2><button class="pp" aria-pressed="false"></button></div><p class="view"></p><p class="alt"></p><p class="phase" aria-live="off"></p><ul></ul><p class="lv e"></p><p class="lv h"></p></article>`}
+document.getElementById('m').innerHTML=html;
+const st=[];for(const [,ids] of SECS)for(const id of ids){const el=document.getElementById('c-'+id);st.push({id,el,btn:el.querySelector('.pp'),run:!reduce,a:MV.make(el,id,el.querySelector('.phase'),()=>lang)})}
 function fill(){
   const T=txt[lang];
   for(const id of ['t','s','f','bk'])document.getElementById(id).textContent=T[id];
+  for(const [g] of SECS)document.getElementById('h-'+g).textContent=T[g];
   document.documentElement.lang=lang==='en'?'en':'el';
   document.getElementById('en').setAttribute('aria-pressed',lang==='en');document.getElementById('gr').setAttribute('aria-pressed',lang==='gr');
-  for(const s of st){const c=s.x[lang],q=v=>s.el.querySelector(v);
-    q('h2').textContent=c.n;q('.alt').textContent=c.a;
+  for(const s of st){const m=MV.M[s.id],c=m[lang],q=v=>s.el.querySelector(v);
+    q('h2').textContent=c.n;q('.alt').textContent=c.a;q('.view').textContent=m.view?MV.VIEW[m.view][lang==='en'?0:1]:'';
     q('ul').innerHTML='';for(const line of c.c){const li=document.createElement('li');li.textContent=line;q('ul').appendChild(li)}
     q('.e').innerHTML='';q('.h').innerHTML='';
-    const b1=document.createElement('b');b1.textContent=T.easier+': ';q('.e').append(b1,c.e);
-    const b2=document.createElement('b');b2.textContent=T.harder+': ';q('.h').append(b2,c.h);
-    s.btn.textContent=s.run?T.pause:T.play;s.btn.setAttribute('aria-pressed',!s.run);s.last=-1;draw(s);}
+    if(c.e){const b1=document.createElement('b');b1.textContent=T.easier+': ';q('.e').append(b1,c.e)}
+    if(c.h){const b2=document.createElement('b');b2.textContent=T.harder+': ';q('.h').append(b2,c.h)}
+    s.btn.textContent=s.run?T.pause:T.play;s.btn.setAttribute('aria-pressed',!s.run);s.a.relabel();}
 }
 function setLang(l){lang=l;try{localStorage.setItem('exlang',l);const c=JSON.parse(localStorage.getItem('cc-state')||'null');if(c&&typeof c==='object'){c.lang=l;localStorage.setItem('cc-state',JSON.stringify(c))}}catch(e){}fill()}
 document.getElementById('en').addEventListener('click',()=>setLang('en'));
@@ -154,7 +88,7 @@ document.getElementById('gr').addEventListener('click',()=>setLang('gr'));
 for(const s of st)s.btn.addEventListener('click',()=>{s.run=!s.run;s.btn.textContent=s.run?txt[lang].pause:txt[lang].play;s.btn.setAttribute('aria-pressed',!s.run)});
 fill();
 let prev=performance.now();
-function tick(now){const dt=Math.min(now-prev,100);prev=now;for(const s of st)if(s.run){s.t+=dt;draw(s)}requestAnimationFrame(tick)}
+function tick(now){const dt=Math.min(now-prev,100);prev=now;for(const s of st)if(s.run)s.a.step(dt);requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }

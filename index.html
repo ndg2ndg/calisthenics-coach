@@ -77,6 +77,7 @@ a.lnk{display:flex;align-items:center;justify-content:center;min-height:48px;bor
 <nav><button id="tTo" aria-pressed="true">Today</button><button id="tNu" aria-pressed="false">My numbers</button><button id="tLo" aria-pressed="false">Log</button></nav>
 </header>
 <main id="m"><section><p>Loading…</p></section></main>
+<script src="moves.js"></script>
 <script>
 {
 /* ---------- text ---------- */
@@ -144,38 +145,16 @@ const EX=[
  v:{en:{e:'Lift the arms an inch',s:'Lift in a Y, hold 2 s',h:'Y raise then T raise'},gr:{e:'Σηκώστε τα χέρια λίγο',s:'Άρση σε Y, κρατήστε 2 δευτ.',h:'Άρση Y και μετά T'}},
  cue:{en:'Thumbs up, squeeze the shoulder blades, forehead down',gr:'Αντίχειρες πάνω, σφίξτε τις ωμοπλάτες, μέτωπο κάτω'}}
 ];
-const WARM=[{en:'Bend and reach',gr:'Κάμψη και τέντωμα'},{en:'Rear lunge',gr:'Πίσω προβολή',a:'lu'},{en:'Squat bender',gr:'Κάθισμα και κάμψη',a:'sq'},{en:'Windmill',gr:'Ανεμόμυλος'},{en:'Easy push-ups',gr:'Εύκολες κάμψεις',a:'pu'}];
-const COOL=[{en:'Overhead arm pull',gr:'Τράβηγμα χεριού πάνω από το κεφάλι'},{en:'Rear lunge stretch',gr:'Διάταση πίσω προβολής'},{en:'Thigh stretch, hold a chair',gr:'Διάταση μηρού, κρατηθείτε από καρέκλα'},{en:'Single-leg over, on your back',gr:'Στροφή με πόδι από πάνω, ανάσκελα'},{en:'Hamstring stretch, sitting',gr:'Διάταση οπίσθιων μηριαίων, καθιστοί'}];
+const WARM=[{en:'Bend and reach',gr:'Κάμψη και τέντωμα',a:'br'},{en:'Rear lunge',gr:'Πίσω προβολή',a:'lu'},{en:'Squat bender',gr:'Κάθισμα και κάμψη',a:'sb'},{en:'Windmill',gr:'Ανεμόμυλος',a:'wm'},{en:'Easy push-ups',gr:'Εύκολες κάμψεις',a:'pu'}];
+const COOL=[{en:'Overhead arm pull',gr:'Τράβηγμα χεριού πάνω από το κεφάλι',a:'oa'},{en:'Rear lunge stretch',gr:'Διάταση πίσω προβολής',a:'rl'},{en:'Thigh stretch, hold a chair',gr:'Διάταση μηρού, κρατηθείτε από καρέκλα',a:'th'},{en:'Single-leg over, on your back',gr:'Στροφή με πόδι από πάνω, ανάσκελα',a:'so'},{en:'Hamstring stretch, sitting',gr:'Διάταση οπίσθιων μηριαίων, καθιστοί',a:'hs'}];
 const WEEKS=[{sets:2,p:.5,h:.4,rest:90},{sets:3,p:.5,h:.4,rest:90},{sets:3,p:.6,h:.5,rest:75},{sets:2,p:.5,h:.4,rest:90}];
 
-/* ---------- figure animation ---------- */
-const KF={
-pu:[{hip:[87.1,98],t:-25,kb:1,f1:[40,120],f2:[40.5,120],w1:[122,120],w2:[124,120],d:700,p:['Top: body straight','Πάνω: σώμα ίσιο']},{hip:[91.7,114.2],t:-6.4,kb:1,f1:[40,120],f2:[40.5,120],w1:[122,120],w2:[124,120],d:2000,p:['Lower slowly','Κατεβείτε αργά']},{hip:[91.7,114.2],t:-6.4,kb:1,f1:[40,120],f2:[40.5,120],w1:[122,120],w2:[124,120],d:300,p:['Chest near the floor','Στήθος κοντά στο πάτωμα']},{hip:[87.1,98],t:-25,kb:1,f1:[40,120],f2:[40.5,120],w1:[122,120],w2:[124,120],d:1000,p:['Push up','Σπρώξτε πάνω']}],
-sq:[{hip:[100,68],t:-90,f1:[100,120],f2:[103,120],w1:[101,68],w2:[103,68],d:700,p:['Stand tall','Όρθιοι']},{hip:[86,99],t:-60,f1:[100,120],f2:[103,120],w1:[143,66],w2:[145,66],d:2000,p:['Hips back and down','Λεκάνη πίσω και κάτω']},{hip:[86,99],t:-60,f1:[100,120],f2:[103,120],w1:[143,66],w2:[145,66],d:300,p:['Touch the chair','Ακουμπήστε την καρέκλα']},{hip:[100,68],t:-90,f1:[100,120],f2:[103,120],w1:[101,68],w2:[103,68],d:1100,p:['Stand up','Σηκωθείτε']}],
-lu:[{hip:[99,68],t:-90,f1:[98,120],f2:[100,120],w1:[103,66],w2:[101,66],d:700,p:['Stand tall','Όρθιοι']},{hip:[88,78],t:-88,f1:[70,112],f2:[100,120],w1:[92,76],w2:[90,76],d:700,p:['Step back','Βήμα πίσω']},{hip:[74,92],t:-86,f1:[48,120],f2:[100,120],w1:[78,90],w2:[76,90],d:1300,p:['Lower straight down','Κατεβείτε κάθετα']},{hip:[74,92],t:-86,f1:[48,120],f2:[100,120],w1:[78,90],w2:[76,90],d:400,p:['Knee above the floor','Γόνατο πάνω από το πάτωμα']},{hip:[88,78],t:-88,f1:[70,112],f2:[100,120],w1:[92,76],w2:[90,76],d:1000,p:['Push up through the front heel','Σπρώξτε από τη μπροστινή φτέρνα']}],
-pl:[{hip:[90.8,109],t:-12.2,kb:1,f1:[40,120],f2:[40.5,120],w1:[147,120],w2:[149,120],d:1600,p:['Breathe in','Εισπνοή']},{hip:[90.8,108.4],t:-12.6,kb:1,f1:[40,120],f2:[40.5,120],w1:[147,120],w2:[149,120],d:1600,p:['Breathe out','Εκπνοή']}],
-fk:[{hip:[85,113],t:0,f1:[36,102],f2:[36,111],w1:[86,115],w2:[88,115],eb:-1,d:550,p:['Small kicks','Μικρά κτυπήματα']},{hip:[85,113],t:0,f1:[36,111],f2:[36,102],w1:[86,115],w2:[88,115],eb:-1,d:550,p:['Small kicks','Μικρά κτυπήματα']}],
-yr:[{hip:[80,113],t:0,kb:1,f1:[28,118],f2:[28.5,118.5],w1:[156,117],w2:[158,118],eb:-1,d:700,p:['Arms resting','Χέρια κάτω']},{hip:[80,113],t:0,kb:1,f1:[28,118],f2:[28.5,118.5],w1:[154,100],w2:[156,101],eb:-1,d:1000,p:['Lift','Σηκώστε']},{hip:[80,113],t:0,kb:1,f1:[28,118],f2:[28.5,118.5],w1:[154,100],w2:[156,101],eb:-1,d:2000,p:['Hold 2 seconds','Κρατήστε 2 δευτ.']},{hip:[80,113],t:0,kb:1,f1:[28,118],f2:[28.5,118.5],w1:[156,117],w2:[158,118],eb:-1,d:1200,p:['Lower slowly','Κατεβάστε αργά']}]
-};
-const LEN={T:38,TH:26,SH:26,UA:19,FA:19};
-const lerp=(a,b,u)=>a+(b-a)*u, ease=u=>0.5-Math.cos(Math.PI*u)/2, dir=a=>[Math.cos(a*Math.PI/180),Math.sin(a*Math.PI/180)];
-function ik(a,b,l1,l2,s){const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||0.001,ux=dx/d,uy=dy/d,dd=Math.min(Math.max(d,Math.abs(l1-l2)+0.01),l1+l2-0.01),al=(l1*l1-l2*l2+dd*dd)/(2*dd),h=Math.sqrt(Math.max(l1*l1-al*al,0)),j=[a[0]+ux*al-uy*h*s,a[1]+uy*al+ux*h*s],ex=b[0]-j[0],ey=b[1]-j[1],ed=Math.hypot(ex,ey)||0.001;return [j,[j[0]+ex/ed*l2,j[1]+ey/ed*l2]]}
-function pose(p,q,u){const P=k=>[lerp(p[k][0],q[k][0],u),lerp(p[k][1],q[k][1],u)],hip=P('hip'),t=lerp(p.t,q.t,u),dv=dir(t),neck=[hip[0]+dv[0]*LEN.T,hip[1]+dv[1]*LEN.T],head=[neck[0]+dv[0]*10,neck[1]+dv[1]*10],kb=q.kb??-1,eb=q.eb??1;return {hip,neck,head,l1:ik(hip,P('f1'),LEN.TH,LEN.SH,kb),l2:ik(hip,P('f2'),LEN.TH,LEN.SH,kb),a1:ik(neck,P('w1'),LEN.UA,LEN.FA,eb),a2:ik(neck,P('w2'),LEN.UA,LEN.FA,eb)}}
-const pl=(a,b,c)=>[a,b,c].map(v=>v[0].toFixed(1)+','+v[1].toFixed(1)).join(' ');
-const figSVG=id=>`<svg viewBox="0 0 190 128" aria-hidden="true"><line x1="6" y1="121.5" x2="184" y2="121.5" stroke="var(--floor)" stroke-width="3" stroke-linecap="round"/>${id==='sq'?'<g stroke="var(--floor)" stroke-width="3" fill="none" stroke-linecap="round"><line x1="70" y1="100" x2="92" y2="100"/><line x1="72" y1="100" x2="72" y2="120"/><line x1="90" y1="100" x2="90" y2="120"/><line x1="70" y1="100" x2="70" y2="66"/></g>':''}<g fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline class="L2" stroke="var(--far)" stroke-width="5"/><polyline class="A2" stroke="var(--far)" stroke-width="4.5"/><line class="B" stroke="var(--ink)" stroke-width="6"/><polyline class="L1" stroke="var(--ink)" stroke-width="5.5"/><polyline class="A1" stroke="var(--ink)" stroke-width="5"/></g><circle class="H" r="7.5" fill="var(--ink)"/></svg>`;
-let fig=null;
+/* ---------- figure animation (shared moves.js) ---------- */
+const MV=window.CCMoves;let fig=null;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function attachFig(root,id,phaseEl){fig=KF[id]?{root,k:KF[id],t:0,last:-1,phaseEl,total:KF[id].reduce((s,k)=>s+k.d,0)}:null;if(fig)drawFig(0)}
-function drawFig(dt){
-  if(!fig||!fig.root.isConnected)return;fig.t+=dt;
-  const k=fig.k,n=k.length;let t=fig.t%fig.total,i=0;while(t>k[(i+1)%n].d){t-=k[(i+1)%n].d;i++}
-  const j=(i+1)%n,p=pose(k[i],k[j],ease(Math.min(t/k[j].d,1))),q=s=>fig.root.querySelector(s);
-  q('.L1').setAttribute('points',pl(p.hip,p.l1[0],p.l1[1]));q('.L2').setAttribute('points',pl(p.hip,p.l2[0],p.l2[1]));
-  q('.A1').setAttribute('points',pl(p.neck,p.a1[0],p.a1[1]));q('.A2').setAttribute('points',pl(p.neck,p.a2[0],p.a2[1]));
-  const B=q('.B');B.setAttribute('x1',p.hip[0]);B.setAttribute('y1',p.hip[1]);B.setAttribute('x2',p.neck[0]);B.setAttribute('y2',p.neck[1]);
-  q('.H').setAttribute('cx',p.head[0]);q('.H').setAttribute('cy',p.head[1]);
-  if(j!==fig.last&&fig.phaseEl){fig.last=j;fig.phaseEl.textContent=k[j].p[lang==='en'?0:1]}
-}
+const figSVG=id=>MV?MV.svg(id):'';
+function attachFig(root,id,phaseEl){fig=MV&&MV.M[id]?MV.make(root,id,phaseEl,()=>lang):null}
+function drawFig(dt){if(fig&&fig.alive())fig.step(dt)}
 
 /* ---------- state & storage ---------- */
 const blank=()=>({test:null,ver:{pu:'s',sq:'s',lu:'s',pl:'s',fk:'s',yr:'s'},week:1,done:0,hard:false,cycle:1,lang:'en'});
@@ -221,8 +200,8 @@ let wl=null;async function wake(on){try{if(on&&navigator.wakeLock&&!wl){wl=await
 function target(exid,w){const W=WEEKS[w-1],e=EX.find(x=>x.id===exid),v=S.test?Number(S.test[exid])||0:0;return e.hold?Math.max(10,Math.floor(v*W.h)):Math.max(3,Math.floor(v*W.p))}
 
 /* ---------- step builders ---------- */
-function warmSteps(){const s=[{k:'timer',title:L().march,sub:L().warm,secs:120,voice:L().march}];for(const w of WARM)s.push({k:'reps',title:nm(w),sub:L().warm,big:'5',unit:L().reps,cue:L().slow5,fig:w.a});return s}
-function coolSteps(){return COOL.map(c=>({k:'timer',title:nm(c),sub:L().cool,secs:60,half:1,cue:L().sides,voice:nm(c)}))}
+function warmSteps(){const s=[{k:'timer',title:L().march,sub:L().warm,secs:120,voice:L().march,fig:'mr'}];for(const w of WARM)s.push({k:'reps',title:nm(w),sub:L().warm,big:'5',unit:L().reps,cue:L().slow5,fig:w.a});return s}
+function coolSteps(){return COOL.map(c=>({k:'timer',title:nm(c),sub:L().cool,secs:60,half:1,cue:L().sides,voice:nm(c),fig:c.a}))}
 function sessionSteps(){
   const w=S.week,W=WEEKS[w-1],s=warmSteps();
   for(let r=1;r<=W.sets;r++){
