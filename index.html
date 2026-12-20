@@ -37,6 +37,7 @@ p{margin:6px 0}
 .btn.sec{background:transparent;color:var(--ink);border:2px solid var(--line)}
 .btn:disabled{opacity:.45}
 .btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+.btns.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
 .btns.one{grid-template-columns:minmax(0,1fr)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .grid{display:grid;gap:10px}
@@ -102,7 +103,8 @@ safety:'Stop at once and get help for chest pain, dizziness or a racing heartbea
 screen:'Keep the screen on during a workout: the timers pause if the phone locks.',
 resetH:'Start over',resetB:'Clear my numbers and log',resetQ:'Clear everything and start from the test day?',
 testDay:'Test day',retest:'Retest',sessionL:'Session',good1:'went well',hard1:'too hard',
-voice:{rest:'Rest',go:'Go',switch:'Switch sides',done:'Done',next:'Next: '}},
+voice:{rest:'Rest',go:'Go',switch:'Switch sides',done:'Done',next:'Next: ',reps:'reps',each:'each leg',secs:'seconds',march:'2 minutes',getready:'Get ready',ten:'10 seconds left',last:'Last one',good:'Done. Good work',switchLegs:'Switch legs',restFor:'Rest {s} seconds',roundRest:'Rest between rounds, {s} seconds',pressStart:'Press start when you are in position',halfway:'switch sides halfway',testReps:'As many clean reps as you can, then type the number',testHold:'Press start, then hold as long as you can',testRest:'Rest before the next test',finish:'Workout finished. Well done',sample:'This is your trainer. Ready when you are.',test:'test'},
+pause:'Pause',resume:'Resume',voiceOn:'Voice: on',voiceOff:'Voice: off',voiceH:'Trainer voice',voiceP:'The trainer says each step, counts your reps at a steady pace and counts down the timers. Turn the silent switch off and the volume up. Tap the button to hear it.',testVoice:'Test the voice',vPick:'Voice',vAuto:'Automatic',vNone:'No voices listed yet for this language. Wait a moment, or reopen the app.',vHelp:'Names usually tell you if a voice is male or female. The list shows the voices your iPhone lets web apps use.',tempo:'Reps are counted at a steady pace, about 3 to 5 seconds each. Tap Pause if you need more time.'},
 gr:{ttl:'Προπονητής γυμναστικής',today:'Σήμερα',nums:'Οι αριθμοί μου',log:'Ιστορικό',week:'Εβδομάδα',of:'από',session:'Προπόνηση',cycle:'Κύκλος',
 noTest:'Ξεκινήστε με την ημέρα τεστ',noTestP:'Κάνετε κάθε άσκηση μία φορά για όσες σωστές επαναλήψεις μπορείτε, ώστε η εφαρμογή να βάλει τους στόχους σας. Διαρκεί περίπου 20 λεπτά.',
 startTest:'Έναρξη τεστ',enterInstead:'Έχω ήδη τους αριθμούς μου',
@@ -123,7 +125,8 @@ safety:'Σταματήστε αμέσως και ζητήστε βοήθεια �
 screen:'Κρατήστε την οθόνη ανοιχτή στην προπόνηση: τα χρονόμετρα σταματούν αν κλειδώσει το κινητό.',
 resetH:'Από την αρχή',resetB:'Διαγραφή αριθμών και ιστορικού',resetQ:'Να διαγραφούν όλα και να ξεκινήσετε από το τεστ;',
 testDay:'Ημέρα τεστ',retest:'Νέο τεστ',sessionL:'Προπόνηση',good1:'πήγε καλά',hard1:'πολύ δύσκολη',
-voice:{rest:'Ξεκούραση',go:'Πάμε',switch:'Αλλάξτε πλευρά',done:'Τέλος',next:'Επόμενο: '}}
+voice:{rest:'Ξεκούραση',go:'Πάμε',switch:'Αλλάξτε πλευρά',done:'Τέλος',next:'Επόμενο: ',reps:'επαναλήψεις',each:'κάθε πόδι',secs:'δευτερόλεπτα',march:'2 λεπτά',getready:'Ετοιμαστείτε',ten:'10 δευτερόλεπτα ακόμα',last:'Τελευταία',good:'Τέλος. Μπράβο',switchLegs:'Αλλάξτε πόδι',restFor:'Ξεκούραση {s} δευτερόλεπτα',roundRest:'Ξεκούραση ανάμεσα στους γύρους, {s} δευτερόλεπτα',pressStart:'Πατήστε Έναρξη όταν είστε στη θέση σας',halfway:'αλλάξτε πλευρά στη μέση',testReps:'Όσες σωστές επαναλήψεις μπορείτε, μετά γράψτε τον αριθμό',testHold:'Πατήστε Έναρξη και κρατήστε όσο μπορείτε',testRest:'Ξεκούραση πριν το επόμενο τεστ',finish:'Η προπόνηση τελείωσε. Μπράβο',sample:'Είμαι ο προπονητής σας. Ξεκινάμε όταν είστε έτοιμοι.',test:'τεστ'},
+pause:'Παύση',resume:'Συνέχεια',voiceOn:'Φωνή: ανοιχτή',voiceOff:'Φωνή: κλειστή',voiceH:'Φωνή προπονητή',voiceP:'Ο προπονητής λέει κάθε βήμα, μετρά τις επαναλήψεις με σταθερό ρυθμό και κάνει αντίστροφη μέτρηση στα χρονόμετρα. Κλείστε τον διακόπτη σίγασης και ανεβάστε την ένταση. Πατήστε το κουμπί για να την ακούσετε.',testVoice:'Δοκιμή φωνής',vPick:'Φωνή',vAuto:'Αυτόματα',vNone:'Δεν υπάρχουν ακόμα φωνές για αυτή τη γλώσσα. Περιμένετε λίγο ή ανοίξτε ξανά την εφαρμογή.',vHelp:'Το όνομα συνήθως δείχνει αν η φωνή είναι αντρική ή γυναικεία. Η λίστα δείχνει τις φωνές που επιτρέπει το iPhone στις εφαρμογές ιστού.',tempo:'Οι επαναλήψεις μετρώνται με σταθερό ρυθμό, περίπου 3 έως 5 δευτερόλεπτα η καθεμία. Πατήστε Παύση αν χρειάζεστε περισσότερο χρόνο.'}
 };
 const EX=[
 {id:'pu',en:'Push-up',gr:'Κάμψεις',hold:0,
@@ -157,7 +160,7 @@ function attachFig(root,id,phaseEl){fig=MV&&MV.M[id]?MV.make(root,id,phaseEl,()=
 function drawFig(dt){if(fig&&fig.alive())fig.step(dt)}
 
 /* ---------- state & storage ---------- */
-const blank=()=>({test:null,ver:{pu:'s',sq:'s',lu:'s',pl:'s',fk:'s',yr:'s'},week:1,done:0,hard:false,cycle:1,lang:'en'});
+const blank=()=>({test:null,ver:{pu:'s',sq:'s',lu:'s',pl:'s',fk:'s',yr:'s'},week:1,done:0,hard:false,cycle:1,lang:'en',voice:true,vname:{en:'',gr:''}});
 let S=blank(),logs=[],lang='en',tab='to',run=null,flash='';
 try{const l=JSON.parse(localStorage.getItem('cc-state')||'null');if(l&&typeof l==='object')S=Object.assign(blank(),l);const lg=JSON.parse(localStorage.getItem('cc-logs')||'[]');if(Array.isArray(lg))logs=lg}catch(e){}
 lang=S.lang==='gr'?'gr':'en';
@@ -191,9 +194,29 @@ function importBackup(file){
 /* ---------- sound & voice ---------- */
 let ac=null;
 function beep(f=880,ms=140){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(0.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+ms/1000);o.start();o.stop(ac.currentTime+ms/1000)}catch(e){}}
-function say(text){
-  try{if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(text);u.lang=lang==='gr'?'el-GR':'en-US';speechSynthesis.cancel();speechSynthesis.speak(u)}}catch(e){}
+let voices=[];
+function loadVoices(){try{voices=speechSynthesis.getVoices()||[]}catch(e){}fillVoiceList()}
+function fillVoiceList(){const sel=document.getElementById('vs');if(!sel||sel===document.activeElement)return;const cur=(S.vname&&S.vname[lang])||'',vs=langVoices();sel.innerHTML='';const o0=document.createElement('option');o0.value='';o0.textContent=L().vAuto;sel.appendChild(o0);for(const v of vs){const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';if(v.name===cur)o.selected=true;sel.appendChild(o)}const n=document.getElementById('vn');if(n)n.textContent=vs.length?'':L().vNone}
+try{if('speechSynthesis' in window){loadVoices();speechSynthesis.addEventListener('voiceschanged',loadVoices)}}catch(e){}
+const langVoices=()=>{const want=lang==='gr'?'el':'en',seen=new Set();return voices.filter(v=>(v.lang||'').toLowerCase().replace('_','-').startsWith(want)&&!seen.has(v.name)&&seen.add(v.name)).sort((a,b)=>a.name.localeCompare(b.name))};
+function pickVoice(){const want=lang==='gr'?'el':'en',vs=voices.filter(v=>(v.lang||'').toLowerCase().replace('_','-').startsWith(want)),nm0=S.vname&&S.vname[lang];if(nm0){const m=vs.find(v=>v.name===nm0);if(m)return m}return vs.find(v=>/^(en-us|el-gr)$/i.test((v.lang||'').replace('_','-'))&&v.localService)||vs.find(v=>v.localService)||vs[0]||null}
+// say(text,{cut:false} to queue behind what is speaking, end:fn when done or after a fallback time)
+function say(text,o={}){
+  const fin=o.end?(()=>{let d=false;return()=>{if(!d){d=true;o.end()}}})():null;
+  if(S.voice===false||!('speechSynthesis' in window)){if(fin)setTimeout(fin,600);return}
+  try{if(o.cut!==false)speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);u.lang=lang==='gr'?'el-GR':'en-US';const v=pickVoice();if(v)u.voice=v;
+    if(fin){u.onend=fin;u.onerror=fin;setTimeout(fin,Math.max(2500,text.length*85))}
+    speechSynthesis.speak(u)}catch(e){if(fin)setTimeout(fin,600)}
 }
+const V=()=>L().voice;
+const join=(...a)=>a.filter(Boolean).map(x=>String(x).trim().replace(/[.;:]+$/,'')).join('. ')+'.';
+// Which cue line of each move is spoken as its form tip.
+const TIPI={mr:1,br:1,sb:0,wm:1,pu:0,sq:0,lu:0,pl:1,fk:2,yr:1,oa:1,rl:0,th:1,so:1,hs:1};
+const tipOf=id=>MV&&MV.M[id]&&TIPI[id]!=null?MV.M[id][lang].c[TIPI[id]]:'';
+// Rep counting: times (ms) in one rep for the cue words and the spoken number, matched to the figure.
+const COUNT={pu:{len:4000,n:3300,w:[[0,0],[2300,1]]},sq:{len:4100,n:3400,w:[[0,0],[2300,1]]},lu:{len:4100,n:3900,w:[[0,2],[2400,1]]},yr:{len:4900,n:4200,w:[[0,3],[3000,0]]},fk:{len:2200,n:2100,w:[]},br:{len:4600,n:3700,w:[[0,0],[2200,1]]},sb:{len:5300,n:5100,w:[[0,4],[2800,5]]},wm:{len:7500,n:6600,w:[[0,6],[3300,7]]}};
+const WORDS={en:['down','up','back','lift','squat','bend','reach','other side'],gr:['κάτω','πάνω','πίσω','σηκώστε','κάθισμα','σκύψτε','φτάστε','άλλη πλευρά']};
 let wl=null;async function wake(on){try{if(on&&navigator.wakeLock&&!wl){wl=await navigator.wakeLock.request('screen')}else if(!on&&wl){await wl.release();wl=null}}catch(e){wl=null}}
 
 /* ---------- targets ---------- */
@@ -208,10 +231,10 @@ function sessionSteps(){
     EX.forEach((e,i)=>{
       const sub=fmt(L().round,{r,n:W.sets}),cue=e.v[lang][S.ver[e.id]]+'. '+e.cue[lang];
       if(e.hold)s.push({k:'hold',title:nm(e),sub,secs:target(e.id,w),cue,fig:e.id,voice:nm(e)});
-      else s.push({k:'reps',title:nm(e),sub,big:String(target(e.id,w)),unit:L().reps+(e.each?(lang==='en'?' each leg':' κάθε πόδι'):''),cue,fig:e.id,voice:nm(e)});
+      else s.push({k:'reps',title:nm(e),sub,big:String(target(e.id,w)),unit:L().reps+(e.each?(lang==='en'?' each leg':' κάθε πόδι'):''),each:!!e.each,cue,fig:e.id,voice:nm(e)});
       if(i<EX.length-1)s.push({k:'timer',title:L().restS,sub,secs:15,rest:1,nextName:nm(EX[i+1])});
     });
-    if(r<W.sets)s.push({k:'timer',title:L().restB,sub:fmt(L().round,{r,n:W.sets}),secs:W.rest,rest:1,nextName:nm(EX[0])});
+    if(r<W.sets)s.push({k:'timer',title:L().restB,sub:fmt(L().round,{r,n:W.sets}),secs:W.rest,rest:1,round:1,nextName:nm(EX[0])});
   }
   return s.concat(coolSteps(),[{k:'finish'}]);
 }
@@ -228,21 +251,28 @@ function startRun(mode){
   run={mode,i:0,steps:mode==='test'?testSteps():sessionSteps(),res:{},left:0,on:false,sw:0,ts:Date.now()};
   wake(true);tab='to';render();
 }
-function stepTo(i){if(!run)return;run.i=Math.max(0,Math.min(i,run.steps.length-1));run.on=false;run.left=0;run.sw=0;tab='to';render()}
-function endRun(){run=null;wake(false);render()}
+function stepTo(i){if(!run)return;run.i=Math.max(0,Math.min(i,run.steps.length-1));run.on=false;run.left=0;run.sw=0;run.lead=0;run.cnt=null;run.tok=(run.tok||0)+1;tab='to';render()}
+function endRun(){run=null;wake(false);try{speechSynthesis.cancel()}catch(e){}render()}
 let lastTick=performance.now(),acc=0;
 function tick(now){
   const dt=Math.min(now-lastTick,250);lastTick=now;
-  if(!reduce)drawFig(dt);
-  if(run&&tab==='to'){const st=run.steps[run.i];
+  const cur=run&&tab==='to'?run.steps[run.i]:null;
+  if(!reduce&&!(cur&&cur.k==='reps'&&run.cnt&&run.cnt.paused))drawFig(dt);
+  if(cur){const st=cur;
+    if(st.k==='reps'&&run.cnt&&run.cnt.on&&!run.cnt.paused)countTick(st,dt);
+    if(st.k==='hold'&&run.lead>0){const b=Math.ceil(run.lead);run.lead-=dt/1000;const a=Math.ceil(run.lead);
+      if(a!==b&&a>0&&a<=3){beep(880,90);say(String(a),{cut:false})}
+      if(run.lead<=0){run.lead=0;run.on=true;beep(1320,200);say(V().go)}
+      updTime()}
     if(run.on&&(st.k==='timer'||st.k==='hold')){
       const before=Math.ceil(run.left);run.left-=dt/1000;const after=Math.ceil(run.left);
       if(after!==before){
-        if(after<=3&&after>0)beep(880,90);
-        if(st.half&&after===Math.floor(st.secs/2))say(L().voice.switch);
+        if(after<=3&&after>0){beep(880,90);if(st.rest||st.k==='hold')say(String(after),{cut:false})}
+        if(after===10&&st.secs>15)say(V().ten);
+        if(st.half&&after===Math.floor(st.secs/2))say(V().switch);
         updTime();
       }
-      if(run.left<=0){beep(1320,300);if(st.rest)say(L().voice.go+(st.nextName?'. '+st.nextName:''));else say(L().voice.done);stepTo(run.i+1);return requestAnimationFrame(tick)}
+      if(run.left<=0){beep(1320,300);if(st.rest)say(V().go+(st.nextName?'. '+st.nextName:''));else if(st.k==='hold')say(V().good);else say(V().done);stepTo(run.i+1);return requestAnimationFrame(tick)}
     }
     if(run.on&&st.k==='thold'){run.sw+=dt/1000;updTime()}
   }
@@ -250,14 +280,42 @@ function tick(now){
 }
 function updTime(){const el=document.getElementById('tm');if(!el||!run)return;const st=run.steps[run.i];
   if(st.k==='thold'){el.firstChild.nodeValue=String(Math.floor(run.sw));return}
+  if(st.k==='hold'&&run.lead>0){el.firstChild.nodeValue=String(Math.ceil(run.lead));return}
   const v=Math.max(0,Math.ceil(run.left)),m=Math.floor(v/60),s=v%60;el.firstChild.nodeValue=st.secs>=60?m+':'+String(s).padStart(2,'0'):String(v)}
 
+function countTick(st,dt){
+  const c=run.cnt,C=COUNT[st.fig],prev=c.rt;c.rt+=dt;
+  if(prev<0&&c.rt>=0){c.rt=0;attachFig(document.getElementById('fg'),st.fig,document.getElementById('ph'));for(const [t,wi] of C.w)if(t===0)say(c.n===1?V().last:WORDS[lang][wi],{cut:false})}
+  if(prev<0)return;
+  for(let r=Math.floor(prev/C.len);r<=Math.floor(c.rt/C.len);r++){
+    if(r>=c.n)break;
+    const at=t=>{const T=r*C.len+t;return prev<T&&T<=c.rt};
+    for(const [t,wi] of C.w)if(at(t))say(r===c.n-1&&t===0?V().last:WORDS[lang][wi],{cut:false});
+    if(at(C.n)){const k=r+1,half=c.each?c.n/2:0,shown=half&&k>half?k-half:k;beep(1040,60);
+      const rc=document.getElementById('rc');if(rc)rc.textContent=shown+' / '+(half||c.n);
+      if(k>=c.n){c.on=false;say(shown+'. '+V().good);const i=run.i,tok=run.tok;setTimeout(()=>{if(run&&run.i===i&&run.tok===tok)stepTo(i+1)},2600)}
+      else if(half&&k===half)say(shown+'. '+V().switchLegs,{cut:false});
+      else say(String(shown),{cut:false})}
+  }
+}
+function introOf(st){
+  const v=V(),tip=st.fig?tipOf(st.fig):'';
+  if(st.k==='reps')return join(st.title,st.big+' '+v.reps+(st.each?' '+v.each:''),tip);
+  if(st.k==='hold')return join(st.title,st.secs+' '+v.secs,tip,v.pressStart);
+  if(st.k==='timer'){
+    if(st.rest)return join(st.round?fmt(v.roundRest,{s:st.secs}):fmt(v.restFor,{s:st.secs}),st.nextName?v.next+st.nextName:'');
+    if(st.half)return join(st.title,st.secs+' '+v.secs+', '+v.halfway,tip);
+    return join(st.title,st.fig==='mr'?v.march:st.secs+' '+v.secs,tip)}
+  if(st.k==='treps')return join(st.title+' '+v.test,v.testReps);
+  if(st.k==='thold')return join(st.title+' '+v.test,v.testHold);
+  return '';
+}
 function renderRun(){
   const st=run.steps[run.i],n=run.steps.length,m=document.getElementById('m');
   fig=null;
   if(st.k==='finish'){
     m.innerHTML=`<section class="player"><h2>${esc(L().finish)}</h2><p>${esc(L().howFelt)}</p><div class="btns one"><button class="btn" id="fg">${esc(L().good)}</button><button class="btn sec" id="fh">${esc(L().hard)}</button></div></section>`;
-    say(L().finish);
+    say(V().finish);
     const fin=hard=>{addLog({ts:Date.now(),kind:'s',week:S.week,cycle:S.cycle,hard});S.done++;if(hard)S.hard=true;save();run=null;wake(false);render()};
     document.getElementById('fg').onclick=()=>fin(false);document.getElementById('fh').onclick=()=>fin(true);return;
   }
@@ -268,7 +326,7 @@ function renderRun(){
   }
   const pct=Math.round(run.i/(n-1)*100);
   let body='',btns='';
-  if(st.k==='reps'){body=`<div class="big">${esc(st.big)}<small>${esc(st.unit)}</small></div>`;btns=`<button class="btn sec" id="bk">${esc(L().back)}</button><button class="btn" id="nx">${esc(L().done)}</button>`}
+  if(st.k==='reps'){body=`<div class="big">${esc(st.big)}<small>${esc(st.unit)}</small></div>`+(COUNT[st.fig]?`<p class="cue" id="rc"></p>`:'');btns=`<button class="btn sec" id="bk">${esc(L().back)}</button>`+(COUNT[st.fig]?`<button class="btn sec" id="pz">${esc(run.cnt&&run.cnt.paused?L().resume:L().pause)}</button>`:'')+`<button class="btn" id="nx">${esc(L().done)}</button>`}
   else if(st.k==='timer'){body=`<div class="big" id="tm">0</div>`;btns=`<button class="btn sec" id="bk">${esc(L().back)}</button><button class="btn" id="nx">${esc(st.rest?L().skip:L().next)}</button>`}
   else if(st.k==='hold'){body=`<div class="big" id="tm">0<small>${esc(L().sec)}</small></div>`;btns=`<button class="btn sec" id="bk">${esc(L().back)}</button><button class="btn" id="go">${esc(L().startT)}</button>`}
   else if(st.k==='treps'){body=`<input id="ti" type="number" inputmode="numeric" min="0" max="300" value="${esc(run.res[st.ex]??'')}" aria-label="${esc(st.title)}">`;btns=`<button class="btn sec" id="bk">${esc(L().back)}</button><button class="btn" id="nx">${esc(L().saveNext)}</button>`}
@@ -279,16 +337,24 @@ function renderRun(){
 ${st.fig?`<div id="fg">${figSVG(st.fig)}</div><div class="phase" id="ph"></div>`:''}
 ${body}${showCue?`<p class="cue">${esc(st.cue)}</p>`:''}
 ${st.rest&&st.nextName?`<p class="cue">${esc(L().voice.next+st.nextName)}</p>`:''}
-<div class="btns">${btns}</div></section>
-<section><button class="btn sec" id="en">${esc(L().end)}</button><p class="note">${esc(L().screen)}</p></section>`;
+<div class="btns${st.k==='reps'&&COUNT[st.fig]?' three':''}">${btns}</div></section>
+<section><div class="btns"><button class="btn sec" id="vo">${esc(S.voice===false?L().voiceOff:L().voiceOn)}</button><button class="btn sec" id="en">${esc(L().end)}</button></div><p class="note">${esc(L().screen)}</p>${st.k==='reps'&&COUNT[st.fig]?`<p class="note">${esc(L().tempo)}</p>`:''}</section>`;
   if(st.fig)attachFig(document.getElementById('fg'),st.fig,document.getElementById('ph'));
   const $=id=>document.getElementById(id);
   if($('bk'))$('bk').onclick=()=>stepTo(run.i-1);
-  if(st.k==='timer'){if(!run.on){run.left=st.secs;run.on=true;if(st.rest)say(L().voice.rest);else if(st.voice)say(st.voice)}updTime()}
-  if(st.k==='reps'&&st.voice)say(st.voice+'. '+st.big);
-  if(st.k==='hold'){if(!run.on){run.left=st.secs;if(st.voice)say(st.voice+'. '+st.secs+' '+(lang==='en'?'seconds':'δευτερόλεπτα'))}else $('go').textContent=L().skip;updTime();$('go').onclick=()=>{if(!run.on){run.on=true;beep(660,120);say(L().voice.go);$('go').textContent=L().skip}else stepTo(run.i+1)}}
-  if(st.k==='thold'){if(st.voice)say(st.voice);$('go').onclick=()=>{if(!run.on){run.sw=0;run.on=true;beep(660,120);say(L().voice.go);$('go').textContent=L().stop}else{run.on=false;beep(1320,200);run.res[st.ex]=Math.floor(run.sw);$('go').textContent=L().startT}}}
-  if(st.k==='treps'&&st.voice)say(st.voice);
+  const fresh=run.seen!==run.i;run.seen=run.i;
+  if(st.k==='timer'){if(!run.on){run.left=st.secs;run.on=true;say(introOf(st))}updTime()}
+  if(st.k==='reps'){
+    if(COUNT[st.fig]){
+      if(!run.cnt||run.cnt.i!==run.i){const i=run.i,tok=run.tok;const nn=parseInt(st.big,10)||0;run.cnt={i,n:st.each?nn*2:nn,each:!!st.each,rt:-1,on:false,paused:false};
+        say(introOf(st),{end:()=>{if(!run||run.i!==i||run.tok!==tok||!run.cnt||run.cnt.i!==i)return;run.cnt.rt=-700;run.cnt.on=true;if(!run.cnt.paused)say(V().go)}})}
+      $('pz').onclick=()=>{run.cnt.paused=!run.cnt.paused;$('pz').textContent=run.cnt.paused?L().resume:L().pause;if(run.cnt.paused&&'speechSynthesis' in window)try{speechSynthesis.cancel()}catch(e){}}
+    }else if(fresh)say(introOf(st));
+  }
+  if(st.k==='hold'){if(!run.on&&!(run.lead>0)){run.left=st.secs;if(fresh)say(introOf(st))}else $('go').textContent=L().skip;updTime();$('go').onclick=()=>{if(!run.on&&!(run.lead>0)){run.lead=5.99;say(V().getready);$('go').textContent=L().skip;updTime()}else stepTo(run.i+1)}}
+  if(st.k==='thold'){if(fresh)say(introOf(st));$('go').onclick=()=>{if(!run.on){run.sw=0;run.on=true;beep(660,120);say(V().go);$('go').textContent=L().stop}else{run.on=false;beep(1320,200);run.res[st.ex]=Math.floor(run.sw);$('go').textContent=L().startT}}}
+  if(st.k==='treps'&&fresh)say(introOf(st));
+  $('vo').onclick=()=>{S.voice=S.voice===false;save();$('vo').textContent=S.voice===false?L().voiceOff:L().voiceOn;if(S.voice===false){try{speechSynthesis.cancel()}catch(e){}}else say(V().sample)};
   if($('nx'))$('nx').onclick=()=>{
     if(st.k==='treps'){const v=parseInt($('ti').value,10);if(!(v>=0)){$('ti').focus();return}run.res[st.ex]=v}
     if(st.k==='thold'){if(run.on){run.on=false;run.res[st.ex]=Math.floor(run.sw)}if(run.res[st.ex]==null)return}
@@ -324,7 +390,11 @@ function render(){
   if(tab==='nu'){
     const rows=EX.map(e=>`<div class="ex"><label for="n-${e.id}">${esc(nm(e))} (${e.hold?esc(L().sec):esc(L().reps)})</label><input id="n-${e.id}" type="number" inputmode="numeric" min="0" max="300" value="${esc(S.test?S.test[e.id]??'':'')}"><select id="v-${e.id}" aria-label="${esc(nm(e))}">${['e','s','h'].map(k=>`<option value="${k}"${S.ver[e.id]===k?' selected':''}>${esc(T[lang].ver[k])}: ${esc(e.v[lang][k])}</option>`).join('')}</select></div>`).join('');
     m.innerHTML=`<section><h2>${esc(L().numsH)}</h2><p class="muted">${esc(L().numsP)}</p><div>${rows}</div><div class="btns one"><button class="btn" id="sv">${esc(L().save)}</button></div></section>${S.test?`<section><h3>${esc(L().targets)}</h3>${targetsTable(S.week)}</section>`:''}
+<section><h3>${esc(L().voiceH)}</h3><p class="muted">${esc(L().voiceP)}</p><label for="vs" style="display:block;font-weight:600;margin-top:10px">${esc(L().vPick)}</label><select id="vs"></select><p class="note" id="vn"></p><p class="note">${esc(L().vHelp)}</p><div class="btns"><button class="btn sec" id="vt">${esc(L().testVoice)}</button><button class="btn sec" id="vo2">${esc(S.voice===false?L().voiceOff:L().voiceOn)}</button></div></section>
 <section><h3>${esc(L().resetH)}</h3><button class="btn sec" id="rs">${esc(L().resetB)}</button></section>`;
+    fillVoiceList();document.getElementById('vs').onchange=e=>{S.vname=Object.assign({en:'',gr:''},S.vname);S.vname[lang]=e.target.value;save();say(V().sample)};
+    document.getElementById('vt').onclick=()=>{beep(880,80);say(V().sample)};
+    document.getElementById('vo2').onclick=()=>{S.voice=S.voice===false;save();render()};
     document.getElementById('sv').onclick=()=>{const t={};let any=false;for(const e of EX){const v=parseInt(document.getElementById('n-'+e.id).value,10);if(v>=0){t[e.id]=v;any=true}S.ver[e.id]=document.getElementById('v-'+e.id).value}
       if(any){S.test=Object.assign({},S.test||{},t)}save();const b=document.getElementById('sv');b.textContent=L().saved;setTimeout(render,700)};
     document.getElementById('rs').onclick=()=>confirmBox(L().resetQ,L().yes,L().no,()=>{const keep=lang;S=blank();S.lang=keep;logs=[];save();tab='to';render()});
