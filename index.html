@@ -66,6 +66,9 @@ svg{width:100%;height:auto;display:block;max-height:34vh}
 .log{padding:0;margin:0}
 .note{font-size:14px;color:var(--soft);margin-top:10px}
 .warn{border-left:4px solid var(--acc);padding-left:10px}
+.mile{font-size:20px;margin:0}.dayl{font-weight:600;margin:0}
+.kp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0}.kp div{background:var(--bg);border-radius:12px;padding:10px 12px}.kp b{display:block;font-size:34px;line-height:1.1}.kp span{font-size:14px;color:var(--soft)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.days .btn{padding:0;font-size:15px;min-height:48px}.days .btn[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
 a.lnk{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;margin-top:10px}
 .ok{color:var(--acc);font-weight:600}
 @media (prefers-reduced-motion: reduce){.bar i{transition:none}}
@@ -83,7 +86,10 @@ a.lnk{display:flex;align-items:center;justify-content:center;min-height:48px;bor
 {
 /* ---------- text ---------- */
 const T={
-en:{ttl:'Calisthenics coach',today:'Today',nums:'My numbers',log:'Log',week:'Week',of:'of',session:'Session',cycle:'Cycle',
+en:{ttl:'Calisthenics coach',today:'Today',nums:'My numbers',log:'Progress',
+hist:'History',progH:'Your progress',thisWeek:'This week',ofThree:'{d} of 3 workouts',streak:'Weeks in a row with all 3 workouts',total:'Workouts done',testsH:'Test day results',firstT:'First test',lastT:'Latest test',change:'Change',retestLater:'Your gains show here after the retest at the end of week 4.',trainToday:'Training day today',restToday:'Rest day today. Next workout: {d}',restNone:'Rest day today',daysH:'Training days',daysP:'Pick the days you plan to train. 3 days with a rest day between works best.',dayN:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mWeek:'Week {w} done. Well done!',mAll:'All 4 weeks done. Great work!',mBeat:'New best: {x}',
+enc:{set:['Good set','Nice work','Strong set','Well done','That is the way'],mid:['Halfway there','Halfway through the round, keep going','Half done, stay strong'],last:['Last round. Strong finish','Last round, you have got this','Final round, finish strong'],finish:['Great session','You showed up and did the work','Another one done']},
+week:'Week',of:'of',session:'Session',cycle:'Cycle',
 noTest:'Start with the test day',noTestP:'You do each exercise once for as many clean reps as you can, so the app can set your targets. It takes about 20 minutes.',
 startTest:'Start test day',enterInstead:'I already have my numbers',
 todayIs:'Today: week {w}, session {s} of 3',retestIs:'Today: week 4 retest',
@@ -105,7 +111,10 @@ resetH:'Start over',resetB:'Clear my numbers and log',resetQ:'Clear everything a
 testDay:'Test day',retest:'Retest',sessionL:'Session',good1:'went well',hard1:'too hard',
 voice:{rest:'Rest',go:'Go',switch:'Switch sides',done:'Done',next:'Next: ',reps:'reps',each:'each leg',secs:'seconds',march:'2 minutes',getready:'Get ready',ten:'10 seconds left',last:'Last one',good:'Done. Good work',switchLegs:'Switch legs',restFor:'Rest {s} seconds',roundRest:'Rest between rounds, {s} seconds',pressStart:'Press start when you are in position',halfway:'switch sides halfway',testReps:'As many clean reps as you can, then type the number',testHold:'Press start, then hold as long as you can',testRest:'Rest before the next test',finish:'Workout finished. Well done',sample:'This is your trainer. Ready when you are.',test:'test'},
 pause:'Pause',resume:'Resume',voiceOn:'Voice: on',voiceOff:'Voice: off',voiceH:'Trainer voice',voiceP:'The trainer says each step, counts your reps at a steady pace and counts down the timers. Turn the silent switch off and the volume up. Tap the button to hear it.',testVoice:'Test the voice',vPick:'Voice',vAuto:'Automatic',vNone:'No voices listed yet for this language. Wait a moment, or reopen the app.',vHelp:'Names usually tell you if a voice is male or female. The list shows the voices your iPhone lets web apps use.',tempo:'Reps are counted at a steady pace, about 3 to 5 seconds each. Tap Pause if you need more time.'},
-gr:{ttl:'Προπονητής γυμναστικής',today:'Σήμερα',nums:'Οι αριθμοί μου',log:'Ιστορικό',week:'Εβδομάδα',of:'από',session:'Προπόνηση',cycle:'Κύκλος',
+gr:{ttl:'Προπονητής γυμναστικής',today:'Σήμερα',nums:'Οι αριθμοί μου',log:'Πρόοδος',
+hist:'Ιστορικό',progH:'Η πρόοδός σας',thisWeek:'Αυτή την εβδομάδα',ofThree:'{d} από 3 προπονήσεις',streak:'Συνεχόμενες εβδομάδες με 3 προπονήσεις',total:'Προπονήσεις συνολικά',testsH:'Αποτελέσματα τεστ',firstT:'Πρώτο τεστ',lastT:'Τελευταίο τεστ',change:'Διαφορά',retestLater:'Τη βελτίωσή σας θα τη δείτε εδώ μετά το νέο τεστ στο τέλος της 4ης εβδομάδας.',trainToday:'Σήμερα είναι μέρα προπόνησης',restToday:'Σήμερα ξεκούραση. Επόμενη προπόνηση: {d}',restNone:'Σήμερα ξεκούραση',daysH:'Μέρες προπόνησης',daysP:'Διαλέξτε τις μέρες που θα προπονείστε. 3 μέρες με μια μέρα ξεκούραση ανάμεσα είναι το καλύτερο.',dayN:['Κυρ','Δευ','Τρί','Τετ','Πέμ','Παρ','Σάβ'],mWeek:'Η εβδομάδα {w} τελείωσε. Μπράβο!',mAll:'Τελειώσατε και τις 4 εβδομάδες. Εξαιρετικά!',mBeat:'Νέο ρεκόρ: {x}',
+enc:{set:['Ωραίο σετ','Μπράβο','Δυνατό σετ','Πολύ καλά','Έτσι μπράβο'],mid:['Στη μέση του γύρου','Μισός γύρος, συνεχίστε','Στα μισά, δυνατά'],last:['Τελευταίος γύρος, δυνατό φινάλε','Τελευταίος γύρος, το έχετε','Τελευταίος γύρος, τελειώστε δυνατά'],finish:['Εξαιρετική προπόνηση','Ήρθατε και την κάνατε','Άλλη μία ολοκληρώθηκε']},
+week:'Εβδομάδα',of:'από',session:'Προπόνηση',cycle:'Κύκλος',
 noTest:'Ξεκινήστε με την ημέρα τεστ',noTestP:'Κάνετε κάθε άσκηση μία φορά για όσες σωστές επαναλήψεις μπορείτε, ώστε η εφαρμογή να βάλει τους στόχους σας. Διαρκεί περίπου 20 λεπτά.',
 startTest:'Έναρξη τεστ',enterInstead:'Έχω ήδη τους αριθμούς μου',
 todayIs:'Σήμερα: εβδομάδα {w}, προπόνηση {s} από 3',retestIs:'Σήμερα: νέο τεστ 4ης εβδομάδας',
@@ -160,8 +169,8 @@ function attachFig(root,id,phaseEl){fig=MV&&MV.M[id]?MV.make(root,id,phaseEl,()=
 function drawFig(dt){if(fig&&fig.alive())fig.step(dt)}
 
 /* ---------- state & storage ---------- */
-const blank=()=>({test:null,ver:{pu:'s',sq:'s',lu:'s',pl:'s',fk:'s',yr:'s'},week:1,done:0,hard:false,cycle:1,lang:'en',voice:true,vname:{en:'',gr:''}});
-let S=blank(),logs=[],lang='en',tab='to',run=null,flash='';
+const blank=()=>({test:null,ver:{pu:'s',sq:'s',lu:'s',pl:'s',fk:'s',yr:'s'},week:1,done:0,hard:false,cycle:1,lang:'en',voice:true,vname:{en:'',gr:''},days:[1,3,5]});
+let S=blank(),logs=[],lang='en',tab='to',run=null,flash='',mile='';
 try{const l=JSON.parse(localStorage.getItem('cc-state')||'null');if(l&&typeof l==='object')S=Object.assign(blank(),l);const lg=JSON.parse(localStorage.getItem('cc-logs')||'[]');if(Array.isArray(lg))logs=lg}catch(e){}
 lang=S.lang==='gr'?'gr':'en';
 const L=()=>T[lang];
@@ -210,6 +219,7 @@ function say(text,o={}){
     speechSynthesis.speak(u)}catch(e){if(fin)setTimeout(fin,600)}
 }
 const V=()=>L().voice;
+const lastEnc={};function enc(k){const a=L().enc[k];let x;do{x=a[Math.floor(Math.random()*a.length)]}while(a.length>1&&x===lastEnc[k]);lastEnc[k]=x;return x}
 const join=(...a)=>a.filter(Boolean).map(x=>String(x).trim().replace(/[.;:]+$/,'')).join('. ')+'.';
 // Which cue line of each move is spoken as its form tip.
 const TIPI={mr:1,br:1,sb:0,wm:1,pu:0,sq:0,lu:0,pl:1,fk:2,yr:1,oa:1,rl:0,th:1,so:1,hs:1};
@@ -229,9 +239,9 @@ function sessionSteps(){
   const w=S.week,W=WEEKS[w-1],s=warmSteps();
   for(let r=1;r<=W.sets;r++){
     EX.forEach((e,i)=>{
-      const sub=fmt(L().round,{r,n:W.sets}),cue=e.v[lang][S.ver[e.id]]+'. '+e.cue[lang];
-      if(e.hold)s.push({k:'hold',title:nm(e),sub,secs:target(e.id,w),cue,fig:e.id,voice:nm(e)});
-      else s.push({k:'reps',title:nm(e),sub,big:String(target(e.id,w)),unit:L().reps+(e.each?(lang==='en'?' each leg':' κάθε πόδι'):''),each:!!e.each,cue,fig:e.id,voice:nm(e)});
+      const sub=fmt(L().round,{r,n:W.sets}),cue=e.v[lang][S.ver[e.id]]+'. '+e.cue[lang],fl={mid:i===3?1:0,lastR:r===W.sets&&W.sets>1&&i===0?1:0};
+      if(e.hold)s.push(Object.assign({k:'hold',title:nm(e),sub,secs:target(e.id,w),cue,fig:e.id,voice:nm(e)},fl));
+      else s.push(Object.assign({k:'reps',title:nm(e),sub,big:String(target(e.id,w)),unit:L().reps+(e.each?(lang==='en'?' each leg':' κάθε πόδι'):''),each:!!e.each,cue,fig:e.id,voice:nm(e)},fl));
       if(i<EX.length-1)s.push({k:'timer',title:L().restS,sub,secs:15,rest:1,nextName:nm(EX[i+1])});
     });
     if(r<W.sets)s.push({k:'timer',title:L().restB,sub:fmt(L().round,{r,n:W.sets}),secs:W.rest,rest:1,round:1,nextName:nm(EX[0])});
@@ -272,7 +282,7 @@ function tick(now){
         if(st.half&&after===Math.floor(st.secs/2))say(V().switch);
         updTime();
       }
-      if(run.left<=0){beep(1320,300);if(st.rest)say(V().go+(st.nextName?'. '+st.nextName:''));else if(st.k==='hold')say(V().good);else say(V().done);stepTo(run.i+1);return requestAnimationFrame(tick)}
+      if(run.left<=0){beep(1320,300);if(st.rest)say(V().go+(st.nextName?'. '+st.nextName:''));else if(st.k==='hold')say(enc('set'));else say(V().done);stepTo(run.i+1);return requestAnimationFrame(tick)}
     }
     if(run.on&&st.k==='thold'){run.sw+=dt/1000;updTime()}
   }
@@ -293,15 +303,16 @@ function countTick(st,dt){
     for(const [t,wi] of C.w)if(at(t))say(r===c.n-1&&t===0?V().last:WORDS[lang][wi],{cut:false});
     if(at(C.n)){const k=r+1,half=c.each?c.n/2:0,shown=half&&k>half?k-half:k;beep(1040,60);
       const rc=document.getElementById('rc');if(rc)rc.textContent=shown+' / '+(half||c.n);
-      if(k>=c.n){c.on=false;say(shown+'. '+V().good);const i=run.i,tok=run.tok;setTimeout(()=>{if(run&&run.i===i&&run.tok===tok)stepTo(i+1)},2600)}
+      if(k>=c.n){c.on=false;say(shown+'. '+enc('set'));const i=run.i,tok=run.tok;setTimeout(()=>{if(run&&run.i===i&&run.tok===tok)stepTo(i+1)},2600)}
       else if(half&&k===half)say(shown+'. '+V().switchLegs,{cut:false});
       else say(String(shown),{cut:false})}
   }
 }
 function introOf(st){
   const v=V(),tip=st.fig?tipOf(st.fig):'';
-  if(st.k==='reps')return join(st.title,st.big+' '+v.reps+(st.each?' '+v.each:''),tip);
-  if(st.k==='hold')return join(st.title,st.secs+' '+v.secs,tip,v.pressStart);
+  const pre=st.lastR?enc('last'):st.mid?enc('mid'):'';
+  if(st.k==='reps')return join(pre,st.title,st.big+' '+v.reps+(st.each?' '+v.each:''),tip);
+  if(st.k==='hold')return join(pre,st.title,st.secs+' '+v.secs,tip,v.pressStart);
   if(st.k==='timer'){
     if(st.rest)return join(st.round?fmt(v.roundRest,{s:st.secs}):fmt(v.restFor,{s:st.secs}),st.nextName?v.next+st.nextName:'');
     if(st.half)return join(st.title,st.secs+' '+v.secs+', '+v.halfway,tip);
@@ -315,14 +326,14 @@ function renderRun(){
   fig=null;
   if(st.k==='finish'){
     m.innerHTML=`<section class="player"><h2>${esc(L().finish)}</h2><p>${esc(L().howFelt)}</p><div class="btns one"><button class="btn" id="fg">${esc(L().good)}</button><button class="btn sec" id="fh">${esc(L().hard)}</button></div></section>`;
-    say(V().finish);
-    const fin=hard=>{addLog({ts:Date.now(),kind:'s',week:S.week,cycle:S.cycle,hard});S.done++;if(hard)S.hard=true;save();run=null;wake(false);render()};
+    say(join(V().finish,enc('finish')));
+    const fin=hard=>{addLog({ts:Date.now(),kind:'s',week:S.week,cycle:S.cycle,hard});S.done++;if(hard)S.hard=true;if(S.week<4&&S.done===3){mile=fmt(L().mWeek,{w:S.week});say(mile)}save();run=null;wake(false);render()};
     document.getElementById('fg').onclick=()=>fin(false);document.getElementById('fh').onclick=()=>fin(true);return;
   }
   if(st.k==='tfinish'){
     const r=run.res,EXs=EX.map(e=>`<tr><td>${esc(nm(e))}</td><td>${esc(r[e.id]??'')} ${e.hold?esc(L().sec):esc(L().reps)}</td></tr>`).join('');
     m.innerHTML=`<section class="player"><h2>${esc(L().finish)}</h2><div class="tw"><table><tbody>${EXs}</tbody></table></div><p>${esc(L().testSaved)}</p><div class="btns one"><button class="btn" id="tf">${esc(L().done)}</button></div></section>`;
-    document.getElementById('tf').onclick=()=>{const retest=!!S.test;S.test=Object.assign({},S.test||{},run.res);addLog({ts:Date.now(),kind:'t',cycle:S.cycle,test:Object.assign({},S.test)});if(retest)S.cycle++;S.week=1;S.done=0;S.hard=false;save();run=null;wake(false);render()};return;
+    document.getElementById('tf').onclick=()=>{const retest=!!S.test;if(retest){const beat=EX.filter(e=>run.res[e.id]!=null&&S.test[e.id]!=null&&Number(run.res[e.id])>Number(S.test[e.id])).map(e=>nm(e));mile=L().mAll+(beat.length?' '+fmt(L().mBeat,{x:beat.join(', ')})+'.':'');say(mile)}S.test=Object.assign({},S.test||{},run.res);addLog({ts:Date.now(),kind:'t',cycle:S.cycle,test:Object.assign({},S.test)});if(retest)S.cycle++;S.week=1;S.done=0;S.hard=false;save();run=null;wake(false);render()};return;
   }
   const pct=Math.round(run.i/(n-1)*100);
   let body='',btns='';
@@ -371,27 +382,43 @@ function headerUI(){
   document.getElementById('len').setAttribute('aria-pressed',lang==='en');document.getElementById('lgr').setAttribute('aria-pressed',lang==='gr');
 }
 function targetsTable(w){return `<div class="tw"><table><thead><tr><th></th><th>${esc(L().week)} ${w}</th></tr></thead><tbody>${EX.map(e=>`<tr><td>${esc(nm(e))} <span class="muted">(${esc(T[lang].ver[S.ver[e.id]])})</span></td><td>${WEEKS[w-1].sets} × ${target(e.id,w)} ${e.hold?esc(L().sec):esc(L().reps)}</td></tr>`).join('')}</tbody></table></div>`}
+function dayLine(){const d=new Date().getDay(),days=Array.isArray(S.days)?S.days:[];if(!days.length)return '';if(days.includes(d))return L().trainToday;for(let k=1;k<=7;k++){const x=(d+k)%7;if(days.includes(x))return fmt(L().restToday,{d:L().dayN[x]})}return L().restNone}
+function topHTML(){const dl=S.test?dayLine():'';let h='';if(mile)h+=`<section><p class="ok mile">${esc(mile)}</p></section>`;if(dl)h+=`<section><p class="dayl">${esc(dl)}</p></section>`;mile='';return h}
+function wkKey(ts){const d=new Date(ts);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
+function progressHTML(){
+  const ses=logs.filter(x=>x.kind==='s'),per={};for(const x of ses){const k=wkKey(x.ts);per[k]=(per[k]||0)+1}
+  let k=wkKey(Date.now());if((per[k]||0)<3){const d=new Date(k);d.setDate(d.getDate()-7);k=d.getTime()}
+  let streak=0;while((per[k]||0)>=3){streak++;const d=new Date(k);d.setDate(d.getDate()-7);k=d.getTime()}
+  const tests=logs.filter(x=>x.kind==='t'&&x.test).sort((a,b)=>a.ts-b.ts),first=tests[0]?tests[0].test:S.test,last=tests.length>1?tests[tests.length-1].test:null;
+  let tt='';if(first){tt=`<div class="tw"><table><thead><tr><th></th><th>${esc(L().firstT)}</th>${last?`<th>${esc(L().lastT)}</th><th>${esc(L().change)}</th>`:''}</tr></thead><tbody>${EX.map(e=>{const f=first[e.id],l=last?last[e.id]:null,dd=(f!=null&&l!=null)?l-f:null;return `<tr><td>${esc(nm(e))}</td><td>${esc(f??'–')}</td>${last?`<td>${esc(l??'–')}</td><td>${dd==null?'–':esc((dd>0?'+':'')+dd)}</td>`:''}</tr>`}).join('')}</tbody></table></div>${last?'':`<p class="note">${esc(L().retestLater)}</p>`}`}
+  const done=Math.min(S.done,3);
+  return `<section><h2>${esc(L().progH)}</h2><h3>${esc(L().thisWeek)}</h3><div class="week">${[1,2,3].map(i=>`<span class="${i<=done?'on':''}"></span>`).join('')}</div><p>${esc(fmt(L().ofThree,{d:done}))}</p>
+<div class="kp"><div><b>${streak}</b><span>${esc(L().streak)}</span></div><div><b>${ses.length}</b><span>${esc(L().total)}</span></div></div>${tt?`<h3>${esc(L().testsH)}</h3>`+tt:''}</section>`;
+}
 function render(){
   headerUI();const m=document.getElementById('m');fig=null;
   if(run&&tab==='to'){renderRun();return}
   if(tab==='to'){
-    if(!S.test){m.innerHTML=`<section><h2>${esc(L().noTest)}</h2><p>${esc(L().noTestP)}</p><div class="btns one"><button class="btn" id="st">${esc(L().startTest)}</button><button class="btn sec" id="ei">${esc(L().enterInstead)}</button></div></section><section><p class="note warn">${esc(L().safety)}</p><a class="lnk" href="exercises.html">${esc(L().exAll)}</a></section>`;
+    const top=topHTML();
+    if(!S.test){m.innerHTML=top+`<section><h2>${esc(L().noTest)}</h2><p>${esc(L().noTestP)}</p><div class="btns one"><button class="btn" id="st">${esc(L().startTest)}</button><button class="btn sec" id="ei">${esc(L().enterInstead)}</button></div></section><section><p class="note warn">${esc(L().safety)}</p><a class="lnk" href="exercises.html">${esc(L().exAll)}</a></section>`;
       document.getElementById('st').onclick=()=>startRun('test');document.getElementById('ei').onclick=()=>{tab='nu';render()};return}
     if(S.week<4&&S.done>=3){
-      m.innerHTML=`<section><h2>${esc(fmt(L().weekDone,{w:S.week}))}</h2><p>${esc(S.hard?L().sugRepeat:L().sugMove)}</p><div class="btns one"><button class="btn${S.hard?' sec':''}" id="mv">${esc(fmt(L().moveOn,{n:S.week+1}))}</button><button class="btn${S.hard?'':' sec'}" id="rp">${esc(fmt(L().repeat,{w:S.week}))}</button></div></section>`;
+      m.innerHTML=top+`<section><h2>${esc(fmt(L().weekDone,{w:S.week}))}</h2><p>${esc(S.hard?L().sugRepeat:L().sugMove)}</p><div class="btns one"><button class="btn${S.hard?' sec':''}" id="mv">${esc(fmt(L().moveOn,{n:S.week+1}))}</button><button class="btn${S.hard?'':' sec'}" id="rp">${esc(fmt(L().repeat,{w:S.week}))}</button></div></section>`;
       document.getElementById('mv').onclick=()=>{S.week++;S.done=0;S.hard=false;save();render()};
       document.getElementById('rp').onclick=()=>{S.done=0;S.hard=false;save();render()};return}
-    if(isRetest()){m.innerHTML=`<section><h2>${esc(L().retestIs)}</h2><p>${esc(L().noTestP)}</p><div class="btns one"><button class="btn" id="st">${esc(L().startTest)}</button></div></section>`;document.getElementById('st').onclick=()=>startRun('test');return}
+    if(isRetest()){m.innerHTML=top+`<section><h2>${esc(L().retestIs)}</h2><p>${esc(L().noTestP)}</p><div class="btns one"><button class="btn" id="st">${esc(L().startTest)}</button></div></section>`;document.getElementById('st').onclick=()=>startRun('test');return}
     const W=WEEKS[S.week-1];
-    m.innerHTML=`<section><h2>${esc(fmt(L().todayIs,{w:S.week,s:S.done+1}))}</h2><div class="week">${[1,2,3,4].map(i=>`<span class="${i<=S.week?'on':''}"></span>`).join('')}</div><p class="muted">${esc(fmt(L().plan,{n:W.sets}))}</p><div class="btns one"><button class="btn" id="st">${esc(L().start)}</button></div></section>
+    m.innerHTML=top+`<section><h2>${esc(fmt(L().todayIs,{w:S.week,s:S.done+1}))}</h2><div class="week">${[1,2,3,4].map(i=>`<span class="${i<=S.week?'on':''}"></span>`).join('')}</div><p class="muted">${esc(fmt(L().plan,{n:W.sets}))}</p><div class="btns one"><button class="btn" id="st">${esc(L().start)}</button></div></section>
 <section><h3>${esc(L().targets)}</h3>${targetsTable(S.week)}</section><section><p class="note warn">${esc(L().safety)}</p><p class="note">${esc(L().screen)}</p><p class="note">${esc(L().saveLocal)}</p></section><section><a class="lnk" href="exercises.html">${esc(L().exAll)}</a></section>`;
     document.getElementById('st').onclick=()=>startRun('session');return;
   }
   if(tab==='nu'){
     const rows=EX.map(e=>`<div class="ex"><label for="n-${e.id}">${esc(nm(e))} (${e.hold?esc(L().sec):esc(L().reps)})</label><input id="n-${e.id}" type="number" inputmode="numeric" min="0" max="300" value="${esc(S.test?S.test[e.id]??'':'')}"><select id="v-${e.id}" aria-label="${esc(nm(e))}">${['e','s','h'].map(k=>`<option value="${k}"${S.ver[e.id]===k?' selected':''}>${esc(T[lang].ver[k])}: ${esc(e.v[lang][k])}</option>`).join('')}</select></div>`).join('');
     m.innerHTML=`<section><h2>${esc(L().numsH)}</h2><p class="muted">${esc(L().numsP)}</p><div>${rows}</div><div class="btns one"><button class="btn" id="sv">${esc(L().save)}</button></div></section>${S.test?`<section><h3>${esc(L().targets)}</h3>${targetsTable(S.week)}</section>`:''}
+<section><h3>${esc(L().daysH)}</h3><p class="muted">${esc(L().daysP)}</p><div class="days">${[1,2,3,4,5,6,0].map(d=>`<button class="btn sec dbt" data-d="${d}" aria-pressed="${(S.days||[]).includes(d)}">${esc(L().dayN[d])}</button>`).join('')}</div></section>
 <section><h3>${esc(L().voiceH)}</h3><p class="muted">${esc(L().voiceP)}</p><label for="vs" style="display:block;font-weight:600;margin-top:10px">${esc(L().vPick)}</label><select id="vs"></select><p class="note" id="vn"></p><p class="note">${esc(L().vHelp)}</p><div class="btns"><button class="btn sec" id="vt">${esc(L().testVoice)}</button><button class="btn sec" id="vo2">${esc(S.voice===false?L().voiceOff:L().voiceOn)}</button></div></section>
 <section><h3>${esc(L().resetH)}</h3><button class="btn sec" id="rs">${esc(L().resetB)}</button></section>`;
+    for(const b of document.querySelectorAll('.dbt'))b.onclick=()=>{const d=+b.dataset.d,ds=new Set(Array.isArray(S.days)?S.days:[]);ds.has(d)?ds.delete(d):ds.add(d);S.days=[...ds].sort();save();b.setAttribute('aria-pressed',ds.has(d))};
     fillVoiceList();document.getElementById('vs').onchange=e=>{S.vname=Object.assign({en:'',gr:''},S.vname);S.vname[lang]=e.target.value;save();say(V().sample)};
     document.getElementById('vt').onclick=()=>{beep(880,80);say(V().sample)};
     document.getElementById('vo2').onclick=()=>{S.voice=S.voice===false;save();render()};
@@ -404,7 +431,7 @@ function render(){
     const items=logs.map(x=>{const d=new Date(x.ts),ds=d.toLocaleDateString(lang==='en'?'en-US':'el-GR',{weekday:'short',month:'short',day:'numeric'});
       const what=x.kind==='t'?(L().testDay+': '+EX.map(e=>nm(e)+' '+(x.test&&x.test[e.id]!=null?x.test[e.id]:'–')).join(', ')):(L().week+' '+x.week+' · '+L().sessionL+' · '+(x.hard?L().hard1:L().good1));
       return `<li><b>${esc(ds)}</b> · ${esc(what)}</li>`}).join('');
-    m.innerHTML=`<section><h2>${esc(L().log)}</h2>${items?`<ul class="log">${items}</ul>`:`<p class="muted">${esc(L().logEmpty)}</p>`}</section>
+    m.innerHTML=progressHTML()+`<section><h2>${esc(L().hist)}</h2>${items?`<ul class="log">${items}</ul>`:`<p class="muted">${esc(L().logEmpty)}</p>`}</section>
 <section><h3>${esc(L().backupH)}</h3><p class="muted">${esc(L().backupP)}</p>${flash?`<p class="ok" role="status">${esc(flash)}</p>`:''}<div class="btns one"><button class="btn sec" id="bx">${esc(L().exportB)}</button><button class="btn sec" id="bi">${esc(L().importB)}</button></div><input type="file" id="bf" hidden></section>`;
     flash='';
     document.getElementById('bx').onclick=exportBackup;

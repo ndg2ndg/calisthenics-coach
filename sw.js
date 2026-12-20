@@ -1,5 +1,5 @@
 // Offline cache for the Calisthenics coach. Change VERSION whenever a file changes.
-const VERSION = 'cc-v3';
+const VERSION = 'cc-v4';
 const FILES = ['./', './index.html', './exercises.html', './moves.js', './manifest.webmanifest',
   './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
