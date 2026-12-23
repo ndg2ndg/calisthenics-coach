@@ -66,7 +66,9 @@ svg{width:100%;height:auto;display:block;max-height:34vh}
 .log{padding:0;margin:0}
 .note{font-size:14px;color:var(--soft);margin-top:10px}
 .warn{border-left:4px solid var(--acc);padding-left:10px}
-.mile{font-size:20px;margin:0}.dayl{font-weight:600;margin:0}
+.mile{font-size:20px;margin:0}
+.opts{display:grid;gap:8px;margin:8px 0 14px}.opts.two{grid-template-columns:1fr 1fr}.opt{text-align:left}.opt[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.sq{margin:0 0 14px}.sq p{margin:0 0 6px}.yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hw{display:flex;gap:8px;align-items:center;margin:6px 0 12px;flex-wrap:wrap}.hw input{width:88px}.su1{border:2px solid var(--acc)}.err{color:var(--acc);font-weight:600}.dayl{font-weight:600;margin:0}
 .kp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0}.kp div{background:var(--bg);border-radius:12px;padding:10px 12px}.kp b{display:block;font-size:34px;line-height:1.1}.kp span{font-size:14px;color:var(--soft)}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.days .btn{padding:0;font-size:15px;min-height:48px}.days .btn[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
 a.lnk{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;margin-top:10px}
@@ -87,7 +89,28 @@ a.lnk{display:flex;align-items:center;justify-content:center;min-height:48px;bor
 /* ---------- text ---------- */
 const T={
 en:{ttl:'Calisthenics coach',today:'Today',nums:'My numbers',log:'Progress',
-hist:'History',progH:'Your progress',thisWeek:'This week',ofThree:'{d} of 3 workouts',streak:'Weeks in a row with all 3 workouts',total:'Workouts done',testsH:'Test day results',firstT:'First test',lastT:'Latest test',change:'Change',retestLater:'Your gains show here after the retest at the end of week 4.',trainToday:'Training day today',restToday:'Rest day today. Next workout: {d}',restNone:'Rest day today',daysH:'Training days',daysP:'Pick the days you plan to train. 3 days with a rest day between works best.',dayN:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mWeek:'Week {w} done. Well done!',mAll:'All 4 weeks done. Great work!',mBeat:'New best: {x}',
+hist:'History',
+lvl:{g:'Gentle start',s:'Standard'},
+su:{newH:'New: a 2-minute setup',newP:'A few questions fit the program to you. Your numbers and log stay as they are.',startSu:'Start setup',notNow:'Not now',
+firstH:'Start with a 2-minute setup',firstP:'A few questions about your health, your body and your goal. The app then picks the right level for you.',skip:'Skip setup, go to the test day',
+step:'Setup, step {s} of {n}',next:'Next',back:'Back',yes:'Yes',no:'No',answerAll:'Answer every question to go on.',
+safeH:'Health check',safeP:'Answer yes or no. These questions are based on the PAR-Q+ (2025 version), the standard check before starting to exercise. They are in our own words and are not the official form.',sick:'If you have a cold or a fever today, wait until you feel better.',
+q:['Has a doctor ever told you that you have a heart condition or high blood pressure?','Do you get chest pain at rest, in daily life, or when you are active?','In the last 12 months, have you lost your balance because of dizziness, or passed out? (Answer no if it only happened from breathing too fast.)','Do you have another long-term health condition, such as diabetes, lung disease or arthritis?','Do you take prescription medicine for a long-term condition?','Do you have, or have you had in the last 12 months, a bone, joint or muscle problem that more activity could make worse?','Has a doctor ever told you to exercise only under medical supervision?'],
+docH:'Check with your doctor first',docP:'You answered yes to:',docP2:'Please talk to your doctor before you start, and show them this list. The official PAR-Q+ form and its follow-up questions are at eparmedx.com.',docOk:'My doctor says I can start',
+aboutH:'About you',ageL:'Age',ages:{a:'Under 50',b:'50 to 64',c:'65 to 74',d:'75 or older'},unitsL:'Units',us:'Feet and pounds',met:'cm and kg',hL:'Height',wL:'Weight',ft:'ft',inch:'in',cm:'cm',lb:'lb',kg:'kg',hwBad:'Enter your height and weight.',actL:'How active are you now?',acts:{n:'Hardly at all',l:'Light: some walking',r:'Regular exercise, 2 or more days a week'},
+limH:'Limits',jointsL:'Any knee, hip, back or shoulder problems? Tap all that apply, or none.',joints:{knee:'Knee',hip:'Hip',back:'Back',shoulder:'Shoulder'},floorL:'Getting down to the floor and back up is:',floors:{e:'Easy',h:'Hard, or I need help',c:'Something I can\'t do'},
+goalH:'Goal and time',goalL:'What do you want most?',goals:{s:'Get stronger',w:'Lose weight',m:'Stay mobile and steady'},daysL:'How many days a week can you train?',d2:'2 days',d3:'3 days',d2n:'With 2 days, each program week of 3 workouts takes a little longer. That is fine.',
+resH:'Your level',recG:'I suggest Gentle start',recS:'I suggest the Standard program',why:'Why:',
+rs:{safety:'You answered yes in the health check',age75:'Your age group',age65:'Your age group and how active you are now',bmi:'Your height and weight',floor:'Getting down to the floor is hard',joints:'The joint problems you noted'},
+sOK:'Nothing in your answers points to a gentler start.',
+gDesc:'Gentle start: wall push-ups, sit to stand from a chair, heel raises holding a chair, wall plank, seated march and standing Y raises, with seated stretches to finish. No floor work.',
+sDesc:'Standard: push-ups, squats, rear lunges, plank, flutter kicks and prone Y raises.',
+floorSwap:'Because the floor is hard for you, the floor moves are swapped for wall and chair moves.',
+walkTip:'Easy walks on your rest days help too. Build up toward 150 minutes a week.',
+useG:'Use Gentle start',useS:'Use Standard',
+saved:'Setup saved: {l}. Next is the test day, to set your numbers.',savedKeep:'Setup saved: {l}. Your numbers and log stay as they are.',
+levelH:'Your level',redo:'Redo setup',none:'Not set up yet',noFloorOn:'Floor moves are swapped for wall and chair moves.'},
+progH:'Your progress',thisWeek:'This week',ofThree:'{d} of 3 workouts',streak:'Weeks in a row with all 3 workouts',total:'Workouts done',testsH:'Test day results',firstT:'First test',lastT:'Latest test',change:'Change',retestLater:'Your gains show here after the retest at the end of week 4.',trainToday:'Training day today',restToday:'Rest day today. Next workout: {d}',restNone:'Rest day today',daysH:'Training days',daysP:'Pick the days you plan to train. 3 days with a rest day between works best.',dayN:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mWeek:'Week {w} done. Well done!',mAll:'All 4 weeks done. Great work!',mBeat:'New best: {x}',
 enc:{set:['Good set','Nice work','Strong set','Well done','That is the way'],mid:['Halfway there','Halfway through the round, keep going','Half done, stay strong'],last:['Last round. Strong finish','Last round, you have got this','Final round, finish strong'],finish:['Great session','You showed up and did the work','Another one done']},
 week:'Week',of:'of',session:'Session',cycle:'Cycle',
 noTest:'Start with the test day',noTestP:'You do each exercise once for as many clean reps as you can, so the app can set your targets. It takes about 20 minutes.',
@@ -112,7 +135,28 @@ testDay:'Test day',retest:'Retest',sessionL:'Session',good1:'went well',hard1:'t
 voice:{rest:'Rest',go:'Go',switch:'Switch sides',done:'Done',next:'Next: ',reps:'reps',each:'each leg',secs:'seconds',march:'2 minutes',getready:'Get ready',ten:'10 seconds left',last:'Last one',good:'Done. Good work',switchLegs:'Switch legs',restFor:'Rest {s} seconds',roundRest:'Rest between rounds, {s} seconds',pressStart:'Press start when you are in position',halfway:'switch sides halfway',testReps:'As many clean reps as you can, then type the number',testHold:'Press start, then hold as long as you can',testRest:'Rest before the next test',finish:'Workout finished. Well done',sample:'This is your trainer. Ready when you are.',test:'test'},
 pause:'Pause',resume:'Resume',voiceOn:'Voice: on',voiceOff:'Voice: off',voiceH:'Trainer voice',voiceP:'The trainer says each step, counts your reps at a steady pace and counts down the timers. Turn the silent switch off and the volume up. Tap the button to hear it.',testVoice:'Test the voice',vPick:'Voice',vAuto:'Automatic',vNone:'No voices listed yet for this language. Wait a moment, or reopen the app.',vHelp:'Names usually tell you if a voice is male or female. The list shows the voices your iPhone lets web apps use.',tempo:'Reps are counted at a steady pace, about 3 to 5 seconds each. Tap Pause if you need more time.'},
 gr:{ttl:'Προπονητής γυμναστικής',today:'Σήμερα',nums:'Οι αριθμοί μου',log:'Πρόοδος',
-hist:'Ιστορικό',progH:'Η πρόοδός σας',thisWeek:'Αυτή την εβδομάδα',ofThree:'{d} από 3 προπονήσεις',streak:'Συνεχόμενες εβδομάδες με 3 προπονήσεις',total:'Προπονήσεις συνολικά',testsH:'Αποτελέσματα τεστ',firstT:'Πρώτο τεστ',lastT:'Τελευταίο τεστ',change:'Διαφορά',retestLater:'Τη βελτίωσή σας θα τη δείτε εδώ μετά το νέο τεστ στο τέλος της 4ης εβδομάδας.',trainToday:'Σήμερα είναι μέρα προπόνησης',restToday:'Σήμερα ξεκούραση. Επόμενη προπόνηση: {d}',restNone:'Σήμερα ξεκούραση',daysH:'Μέρες προπόνησης',daysP:'Διαλέξτε τις μέρες που θα προπονείστε. 3 μέρες με μια μέρα ξεκούραση ανάμεσα είναι το καλύτερο.',dayN:['Κυρ','Δευ','Τρί','Τετ','Πέμ','Παρ','Σάβ'],mWeek:'Η εβδομάδα {w} τελείωσε. Μπράβο!',mAll:'Τελειώσατε και τις 4 εβδομάδες. Εξαιρετικά!',mBeat:'Νέο ρεκόρ: {x}',
+hist:'Ιστορικό',
+lvl:{g:'Ήπιο ξεκίνημα',s:'Κανονικό'},
+su:{newH:'Νέο: ρύθμιση 2 λεπτών',newP:'Λίγες ερωτήσεις προσαρμόζουν το πρόγραμμα σε εσάς. Οι αριθμοί και το ιστορικό σας μένουν ως έχουν.',startSu:'Έναρξη ρύθμισης',notNow:'Όχι τώρα',
+firstH:'Ξεκινήστε με μια ρύθμιση 2 λεπτών',firstP:'Λίγες ερωτήσεις για την υγεία, το σώμα και τον στόχο σας. Μετά η εφαρμογή διαλέγει το σωστό επίπεδο για εσάς.',skip:'Παράλειψη, πάμε στην ημέρα τεστ',
+step:'Ρύθμιση, βήμα {s} από {n}',next:'Επόμενο',back:'Πίσω',yes:'Ναι',no:'Όχι',answerAll:'Απαντήστε σε όλες τις ερωτήσεις για να συνεχίσετε.',
+safeH:'Έλεγχος υγείας',safeP:'Απαντήστε ναι ή όχι. Οι ερωτήσεις βασίζονται στο PAR-Q+ (έκδοση 2025), τον καθιερωμένο έλεγχο πριν ξεκινήσει κανείς άσκηση. Είναι γραμμένες με δικά μας λόγια και δεν είναι το επίσημο έντυπο.',sick:'Αν σήμερα έχετε κρυολόγημα ή πυρετό, περιμένετε να νιώσετε καλύτερα.',
+q:['Σας έχει πει ποτέ γιατρός ότι έχετε καρδιοπάθεια ή υψηλή αρτηριακή πίεση;','Νιώθετε πόνο στο στήθος σε ηρεμία, στην καθημερινότητα ή όταν κινείστε;','Τους τελευταίους 12 μήνες χάσατε την ισορροπία σας από ζάλη ή λιποθυμήσατε; (Απαντήστε όχι αν συνέβη μόνο από γρήγορη αναπνοή.)','Έχετε άλλη χρόνια πάθηση, π.χ. διαβήτη, πάθηση των πνευμόνων ή αρθρίτιδα;','Παίρνετε συνταγογραφούμενα φάρμακα για χρόνια πάθηση;','Έχετε, ή είχατε τους τελευταίους 12 μήνες, πρόβλημα σε οστά, αρθρώσεις ή μύες που μπορεί να χειροτερέψει με περισσότερη κίνηση;','Σας έχει πει ποτέ γιατρός να ασκείστε μόνο με ιατρική επίβλεψη;'],
+docH:'Μιλήστε πρώτα με τον γιατρό σας',docP:'Απαντήσατε ναι στα:',docP2:'Μιλήστε με τον γιατρό σας πριν ξεκινήσετε και δείξτε του αυτή τη λίστα. Το επίσημο έντυπο PAR-Q+ και οι συμπληρωματικές ερωτήσεις του είναι στο eparmedx.com.',docOk:'Ο γιατρός μου είπε ότι μπορώ να ξεκινήσω',
+aboutH:'Για εσάς',ageL:'Ηλικία',ages:{a:'Κάτω από 50',b:'50 έως 64',c:'65 έως 74',d:'75 και άνω'},unitsL:'Μονάδες',us:'Πόδια και λίβρες',met:'Εκατοστά και κιλά',hL:'Ύψος',wL:'Βάρος',ft:'πόδια',inch:'ίντσες',cm:'εκ.',lb:'λίβρες',kg:'κιλά',hwBad:'Γράψτε το ύψος και το βάρος σας.',actL:'Πόσο δραστήριοι είστε τώρα;',acts:{n:'Σχεδόν καθόλου',l:'Λίγο: κάποιο περπάτημα',r:'Τακτική άσκηση, 2 ή περισσότερες μέρες την εβδομάδα'},
+limH:'Περιορισμοί',jointsL:'Προβλήματα σε γόνατο, ισχίο, μέση ή ώμο; Πατήστε όσα ισχύουν, ή κανένα.',joints:{knee:'Γόνατο',hip:'Ισχίο',back:'Μέση',shoulder:'Ώμος'},floorL:'Να κατεβώ στο πάτωμα και να σηκωθώ είναι:',floors:{e:'Εύκολο',h:'Δύσκολο, ή χρειάζομαι βοήθεια',c:'Κάτι που δεν μπορώ'},
+goalH:'Στόχος και χρόνος',goalL:'Τι θέλετε περισσότερο;',goals:{s:'Να δυναμώσω',w:'Να χάσω βάρος',m:'Να μείνω ευκίνητος και σταθερός'},daysL:'Πόσες μέρες την εβδομάδα μπορείτε να προπονείστε;',d2:'2 μέρες',d3:'3 μέρες',d2n:'Με 2 μέρες, κάθε εβδομάδα του προγράμματος με 3 προπονήσεις κρατά λίγο περισσότερο. Δεν πειράζει.',
+resH:'Το επίπεδό σας',recG:'Προτείνω το Ήπιο ξεκίνημα',recS:'Προτείνω το Κανονικό πρόγραμμα',why:'Γιατί:',
+rs:{safety:'Απαντήσατε ναι στον έλεγχο υγείας',age75:'Η ηλικία σας',age65:'Η ηλικία σας και πόσο δραστήριοι είστε τώρα',bmi:'Το ύψος και το βάρος σας',floor:'Είναι δύσκολο να κατεβείτε στο πάτωμα',joints:'Τα προβλήματα στις αρθρώσεις που σημειώσατε'},
+sOK:'Τίποτα στις απαντήσεις σας δεν δείχνει ανάγκη για πιο ήπιο ξεκίνημα.',
+gDesc:'Ήπιο ξεκίνημα: κάμψεις στον τοίχο, σήκωμα από καρέκλα, άνοδος στις μύτες με στήριξη σε καρέκλα, σανίδα στον τοίχο, βάδισμα σε καρέκλα και άρσεις Y όρθιοι, με διατάσεις σε καρέκλα στο τέλος. Χωρίς ασκήσεις στο πάτωμα.',
+sDesc:'Κανονικό: κάμψεις, καθίσματα, πίσω προβολές, σανίδα, ψαλιδάκι και άρσεις Y μπρούμυτα.',
+floorSwap:'Επειδή το πάτωμα είναι δύσκολο για εσάς, οι ασκήσεις στο πάτωμα αλλάζουν με ασκήσεις σε τοίχο και καρέκλα.',
+walkTip:'Βοηθούν και χαλαροί περίπατοι τις μέρες ξεκούρασης. Φτάστε σταδιακά τα 150 λεπτά την εβδομάδα.',
+useG:'Επιλογή: Ήπιο ξεκίνημα',useS:'Επιλογή: Κανονικό',
+saved:'Η ρύθμιση αποθηκεύτηκε: {l}. Επόμενο είναι η ημέρα τεστ, για τους αριθμούς σας.',savedKeep:'Η ρύθμιση αποθηκεύτηκε: {l}. Οι αριθμοί και το ιστορικό σας μένουν ως έχουν.',
+levelH:'Το επίπεδό σας',redo:'Νέα ρύθμιση',none:'Δεν έχει γίνει ρύθμιση ακόμα',noFloorOn:'Οι ασκήσεις στο πάτωμα αλλάχτηκαν με ασκήσεις σε τοίχο και καρέκλα.'},
+progH:'Η πρόοδός σας',thisWeek:'Αυτή την εβδομάδα',ofThree:'{d} από 3 προπονήσεις',streak:'Συνεχόμενες εβδομάδες με 3 προπονήσεις',total:'Προπονήσεις συνολικά',testsH:'Αποτελέσματα τεστ',firstT:'Πρώτο τεστ',lastT:'Τελευταίο τεστ',change:'Διαφορά',retestLater:'Τη βελτίωσή σας θα τη δείτε εδώ μετά το νέο τεστ στο τέλος της 4ης εβδομάδας.',trainToday:'Σήμερα είναι μέρα προπόνησης',restToday:'Σήμερα ξεκούραση. Επόμενη προπόνηση: {d}',restNone:'Σήμερα ξεκούραση',daysH:'Μέρες προπόνησης',daysP:'Διαλέξτε τις μέρες που θα προπονείστε. 3 μέρες με μια μέρα ξεκούραση ανάμεσα είναι το καλύτερο.',dayN:['Κυρ','Δευ','Τρί','Τετ','Πέμ','Παρ','Σάβ'],mWeek:'Η εβδομάδα {w} τελείωσε. Μπράβο!',mAll:'Τελειώσατε και τις 4 εβδομάδες. Εξαιρετικά!',mBeat:'Νέο ρεκόρ: {x}',
 enc:{set:['Ωραίο σετ','Μπράβο','Δυνατό σετ','Πολύ καλά','Έτσι μπράβο'],mid:['Στη μέση του γύρου','Μισός γύρος, συνεχίστε','Στα μισά, δυνατά'],last:['Τελευταίος γύρος, δυνατό φινάλε','Τελευταίος γύρος, το έχετε','Τελευταίος γύρος, τελειώστε δυνατά'],finish:['Εξαιρετική προπόνηση','Ήρθατε και την κάνατε','Άλλη μία ολοκληρώθηκε']},
 week:'Εβδομάδα',of:'από',session:'Προπόνηση',cycle:'Κύκλος',
 noTest:'Ξεκινήστε με την ημέρα τεστ',noTestP:'Κάνετε κάθε άσκηση μία φορά για όσες σωστές επαναλήψεις μπορείτε, ώστε η εφαρμογή να βάλει τους στόχους σας. Διαρκεί περίπου 20 λεπτά.',
@@ -137,7 +181,7 @@ testDay:'Ημέρα τεστ',retest:'Νέο τεστ',sessionL:'Προπόνη�
 voice:{rest:'Ξεκούραση',go:'Πάμε',switch:'Αλλάξτε πλευρά',done:'Τέλος',next:'Επόμενο: ',reps:'επαναλήψεις',each:'κάθε πόδι',secs:'δευτερόλεπτα',march:'2 λεπτά',getready:'Ετοιμαστείτε',ten:'10 δευτερόλεπτα ακόμα',last:'Τελευταία',good:'Τέλος. Μπράβο',switchLegs:'Αλλάξτε πόδι',restFor:'Ξεκούραση {s} δευτερόλεπτα',roundRest:'Ξεκούραση ανάμεσα στους γύρους, {s} δευτερόλεπτα',pressStart:'Πατήστε Έναρξη όταν είστε στη θέση σας',halfway:'αλλάξτε πλευρά στη μέση',testReps:'Όσες σωστές επαναλήψεις μπορείτε, μετά γράψτε τον αριθμό',testHold:'Πατήστε Έναρξη και κρατήστε όσο μπορείτε',testRest:'Ξεκούραση πριν το επόμενο τεστ',finish:'Η προπόνηση τελείωσε. Μπράβο',sample:'Είμαι ο προπονητής σας. Ξεκινάμε όταν είστε έτοιμοι.',test:'τεστ'},
 pause:'Παύση',resume:'Συνέχεια',voiceOn:'Φωνή: ανοιχτή',voiceOff:'Φωνή: κλειστή',voiceH:'Φωνή προπονητή',voiceP:'Ο προπονητής λέει κάθε βήμα, μετρά τις επαναλήψεις με σταθερό ρυθμό και κάνει αντίστροφη μέτρηση στα χρονόμετρα. Κλείστε τον διακόπτη σίγασης και ανεβάστε την ένταση. Πατήστε το κουμπί για να την ακούσετε.',testVoice:'Δοκιμή φωνής',vPick:'Φωνή',vAuto:'Αυτόματα',vNone:'Δεν υπάρχουν ακόμα φωνές για αυτή τη γλώσσα. Περιμένετε λίγο ή ανοίξτε ξανά την εφαρμογή.',vHelp:'Το όνομα συνήθως δείχνει αν η φωνή είναι αντρική ή γυναικεία. Η λίστα δείχνει τις φωνές που επιτρέπει το iPhone στις εφαρμογές ιστού.',tempo:'Οι επαναλήψεις μετρώνται με σταθερό ρυθμό, περίπου 3 έως 5 δευτερόλεπτα η καθεμία. Πατήστε Παύση αν χρειάζεστε περισσότερο χρόνο.'}
 };
-const EX=[
+const EXALL=[
 {id:'pu',en:'Push-up',gr:'Κάμψεις',hold:0,
  v:{en:{e:'Hands on a wall or counter',s:'From the knees, then the toes',h:'3-count, 2 s pause near the floor'},gr:{e:'Χέρια σε τοίχο ή πάγκο',s:'Από τα γόνατα, μετά από τις μύτες',h:'3 χρόνοι, παύση 2 δευτ. κοντά στο πάτωμα'}},
  cue:{en:'Body straight, lower in 2 seconds, push up in 1',gr:'Σώμα ίσιο, κάτω σε 2 δευτ., πάνω σε 1'}},
@@ -155,10 +199,41 @@ const EX=[
  cue:{en:'Left, right, left, right = 1. Lower back stays down',gr:'Αριστερό, δεξί, αριστερό, δεξί = 1. Η μέση μένει κάτω'}},
 {id:'yr',en:'Prone Y raise',gr:'Άρσεις Y μπρούμυτα',hold:0,
  v:{en:{e:'Lift the arms an inch',s:'Lift in a Y, hold 2 s',h:'Y raise then T raise'},gr:{e:'Σηκώστε τα χέρια λίγο',s:'Άρση σε Y, κρατήστε 2 δευτ.',h:'Άρση Y και μετά T'}},
- cue:{en:'Thumbs up, squeeze the shoulder blades, forehead down',gr:'Αντίχειρες πάνω, σφίξτε τις ωμοπλάτες, μέτωπο κάτω'}}
+ cue:{en:'Thumbs up, squeeze the shoulder blades, forehead down',gr:'Αντίχειρες πάνω, σφίξτε τις ωμοπλάτες, μέτωπο κάτω'}},
+{id:'wp',en:'Wall push-up',gr:'Κάμψεις στον τοίχο',hold:0,
+ v:{en:{e:'Feet close to the wall',s:'Feet a step back',h:'Hands on a kitchen counter'},gr:{e:'Πόδια κοντά στον τοίχο',s:'Πόδια ένα βήμα πίσω',h:'Χέρια σε πάγκο κουζίνας'}},
+ cue:{en:'Body straight, chest to the wall in 2 seconds, push back in 1',gr:'Σώμα ίσιο, στήθος στον τοίχο σε 2 δευτ., πίσω σε 1'}},
+{id:'ss',en:'Sit to stand',gr:'Σήκωμα από καρέκλα',hold:0,
+ v:{en:{e:'Push up with your hands on the chair',s:'Arms forward, no hands',h:'Arms crossed, 3 s down'},gr:{e:'Σπρώξτε με τα χέρια στην καρέκλα',s:'Χέρια μπροστά, χωρίς στήριξη',h:'Χέρια σταυρωμένα, 3 δευτ. κάτω'}},
+ cue:{en:'Lean forward, stand up through the heels, sit down slowly',gr:'Γείρετε μπροστά, σηκωθείτε από τις φτέρνες, καθίστε αργά'}},
+{id:'hr',en:'Heel raise',gr:'Άνοδος στις μύτες',hold:0,
+ v:{en:{e:'Both hands on the chair, small rise',s:'One hand on the chair',h:'Pause 2 s at the top'},gr:{e:'Και τα δύο χέρια στην καρέκλα, μικρή άνοδος',s:'Το ένα χέρι στην καρέκλα',h:'Παύση 2 δευτ. πάνω'}},
+ cue:{en:'Hold the chair, rise onto your toes, lower slowly',gr:'Κρατηθείτε από την καρέκλα, ανεβείτε στις μύτες, κατεβείτε αργά'}},
+{id:'wpl',en:'Wall plank',gr:'Σανίδα στον τοίχο',hold:1,
+ v:{en:{e:'Feet close to the wall',s:'Feet a step back',h:'Forearms on a kitchen counter'},gr:{e:'Πόδια κοντά στον τοίχο',s:'Πόδια ένα βήμα πίσω',h:'Πήχεις σε πάγκο κουζίνας'}},
+ cue:{en:'Forearms on the wall, straight line head to heels, keep breathing',gr:'Πήχεις στον τοίχο, ευθεία γραμμή κεφάλι ως φτέρνες, αναπνέετε'}},
+{id:'sm',en:'Seated march',gr:'Βάδισμα σε καρέκλα',hold:0,
+ v:{en:{e:'Small lifts',s:'Knees up toward hip height',h:'Swing the arms too'},gr:{e:'Μικρές άρσεις',s:'Γόνατα ως το ύψος της λεκάνης',h:'Κουνήστε και τα χέρια'}},
+ cue:{en:'Left and right is 1 rep. Sit tall',gr:'Αριστερό και δεξί είναι 1. Πλάτη ίσια'}},
+{id:'ys',en:'Standing Y raise',gr:'Άρσεις Y όρθιοι',hold:0,
+ v:{en:{e:'Arms to shoulder height',s:'Full Y overhead, hold 2 s',h:'Lower in 3 s'},gr:{e:'Χέρια ως το ύψος των ώμων',s:'Ολόκληρο Y ψηλά, κρατήστε 2 δευτ.',h:'Κατεβάστε σε 3 δευτ.'}},
+ cue:{en:'Thumbs up, squeeze the shoulder blades',gr:'Αντίχειρες πάνω, σφίξτε τις ωμοπλάτες'}}
 ];
-const WARM=[{en:'Bend and reach',gr:'Κάμψη και τέντωμα',a:'br'},{en:'Rear lunge',gr:'Πίσω προβολή',a:'lu'},{en:'Squat bender',gr:'Κάθισμα και κάμψη',a:'sb'},{en:'Windmill',gr:'Ανεμόμυλος',a:'wm'},{en:'Easy push-ups',gr:'Εύκολες κάμψεις',a:'pu'}];
-const COOL=[{en:'Overhead arm pull',gr:'Τράβηγμα χεριού πάνω από το κεφάλι',a:'oa'},{en:'Rear lunge stretch',gr:'Διάταση πίσω προβολής',a:'rl'},{en:'Thigh stretch, hold a chair',gr:'Διάταση μηρού, κρατηθείτε από καρέκλα',a:'th'},{en:'Single-leg over, on your back',gr:'Στροφή με πόδι από πάνω, ανάσκελα',a:'so'},{en:'Hamstring stretch, sitting',gr:'Διάταση οπίσθιων μηριαίων, καθιστοί',a:'hs'}];
+const WARMS=[{en:'Bend and reach',gr:'Κάμψη και τέντωμα',a:'br'},{en:'Rear lunge',gr:'Πίσω προβολή',a:'lu'},{en:'Squat bender',gr:'Κάθισμα και κάμψη',a:'sb'},{en:'Windmill',gr:'Ανεμόμυλος',a:'wm'},{en:'Easy push-ups',gr:'Εύκολες κάμψεις',a:'pu'}];
+const COOLS=[{en:'Overhead arm pull',gr:'Τράβηγμα χεριού πάνω από το κεφάλι',a:'oa'},{en:'Rear lunge stretch',gr:'Διάταση πίσω προβολής',a:'rl'},{en:'Thigh stretch, hold a chair',gr:'Διάταση μηρού, κρατηθείτε από καρέκλα',a:'th'},{en:'Single-leg over, on your back',gr:'Στροφή με πόδι από πάνω, ανάσκελα',a:'so'},{en:'Hamstring stretch, sitting',gr:'Διάταση οπίσθιων μηριαίων, καθιστοί',a:'hs'}];
+
+const WP_WARM={en:'Wall push-ups, easy',gr:'Κάμψεις στον τοίχο, χαλαρά',a:'wp'},SH_COOL={en:'Seated hamstring stretch',gr:'Διάταση οπίσθιων μηριαίων σε καρέκλα',a:'sh'},SK_COOL={en:'Seated knee hug',gr:'Αγκάλιασμα γονάτου σε καρέκλα',a:'sk'};
+const WARMG=[{en:'Arm raises',gr:'Άρσεις χεριών',a:'ar'},{en:'Sit to stand, easy',gr:'Σήκωμα από καρέκλα, χαλαρά',a:'ss'},WP_WARM];
+const COOLG=[COOLS[0],SH_COOL,SK_COOL];
+const STD=['pu','sq','lu','pl','fk','yr'],GEN=['wp','ss','hr','wpl','sm','ys'],NOFLOOR={pu:'wp',pl:'wpl',fk:'sm',yr:'ys'};
+const exById=id=>EXALL.find(e=>e.id===id);
+let EX=[],WARM=[],COOL=[];
+// Which moves this person does: Standard or Gentle start, with floor moves swapped when the floor is hard.
+function applyPlan(){const g=S.level==='g',nf=!!S.nofloor;
+  EX=(g?GEN:STD.map(id=>(nf&&NOFLOOR[id])||id)).map(exById);
+  WARM=g?WARMG:WARMS.map(w=>nf&&w.a==='pu'?WP_WARM:w);
+  COOL=g?COOLG:COOLS.map(c=>nf&&c.a==='so'?SK_COOL:nf&&c.a==='hs'?SH_COOL:c)}
+const hasTest=()=>!!S.test&&EX.every(e=>S.test[e.id]!=null&&S.test[e.id]!=='');
 const WEEKS=[{sets:2,p:.5,h:.4,rest:90},{sets:3,p:.5,h:.4,rest:90},{sets:3,p:.6,h:.5,rest:75},{sets:2,p:.5,h:.4,rest:90}];
 
 /* ---------- figure animation (shared moves.js) ---------- */
@@ -169,9 +244,11 @@ function attachFig(root,id,phaseEl){fig=MV&&MV.M[id]?MV.make(root,id,phaseEl,()=
 function drawFig(dt){if(fig&&fig.alive())fig.step(dt)}
 
 /* ---------- state & storage ---------- */
-const blank=()=>({test:null,ver:{pu:'s',sq:'s',lu:'s',pl:'s',fk:'s',yr:'s'},week:1,done:0,hard:false,cycle:1,lang:'en',voice:true,vname:{en:'',gr:''},days:[1,3,5]});
+const blank=()=>({test:null,ver:{pu:'s',sq:'s',lu:'s',pl:'s',fk:'s',yr:'s',wp:'s',ss:'s',hr:'s',wpl:'s',sm:'s',ys:'s'},level:'s',nofloor:false,setup:null,suSkip:false,week:1,done:0,hard:false,cycle:1,lang:'en',voice:true,vname:{en:'',gr:''},days:[1,3,5]});
 let S=blank(),logs=[],lang='en',tab='to',run=null,flash='',mile='';
 try{const l=JSON.parse(localStorage.getItem('cc-state')||'null');if(l&&typeof l==='object')S=Object.assign(blank(),l);const lg=JSON.parse(localStorage.getItem('cc-logs')||'[]');if(Array.isArray(lg))logs=lg}catch(e){}
+function fixState(){S.ver=Object.assign(blank().ver,S.ver||{});if(S.level!=='g')S.level='s';S.nofloor=!!S.nofloor;applyPlan()}
+fixState();
 lang=S.lang==='gr'?'gr':'en';
 const L=()=>T[lang];
 const fmt=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]);
@@ -196,7 +273,7 @@ function importBackup(file){
   r.onload=()=>{let b=null;try{b=JSON.parse(r.result)}catch(e){}
     if(!b||b.app!=='calisthenics-coach'||!b.state||typeof b.state!=='object'||!Array.isArray(b.logs)){flash=L().importBad;render();return}
     const ds=new Date(Number(b.saved)||Date.now()).toLocaleDateString(lang==='en'?'en-US':'el-GR',{year:'numeric',month:'short',day:'numeric'});
-    confirmBox(fmt(L().importQ,{d:ds}),L().yes,L().no,()=>{const keep=lang;S=Object.assign(blank(),b.state);logs=b.logs.filter(x=>x&&typeof x==='object'&&Number.isFinite(x.ts)).sort((a,c)=>c.ts-a.ts);lang=S.lang==='gr'?'gr':(S.lang==='en'?'en':keep);S.lang=lang;saveLocal();flash=L().importOK;render()})};
+    confirmBox(fmt(L().importQ,{d:ds}),L().yes,L().no,()=>{const keep=lang;S=Object.assign(blank(),b.state);logs=b.logs.filter(x=>x&&typeof x==='object'&&Number.isFinite(x.ts)).sort((a,c)=>c.ts-a.ts);lang=S.lang==='gr'?'gr':(S.lang==='en'?'en':keep);S.lang=lang;fixState();saveLocal();flash=L().importOK;render()})};
   r.readAsText(file);
 }
 
@@ -222,11 +299,11 @@ const V=()=>L().voice;
 const lastEnc={};function enc(k){const a=L().enc[k];let x;do{x=a[Math.floor(Math.random()*a.length)]}while(a.length>1&&x===lastEnc[k]);lastEnc[k]=x;return x}
 const join=(...a)=>a.filter(Boolean).map(x=>String(x).trim().replace(/[.;:]+$/,'')).join('. ')+'.';
 // Which cue line of each move is spoken as its form tip.
-const TIPI={mr:1,br:1,sb:0,wm:1,pu:0,sq:0,lu:0,pl:1,fk:2,yr:1,oa:1,rl:0,th:1,so:1,hs:1};
+const TIPI={ar:1,wp:1,ss:1,hr:1,wpl:1,sm:2,ys:1,sh:1,sk:2,mr:1,br:1,sb:0,wm:1,pu:0,sq:0,lu:0,pl:1,fk:2,yr:1,oa:1,rl:0,th:1,so:1,hs:1};
 const tipOf=id=>MV&&MV.M[id]&&TIPI[id]!=null?MV.M[id][lang].c[TIPI[id]]:'';
 // Rep counting: times (ms) in one rep for the cue words and the spoken number, matched to the figure.
-const COUNT={pu:{len:4000,n:3300,w:[[0,0],[2300,1]]},sq:{len:4100,n:3400,w:[[0,0],[2300,1]]},lu:{len:4100,n:3900,w:[[0,2],[2400,1]]},yr:{len:4900,n:4200,w:[[0,3],[3000,0]]},fk:{len:2200,n:2100,w:[]},br:{len:4600,n:3700,w:[[0,0],[2200,1]]},sb:{len:5300,n:5100,w:[[0,4],[2800,5]]},wm:{len:7500,n:6600,w:[[0,6],[3300,7]]}};
-const WORDS={en:['down','up','back','lift','squat','bend','reach','other side'],gr:['κάτω','πάνω','πίσω','σηκώστε','κάθισμα','σκύψτε','φτάστε','άλλη πλευρά']};
+const COUNT={wp:{len:4000,n:3000,w:[[0,0],[2300,8]]},ss:{len:5100,n:4300,w:[[700,9],[2100,10]]},hr:{len:3300,n:3200,w:[[0,11],[1800,12]]},sm:{len:2000,n:1900,w:[]},ys:{len:4500,n:4400,w:[[0,3],[2900,12]]},ar:{len:4400,n:4300,w:[[0,3],[2900,12]]},pu:{len:4000,n:3300,w:[[0,0],[2300,1]]},sq:{len:4100,n:3400,w:[[0,0],[2300,1]]},lu:{len:4100,n:3900,w:[[0,2],[2400,1]]},yr:{len:4900,n:4200,w:[[0,3],[3000,0]]},fk:{len:2200,n:2100,w:[]},br:{len:4600,n:3700,w:[[0,0],[2200,1]]},sb:{len:5300,n:5100,w:[[0,4],[2800,5]]},wm:{len:7500,n:6600,w:[[0,6],[3300,7]]}};
+const WORDS={en:['down','up','back','lift','squat','bend','reach','other side','push','stand','sit','rise','lower'],gr:['κάτω','πάνω','πίσω','σηκώστε','κάθισμα','σκύψτε','φτάστε','άλλη πλευρά','σπρώξτε','σηκωθείτε','καθίστε','ανεβείτε','κατεβάστε']};
 let wl=null;async function wake(on){try{if(on&&navigator.wakeLock&&!wl){wl=await navigator.wakeLock.request('screen')}else if(!on&&wl){await wl.release();wl=null}}catch(e){wl=null}}
 
 /* ---------- targets ---------- */
@@ -250,7 +327,7 @@ function sessionSteps(){
 }
 function testSteps(){
   const s=warmSteps();
-  EX.forEach((e,i)=>{s.push({k:e.hold?'thold':'treps',ex:e.id,title:nm(e),sub:L().testOf+' '+(i+1)+' '+L().of+' 6',cue:e.v[lang][S.ver[e.id]]+'. '+(e.hold?L().maxHold:L().maxReps),fig:e.id,voice:nm(e)});if(i<EX.length-1)s.push({k:'timer',title:L().testRest,sub:L().testOf,secs:150,rest:1,nextName:nm(EX[i+1])})});
+  EX.forEach((e,i)=>{s.push({k:e.hold?'thold':'treps',ex:e.id,title:nm(e),sub:L().testOf+' '+(i+1)+' '+L().of+' '+EX.length,cue:e.v[lang][S.ver[e.id]]+'. '+(e.hold?L().maxHold:L().maxReps),fig:e.id,voice:nm(e)});if(i<EX.length-1)s.push({k:'timer',title:L().testRest,sub:L().testOf,secs:150,rest:1,nextName:nm(EX[i+1])})});
   return s.concat(coolSteps(),[{k:'tfinish'}]);
 }
 const isRetest=()=>S.week===4&&S.done===2;
@@ -333,7 +410,7 @@ function renderRun(){
   if(st.k==='tfinish'){
     const r=run.res,EXs=EX.map(e=>`<tr><td>${esc(nm(e))}</td><td>${esc(r[e.id]??'')} ${e.hold?esc(L().sec):esc(L().reps)}</td></tr>`).join('');
     m.innerHTML=`<section class="player"><h2>${esc(L().finish)}</h2><div class="tw"><table><tbody>${EXs}</tbody></table></div><p>${esc(L().testSaved)}</p><div class="btns one"><button class="btn" id="tf">${esc(L().done)}</button></div></section>`;
-    document.getElementById('tf').onclick=()=>{const retest=!!S.test;if(retest){const beat=EX.filter(e=>run.res[e.id]!=null&&S.test[e.id]!=null&&Number(run.res[e.id])>Number(S.test[e.id])).map(e=>nm(e));mile=L().mAll+(beat.length?' '+fmt(L().mBeat,{x:beat.join(', ')})+'.':'');say(mile)}S.test=Object.assign({},S.test||{},run.res);addLog({ts:Date.now(),kind:'t',cycle:S.cycle,test:Object.assign({},S.test)});if(retest)S.cycle++;S.week=1;S.done=0;S.hard=false;save();run=null;wake(false);render()};return;
+    document.getElementById('tf').onclick=()=>{const retest=hasTest();if(retest){const beat=EX.filter(e=>run.res[e.id]!=null&&S.test[e.id]!=null&&Number(run.res[e.id])>Number(S.test[e.id])).map(e=>nm(e));mile=L().mAll+(beat.length?' '+fmt(L().mBeat,{x:beat.join(', ')})+'.':'');say(mile)}S.test=Object.assign({},S.test||{},run.res);addLog({ts:Date.now(),kind:'t',cycle:S.cycle,test:Object.assign({},S.test)});if(retest)S.cycle++;S.week=1;S.done=0;S.hard=false;save();run=null;wake(false);render()};return;
   }
   const pct=Math.round(run.i/(n-1)*100);
   let body='',btns='';
@@ -377,13 +454,13 @@ function confirmBox(q,yes,no,fn){const m=document.getElementById('m'),d=document
 /* ---------- screens ---------- */
 function headerUI(){
   document.getElementById('ttl').textContent=L().ttl;document.documentElement.lang=lang==='en'?'en':'el';
-  document.getElementById('wk').textContent=S.test?(L().cycle+' '+S.cycle+' · '+L().week+' '+S.week+' · '+L().session+' '+Math.min(S.done+1,3)+'/3'):L().testDay;
+  document.getElementById('wk').textContent=hasTest()?(L().cycle+' '+S.cycle+' · '+L().week+' '+S.week+' · '+L().session+' '+Math.min(S.done+1,3)+'/3'):L().testDay;
   for(const [id,t,k] of [['tTo','to','today'],['tNu','nu','nums'],['tLo','lo','log']]){const b=document.getElementById(id);b.textContent=L()[k];b.setAttribute('aria-pressed',tab===t)}
   document.getElementById('len').setAttribute('aria-pressed',lang==='en');document.getElementById('lgr').setAttribute('aria-pressed',lang==='gr');
 }
 function targetsTable(w){return `<div class="tw"><table><thead><tr><th></th><th>${esc(L().week)} ${w}</th></tr></thead><tbody>${EX.map(e=>`<tr><td>${esc(nm(e))} <span class="muted">(${esc(T[lang].ver[S.ver[e.id]])})</span></td><td>${WEEKS[w-1].sets} × ${target(e.id,w)} ${e.hold?esc(L().sec):esc(L().reps)}</td></tr>`).join('')}</tbody></table></div>`}
 function dayLine(){const d=new Date().getDay(),days=Array.isArray(S.days)?S.days:[];if(!days.length)return '';if(days.includes(d))return L().trainToday;for(let k=1;k<=7;k++){const x=(d+k)%7;if(days.includes(x))return fmt(L().restToday,{d:L().dayN[x]})}return L().restNone}
-function topHTML(){const dl=S.test?dayLine():'';let h='';if(mile)h+=`<section><p class="ok mile">${esc(mile)}</p></section>`;if(dl)h+=`<section><p class="dayl">${esc(dl)}</p></section>`;mile='';return h}
+function topHTML(){const dl=hasTest()?dayLine():'';let h='';if(mile)h+=`<section><p class="ok mile">${esc(mile)}</p></section>`;if(dl)h+=`<section><p class="dayl">${esc(dl)}</p></section>`;if(hasTest()&&!S.setup&&!S.suSkip)h+=`<section class="su1"><h2>${esc(L().su.newH)}</h2><p>${esc(L().su.newP)}</p><div class="btns one"><button class="btn" data-act="su-start">${esc(L().su.startSu)}</button><button class="btn sec" data-act="su-skip">${esc(L().su.notNow)}</button></div></section>`;mile='';return h}
 function wkKey(ts){const d=new Date(ts);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
 function progressHTML(){
   const ses=logs.filter(x=>x.kind==='s'),per={};for(const x of ses){const k=wkKey(x.ts);per[k]=(per[k]||0)+1}
@@ -398,9 +475,10 @@ function progressHTML(){
 function render(){
   headerUI();const m=document.getElementById('m');fig=null;
   if(run&&tab==='to'){renderRun();return}
+  if(tab==='su'){renderSetup(m);return}
   if(tab==='to'){
     const top=topHTML();
-    if(!S.test){m.innerHTML=top+`<section><h2>${esc(L().noTest)}</h2><p>${esc(L().noTestP)}</p><div class="btns one"><button class="btn" id="st">${esc(L().startTest)}</button><button class="btn sec" id="ei">${esc(L().enterInstead)}</button></div></section><section><p class="note warn">${esc(L().safety)}</p><a class="lnk" href="exercises.html">${esc(L().exAll)}</a></section>`;
+    if(!hasTest()){m.innerHTML=top+(!S.setup&&!S.suSkip?`<section class="su1"><h2>${esc(L().su.firstH)}</h2><p>${esc(L().su.firstP)}</p><div class="btns one"><button class="btn" data-act="su-start">${esc(L().su.startSu)}</button><button class="btn sec" data-act="su-skip">${esc(L().su.skip)}</button></div></section>`:'')+`<section><h2>${esc(L().noTest)}</h2><p>${esc(L().noTestP)}</p><div class="btns one"><button class="btn${!S.setup&&!S.suSkip?' sec':''}" id="st">${esc(L().startTest)}</button><button class="btn sec" id="ei">${esc(L().enterInstead)}</button></div></section><section><p class="note warn">${esc(L().safety)}</p><a class="lnk" href="exercises.html">${esc(L().exAll)}</a></section>`;
       document.getElementById('st').onclick=()=>startRun('test');document.getElementById('ei').onclick=()=>{tab='nu';render()};return}
     if(S.week<4&&S.done>=3){
       m.innerHTML=top+`<section><h2>${esc(fmt(L().weekDone,{w:S.week}))}</h2><p>${esc(S.hard?L().sugRepeat:L().sugMove)}</p><div class="btns one"><button class="btn${S.hard?' sec':''}" id="mv">${esc(fmt(L().moveOn,{n:S.week+1}))}</button><button class="btn${S.hard?'':' sec'}" id="rp">${esc(fmt(L().repeat,{w:S.week}))}</button></div></section>`;
@@ -414,7 +492,8 @@ function render(){
   }
   if(tab==='nu'){
     const rows=EX.map(e=>`<div class="ex"><label for="n-${e.id}">${esc(nm(e))} (${e.hold?esc(L().sec):esc(L().reps)})</label><input id="n-${e.id}" type="number" inputmode="numeric" min="0" max="300" value="${esc(S.test?S.test[e.id]??'':'')}"><select id="v-${e.id}" aria-label="${esc(nm(e))}">${['e','s','h'].map(k=>`<option value="${k}"${S.ver[e.id]===k?' selected':''}>${esc(T[lang].ver[k])}: ${esc(e.v[lang][k])}</option>`).join('')}</select></div>`).join('');
-    m.innerHTML=`<section><h2>${esc(L().numsH)}</h2><p class="muted">${esc(L().numsP)}</p><div>${rows}</div><div class="btns one"><button class="btn" id="sv">${esc(L().save)}</button></div></section>${S.test?`<section><h3>${esc(L().targets)}</h3>${targetsTable(S.week)}</section>`:''}
+    m.innerHTML=`<section><h2>${esc(L().numsH)}</h2><p class="muted">${esc(L().numsP)}</p><div>${rows}</div><div class="btns one"><button class="btn" id="sv">${esc(L().save)}</button></div></section>${hasTest()?`<section><h3>${esc(L().targets)}</h3>${targetsTable(S.week)}</section>`:''}
+<section><h3>${esc(L().su.levelH)}</h3><p><b>${esc(S.setup?L().lvl[S.level]:L().su.none)}</b></p>${S.nofloor?`<p class="muted">${esc(L().su.noFloorOn)}</p>`:''}<div class="btns one"><button class="btn sec" data-act="su-start">${esc(S.setup?L().su.redo:L().su.startSu)}</button></div></section>
 <section><h3>${esc(L().daysH)}</h3><p class="muted">${esc(L().daysP)}</p><div class="days">${[1,2,3,4,5,6,0].map(d=>`<button class="btn sec dbt" data-d="${d}" aria-pressed="${(S.days||[]).includes(d)}">${esc(L().dayN[d])}</button>`).join('')}</div></section>
 <section><h3>${esc(L().voiceH)}</h3><p class="muted">${esc(L().voiceP)}</p><label for="vs" style="display:block;font-weight:600;margin-top:10px">${esc(L().vPick)}</label><select id="vs"></select><p class="note" id="vn"></p><p class="note">${esc(L().vHelp)}</p><div class="btns"><button class="btn sec" id="vt">${esc(L().testVoice)}</button><button class="btn sec" id="vo2">${esc(S.voice===false?L().voiceOff:L().voiceOn)}</button></div></section>
 <section><h3>${esc(L().resetH)}</h3><button class="btn sec" id="rs">${esc(L().resetB)}</button></section>`;
@@ -424,12 +503,12 @@ function render(){
     document.getElementById('vo2').onclick=()=>{S.voice=S.voice===false;save();render()};
     document.getElementById('sv').onclick=()=>{const t={};let any=false;for(const e of EX){const v=parseInt(document.getElementById('n-'+e.id).value,10);if(v>=0){t[e.id]=v;any=true}S.ver[e.id]=document.getElementById('v-'+e.id).value}
       if(any){S.test=Object.assign({},S.test||{},t)}save();const b=document.getElementById('sv');b.textContent=L().saved;setTimeout(render,700)};
-    document.getElementById('rs').onclick=()=>confirmBox(L().resetQ,L().yes,L().no,()=>{const keep=lang;S=blank();S.lang=keep;logs=[];save();tab='to';render()});
+    document.getElementById('rs').onclick=()=>confirmBox(L().resetQ,L().yes,L().no,()=>{const keep=lang;S=blank();S.lang=keep;logs=[];fixState();save();tab='to';render()});
     return;
   }
   if(tab==='lo'){
     const items=logs.map(x=>{const d=new Date(x.ts),ds=d.toLocaleDateString(lang==='en'?'en-US':'el-GR',{weekday:'short',month:'short',day:'numeric'});
-      const what=x.kind==='t'?(L().testDay+': '+EX.map(e=>nm(e)+' '+(x.test&&x.test[e.id]!=null?x.test[e.id]:'–')).join(', ')):(L().week+' '+x.week+' · '+L().sessionL+' · '+(x.hard?L().hard1:L().good1));
+      const what=x.kind==='t'?(L().testDay+': '+EXALL.filter(e=>x.test&&x.test[e.id]!=null).map(e=>nm(e)+' '+x.test[e.id]).join(', ')):(L().week+' '+x.week+' · '+L().sessionL+' · '+(x.hard?L().hard1:L().good1));
       return `<li><b>${esc(ds)}</b> · ${esc(what)}</li>`}).join('');
     m.innerHTML=progressHTML()+`<section><h2>${esc(L().hist)}</h2>${items?`<ul class="log">${items}</ul>`:`<p class="muted">${esc(L().logEmpty)}</p>`}</section>
 <section><h3>${esc(L().backupH)}</h3><p class="muted">${esc(L().backupP)}</p>${flash?`<p class="ok" role="status">${esc(flash)}</p>`:''}<div class="btns one"><button class="btn sec" id="bx">${esc(L().exportB)}</button><button class="btn sec" id="bi">${esc(L().importB)}</button></div><input type="file" id="bf" hidden></section>`;
@@ -438,6 +517,73 @@ function render(){
     const bf=document.getElementById('bf');document.getElementById('bi').onclick=()=>{bf.value='';bf.click()};bf.onchange=()=>{if(bf.files&&bf.files[0])importBackup(bf.files[0])};
   }
 }
+/* ---------- setup questions (answers stay on this phone) ---------- */
+let su=null;
+function suStart(){const p=S.setup||{};su={p:0,err:'',a:{sf:Array(7).fill(null),age:p.age||'',units:p.units||(lang==='gr'?'m':'us'),hft:p.hft??'',hin:p.hin??'',hcm:p.hcm??'',wlb:p.wlb??'',wkg:p.wkg??'',act:p.act||'',joints:Array.isArray(p.joints)?p.joints.slice():[],floor:p.floor||'',goal:p.goal||'',days:p.days||3}};tab='su';render();window.scrollTo(0,0)}
+const suPages=()=>['safe'].concat(su.a.sf.some(x=>x===true)?['doc']:[],['about','lim','goal','res']);
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return Number.isFinite(n)?n:NaN};
+function suBody(){const a=su.a,cm=a.units==='us'?(num(a.hft)*12+(num(a.hin)||0))*2.54:num(a.hcm),kg=a.units==='us'?num(a.wlb)*0.4536:num(a.wkg);return {cm,kg,ok:cm>=100&&cm<=230&&kg>=30&&kg<=300}}
+// Reasons that point to Gentle start; an empty list means Standard.
+function suReasons(){const a=su.a,b=suBody(),r=[],R=L().su.rs;
+  if(a.sf.some(x=>x===true))r.push(R.safety);
+  if(a.age==='d')r.push(R.age75);else if(a.age==='c'&&a.act==='n')r.push(R.age65);
+  if(b.ok&&b.kg/Math.pow(b.cm/100,2)>=35)r.push(R.bmi);
+  if(a.floor&&a.floor!=='e')r.push(R.floor);
+  if(a.joints.length)r.push(R.joints);
+  return r}
+function suValid(pg){const a=su.a,U=L().su;
+  if(pg==='safe')return a.sf.every(x=>x!==null)?'':U.answerAll;
+  if(pg==='about'){if(!a.age||!a.act)return U.answerAll;return suBody().ok?'':U.hwBad}
+  if(pg==='lim')return a.floor?'':U.answerAll;
+  if(pg==='goal')return a.goal&&a.days?'':U.answerAll;
+  return ''}
+const opt=(k,v,label,on)=>`<button class="btn sec opt" data-k="${k}" data-v="${v}" aria-pressed="${on}">${esc(label)}</button>`;
+function renderSetup(m){
+  const U=L().su,a=su.a,pages=suPages();if(su.p>=pages.length)su.p=pages.length-1;const pg=pages[su.p];let h='';
+  if(pg==='safe')h=`<h2>${esc(U.safeH)}</h2><p class="muted">${esc(U.safeP)}</p>${U.q.map((q,i)=>`<div class="sq"><p>${i+1}. ${esc(q)}</p><div class="yn">${opt('sf'+i,'y',U.yes,a.sf[i]===true)}${opt('sf'+i,'n',U.no,a.sf[i]===false)}</div></div>`).join('')}<p class="note">${esc(U.sick)}</p>`;
+  if(pg==='doc')h=`<h2>${esc(U.docH)}</h2><p>${esc(U.docP)}</p><ul>${a.sf.map((x,i)=>x?`<li>${esc(U.q[i])}</li>`:'').join('')}</ul><p class="note warn">${esc(U.docP2).replace('eparmedx.com','<a href="https://eparmedx.com" target="_blank" rel="noopener">eparmedx.com</a>')}</p>`;
+  if(pg==='about')h=`<h2>${esc(U.aboutH)}</h2><h3>${esc(U.ageL)}</h3><div class="opts two">${Object.entries(U.ages).map(([k,v])=>opt('age',k,v,a.age===k)).join('')}</div>
+<h3>${esc(U.unitsL)}</h3><div class="opts two">${opt('units','us',U.us,a.units==='us')}${opt('units','m',U.met,a.units==='m')}</div>
+<h3>${esc(U.hL)}</h3><div class="hw">${a.units==='us'?`<input id="hft" type="number" inputmode="numeric" min="3" max="7" value="${esc(a.hft)}" aria-label="${esc(U.hL+' '+U.ft)}"> ${esc(U.ft)} <input id="hin" type="number" inputmode="numeric" min="0" max="11" value="${esc(a.hin)}" aria-label="${esc(U.hL+' '+U.inch)}"> ${esc(U.inch)}`:`<input id="hcm" type="number" inputmode="numeric" min="100" max="230" value="${esc(a.hcm)}" aria-label="${esc(U.hL)}"> ${esc(U.cm)}`}</div>
+<h3>${esc(U.wL)}</h3><div class="hw">${a.units==='us'?`<input id="wlb" type="number" inputmode="numeric" min="60" max="660" value="${esc(a.wlb)}" aria-label="${esc(U.wL)}"> ${esc(U.lb)}`:`<input id="wkg" type="number" inputmode="numeric" min="30" max="300" value="${esc(a.wkg)}" aria-label="${esc(U.wL)}"> ${esc(U.kg)}`}</div>
+<h3>${esc(U.actL)}</h3><div class="opts">${Object.entries(U.acts).map(([k,v])=>opt('act',k,v,a.act===k)).join('')}</div>`;
+  if(pg==='lim')h=`<h2>${esc(U.limH)}</h2><p>${esc(U.jointsL)}</p><div class="opts two">${Object.entries(U.joints).map(([k,v])=>opt('joint',k,v,a.joints.includes(k))).join('')}</div>
+<p>${esc(U.floorL)}</p><div class="opts">${Object.entries(U.floors).map(([k,v])=>opt('floor',k,v,a.floor===k)).join('')}</div>`;
+  if(pg==='goal')h=`<h2>${esc(U.goalH)}</h2><p>${esc(U.goalL)}</p><div class="opts">${Object.entries(U.goals).map(([k,v])=>opt('goal',k,v,a.goal===k)).join('')}</div>
+<p>${esc(U.daysL)}</p><div class="opts two">${opt('days','2',U.d2,a.days===2)}${opt('days','3',U.d3,a.days===3)}</div>${a.days===2?`<p class="note">${esc(U.d2n)}</p>`:''}`;
+  if(pg==='res'){const r=suReasons(),g=r.length>0,nf=a.floor!=='e';
+    h=`<h2>${esc(U.resH)}</h2><p><b>${esc(g?U.recG:U.recS)}</b></p>${g?`<p>${esc(U.why)}</p><ul>${r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p class="muted">${esc(U.sOK)}</p>`}
+<p class="note">${esc(U.gDesc)}</p><p class="note">${esc(U.sDesc)}</p>${nf?`<p class="note">${esc(U.floorSwap)}</p>`:''}${a.goal==='w'||a.goal==='m'?`<p class="note">${esc(U.walkTip)}</p>`:''}
+<div class="btns one">${g?`<button class="btn" data-act="su-g">${esc(U.useG)}</button><button class="btn sec" data-act="su-s">${esc(U.useS)}</button>`:`<button class="btn" data-act="su-s">${esc(U.useS)}</button><button class="btn sec" data-act="su-g">${esc(U.useG)}</button>`}</div>`}
+  const nav=pg==='res'?`<div class="btns one"><button class="btn sec" data-act="su-back">${esc(U.back)}</button></div>`:`<div class="btns"><button class="btn sec" data-act="su-back">${esc(U.back)}</button><button class="btn" data-act="su-next">${esc(pg==='doc'?U.docOk:U.next)}</button></div>`;
+  m.innerHTML=`<section class="setup"><p class="muted">${esc(fmt(U.step,{s:su.p+1,n:pages.length}))}</p>${h}${su.err?`<p class="err" role="alert">${esc(su.err)}</p>`:''}${nav}</section>`;
+  for(const id of ['hft','hin','hcm','wlb','wkg']){const el=document.getElementById(id);if(el)el.oninput=()=>{a[id]=el.value;su.err=''}}
+}
+function suApply(level){
+  const a=su.a,prev=EX.map(e=>e.id).join();
+  S.setup={v:1,at:Date.now(),sf:a.sf,age:a.age,units:a.units,hft:a.hft,hin:a.hin,hcm:a.hcm,wlb:a.wlb,wkg:a.wkg,act:a.act,joints:a.joints,floor:a.floor,goal:a.goal,days:a.days};
+  S.level=level;S.nofloor=a.floor!=='e';
+  if(!Array.isArray(S.days)||S.days.length!==a.days)S.days=a.days===2?[2,5]:[1,3,5];
+  applyPlan();if(EX.map(e=>e.id).join()!==prev&&!hasTest()){S.week=1;S.done=0;S.hard=false}
+  mile=fmt(hasTest()?L().su.savedKeep:L().su.saved,{l:L().lvl[level]});
+  save();su=null;tab='to';render();window.scrollTo(0,0)}
+document.getElementById('m').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act],[data-k]');if(!b)return;
+  const act=b.dataset.act;
+  if(act==='su-start'){suStart();return}
+  if(act==='su-skip'){S.suSkip=true;save();render();return}
+  if(!su)return;
+  if(b.dataset.k){const k=b.dataset.k,v=b.dataset.v,a=su.a;
+    if(k.startsWith('sf'))a.sf[+k.slice(2)]=v==='y';
+    else if(k==='joint'){const i=a.joints.indexOf(v);i<0?a.joints.push(v):a.joints.splice(i,1)}
+    else if(k==='days')a.days=+v;
+    else a[k]=v;
+    su.err='';const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(act==='su-back'){su.err='';if(su.p===0){su=null;tab='to'}else su.p--;render();window.scrollTo(0,0);return}
+  if(act==='su-next'){const pg=suPages()[su.p],err=suValid(pg);if(err){su.err=err;render();return}su.p++;render();window.scrollTo(0,0);return}
+  if(act==='su-g'||act==='su-s')suApply(act==='su-g'?'g':'s');
+});
+
 const setTab=t=>{tab=t;render()};
 document.getElementById('tTo').onclick=()=>setTab('to');document.getElementById('tNu').onclick=()=>setTab('nu');document.getElementById('tLo').onclick=()=>setTab('lo');
 const setLang=l=>{lang=l;S.lang=l;save();if(run){const keep=run.i,res=run.res;run.steps=run.mode==='test'?testSteps():sessionSteps();run.res=res;run.i=Math.min(keep,run.steps.length-1);run.on=false}render()};

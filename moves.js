@@ -132,12 +132,65 @@ window.CCMoves = (() => {
       k: [{ hip: [66, 116], t: -90, f1: [118, 118], f2: [90, 118], w1: [64, 118], w2: [68, 118], d: 1000, p: ['Sit tall', 'Καθιστοί, όρθια πλάτη'] },
           { hip: [66, 116], t: -35, f1: [118, 118], f2: [90, 118], w1: [118, 114], w2: [120, 114], d: 1600, p: ['Lean forward from the hips', 'Γείρετε μπροστά από τη λεκάνη'] },
           { hip: [66, 116], t: -35, f1: [118, 118], f2: [90, 118], w1: [118, 114], w2: [120, 114], d: 3000, p: ['Hold 20–30 seconds', 'Κρατήστε 20–30 δευτερόλεπτα'] },
-          { hip: [66, 116], t: -90, f1: [118, 118], f2: [90, 118], w1: [64, 118], w2: [68, 118], d: 1300, p: ['Sit up, then switch legs', 'Ανεβείτε, μετά το άλλο πόδι'] }] }
+          { hip: [66, 116], t: -90, f1: [118, 118], f2: [90, 118], w1: [64, 118], w2: [68, 118], d: 1300, p: ['Sit up, then switch legs', 'Ανεβείτε, μετά το άλλο πόδι'] }] },
+    // Gentle start: no floor work, a chair and a wall for support
+    ar: { g: 'gentle', tall: 1, en: { n: 'Arm raises', a: 'Άρσεις χεριών', c: ['Stand tall, hold a chair with one hand if you need', 'Raise the arms forward, then overhead', 'Lower slowly; 5 slow reps'] },
+      gr: { n: 'Άρσεις χεριών', a: 'Arm raises', c: ['Όρθιοι, κρατηθείτε από καρέκλα με το ένα χέρι αν χρειάζεται', 'Σηκώστε τα χέρια μπροστά, μετά ψηλά', 'Κατεβάστε αργά· 5 αργές επαναλήψεις'] },
+      k: [{ hip: [100, 68], t: -90, f1: [99, 120], f2: [101, 120], w1: [101, 67], w2: [103, 67], d: 1500, p: ['Lower slowly', 'Κατεβάστε αργά'] },
+          { hip: [100, 68], t: -90, f1: [99, 120], f2: [101, 120], w1: [137, 31], w2: [139, 31], d: 1200, p: ['Raise the arms forward', 'Σηκώστε τα χέρια μπροστά'] },
+          { hip: [100, 68], t: -90, f1: [99, 120], f2: [101, 120], w1: [104, -7], w2: [106, -7], d: 1200, p: ['Up overhead', 'Ψηλά πάνω από το κεφάλι'] },
+          { hip: [100, 68], t: -90, f1: [99, 120], f2: [101, 120], w1: [104, -7], w2: [106, -7], d: 500, p: ['Up overhead', 'Ψηλά πάνω από το κεφάλι'] }] },
+    wp: { g: 'gentle', prop: 'wall', en: { n: 'Wall push-up', a: 'Κάμψεις στον τοίχο', c: ['Hands on the wall at shoulder height, feet a step back', 'Body straight, bend the elbows, chest toward the wall', 'Lower in 2 seconds, push back in 1'], e: 'feet closer to the wall', h: 'hands on a kitchen counter' },
+      gr: { n: 'Κάμψεις στον τοίχο', a: 'Wall push-up', c: ['Χέρια στον τοίχο στο ύψος των ώμων, πόδια ένα βήμα πίσω', 'Σώμα ίσιο, λυγίστε τους αγκώνες, στήθος προς τον τοίχο', 'Κάτω σε 2 δευτερόλεπτα, πίσω σε 1'], e: 'πόδια πιο κοντά στον τοίχο', h: 'χέρια σε πάγκο κουζίνας' },
+      k: [{ hip: [117, 72.9], t: -65, f1: [95, 120], f2: [97, 120], w1: [166, 47], w2: [167, 48], d: 1000, p: ['Push back', 'Σπρώξτε πίσω'] },
+          { hip: [124.8, 77.4], t: -55, f1: [95, 120], f2: [97, 120], w1: [166, 47], w2: [167, 48], d: 2000, p: ['Chest toward the wall', 'Στήθος προς τον τοίχο'] },
+          { hip: [124.8, 77.4], t: -55, f1: [95, 120], f2: [97, 120], w1: [166, 47], w2: [167, 48], d: 300, p: ['Chest toward the wall', 'Στήθος προς τον τοίχο'] },
+          { hip: [117, 72.9], t: -65, f1: [95, 120], f2: [97, 120], w1: [166, 47], w2: [167, 48], d: 700, p: ['Push back', 'Σπρώξτε πίσω'] }] },
+    ss: { g: 'gentle', prop: 'chairL', en: { n: 'Sit to stand', a: 'Σήκωμα από καρέκλα', c: ['Sit near the front of a steady chair, feet flat', 'Lean forward, then stand up through the heels', 'Sit back down slowly'], e: 'push up with your hands on the chair', h: 'arms crossed, 3 seconds down' },
+      gr: { n: 'Σήκωμα από καρέκλα', a: 'Sit to stand', c: ['Καθιστοί στην άκρη σταθερής καρέκλας, πέλματα στο πάτωμα', 'Γείρετε μπροστά και σηκωθείτε από τις φτέρνες', 'Καθίστε πάλι αργά'], e: 'σπρώξτε με τα χέρια στην καρέκλα', h: 'χέρια σταυρωμένα, 3 δευτερόλεπτα κάτω' },
+      k: [{ hip: [82, 93], t: -82, f1: [104, 120], f2: [106, 120], w1: [118, 61], w2: [120, 61], d: 900, p: ['Sit tall, arms forward', 'Καθιστοί, χέρια μπροστά'] },
+          { hip: [84, 92], t: -52, f1: [104, 120], f2: [106, 120], w1: [142, 69], w2: [144, 69], d: 900, p: ['Lean forward', 'Γείρετε μπροστά'] },
+          { hip: [103, 68], t: -88, f1: [104, 120], f2: [106, 120], w1: [139, 36], w2: [141, 36], d: 1100, p: ['Stand up', 'Σηκωθείτε'] },
+          { hip: [88, 86], t: -56, f1: [104, 120], f2: [106, 120], w1: [143, 63], w2: [145, 63], d: 1300, p: ['Sit back down slowly', 'Καθίστε αργά'] },
+          { hip: [82, 93], t: -82, f1: [104, 120], f2: [106, 120], w1: [118, 61], w2: [120, 61], d: 900, p: ['Sit back down slowly', 'Καθίστε αργά'] }] },
+    hr: { g: 'gentle', prop: 'chairR', len: { UA: 22, FA: 22 }, en: { n: 'Heel raise', a: 'Άνοδος στις μύτες', c: ['Stand tall, hold the back of a chair', 'Rise onto your toes', 'Lower slowly'], e: 'both hands on the chair, small rise', h: 'pause 2 seconds at the top' },
+      gr: { n: 'Άνοδος στις μύτες', a: 'Heel raise', c: ['Όρθιοι, κρατηθείτε από την πλάτη καρέκλας', 'Ανεβείτε στις μύτες', 'Κατεβείτε αργά'], e: 'και τα δύο χέρια στην καρέκλα, μικρή άνοδος', h: 'παύση 2 δευτερόλεπτα πάνω' },
+      k: [{ hip: [110, 68], t: -90, f1: [110, 120], f2: [112, 120], w1: [126, 63], w2: [112, 67], d: 1500, p: ['Lower slowly', 'Κατεβείτε αργά'] },
+          { hip: [110, 62], t: -90, f1: [110, 114], f2: [112, 114], w1: [126, 63], w2: [112, 61], d: 1200, p: ['Rise onto your toes', 'Ανεβείτε στις μύτες'] },
+          { hip: [110, 62], t: -90, f1: [110, 114], f2: [112, 114], w1: [126, 63], w2: [112, 61], d: 600, p: ['Rise onto your toes', 'Ανεβείτε στις μύτες'] }] },
+    wpl: { g: 'gentle', prop: 'wall', en: { n: 'Wall plank', a: 'Σανίδα στον τοίχο', c: ['Forearms on the wall, step the feet back', 'Straight line from head to heels', 'Tighten the stomach and keep breathing'], e: 'feet closer to the wall', h: 'forearms on a kitchen counter' },
+      gr: { n: 'Σανίδα στον τοίχο', a: 'Wall plank', c: ['Πήχεις στον τοίχο, πόδια ένα βήμα πίσω', 'Ευθεία γραμμή από το κεφάλι ως τις φτέρνες', 'Σφίξτε την κοιλιά και αναπνέετε'], e: 'πόδια πιο κοντά στον τοίχο', h: 'πήχεις σε πάγκο κουζίνας' },
+      k: [{ hip: [122.1, 80.7], t: -49.1, f1: [88, 120], f2: [90, 120], w1: [166, 35], w2: [167, 35], d: 1500, p: ['Hold: straight line, breathe in', 'Κρατήστε: ευθεία γραμμή, εισπνοή'] },
+          { hip: [122.1, 80.2], t: -49.6, f1: [88, 120], f2: [90, 120], w1: [166, 35], w2: [167, 35], d: 1500, p: ['Hold: breathe out', 'Κρατήστε: εκπνοή'] }] },
+    sm: { g: 'gentle', prop: 'chairL', en: { n: 'Seated march', a: 'Βάδισμα σε καρέκλα', c: ['Sit tall near the front of the chair', 'Lift one knee, then the other', 'Left and right is 1 rep; keep the back straight'], e: 'small lifts', h: 'swing the arms too' },
+      gr: { n: 'Βάδισμα σε καρέκλα', a: 'Seated march', c: ['Καθιστοί όρθια στην άκρη της καρέκλας', 'Σηκώστε το ένα γόνατο, μετά το άλλο', 'Αριστερό και δεξί είναι 1 επανάληψη· πλάτη ίσια'], e: 'μικρές άρσεις', h: 'κουνήστε και τα χέρια' },
+      k: [{ hip: [82, 93], t: -86, f1: [104, 120], f2: [102, 120], w1: [95, 89], w2: [97, 89], d: 500, p: ['Down', 'Κάτω'] },
+          { hip: [82, 93], t: -86, f1: [104, 104], f2: [102, 120], w1: [95, 85], w2: [97, 89], d: 500, p: ['Lift one knee', 'Σηκώστε το ένα γόνατο'] },
+          { hip: [82, 93], t: -86, f1: [104, 120], f2: [102, 120], w1: [95, 89], w2: [97, 89], d: 500, p: ['Down', 'Κάτω'] },
+          { hip: [82, 93], t: -86, f1: [104, 120], f2: [102, 104], w1: [95, 89], w2: [97, 85], d: 500, p: ['Other knee', 'Το άλλο γόνατο'] }] },
+    ys: { g: 'gentle', view: 'front', tall: 1, en: { n: 'Standing Y raise', a: 'Άρσεις Y όρθιοι', c: ['Stand tall, arms at your sides, thumbs up', 'Raise the arms in a Y, squeeze the shoulder blades', 'Hold 2 seconds, lower slowly'], e: 'raise the arms to shoulder height', h: 'lower in 3 seconds' },
+      gr: { n: 'Άρσεις Y όρθιοι', a: 'Standing Y raise', c: ['Όρθιοι, χέρια στο πλάι, αντίχειρες πάνω', 'Σηκώστε τα χέρια σε Y, σφίξτε τις ωμοπλάτες', 'Κρατήστε 2 δευτερόλεπτα, κατεβάστε αργά'], e: 'σηκώστε τα χέρια ως το ύψος των ώμων', h: 'κατεβάστε σε 3 δευτερόλεπτα' },
+      k: [Object.assign({}, F, { w1: [84, 68], w2: [106, 68], eb: 1, eb2: -1, d: 1600, p: ['Lower slowly', 'Κατεβάστε αργά'] }),
+          Object.assign({}, F, { w1: [77, 0], w2: [113, 0], eb: 1, eb2: -1, d: 1400, p: ['Raise the arms in a Y', 'Σηκώστε τα χέρια σε Y'] }),
+          Object.assign({}, F, { w1: [77, 0], w2: [113, 0], eb: 1, eb2: -1, d: 1500, p: ['Squeeze the shoulder blades, hold', 'Σφίξτε τις ωμοπλάτες, κρατήστε'] })] },
+    sh: { g: 'gentle', prop: 'chairL', en: { n: 'Seated hamstring stretch', a: 'Διάταση οπίσθιων μηριαίων σε καρέκλα', c: ['Sit near the front of the chair, one leg straight, heel down', 'Lean forward from the hips, back straight', 'Feel it behind the thigh; 20–30 s, then switch'] },
+      gr: { n: 'Διάταση οπίσθιων μηριαίων σε καρέκλα', a: 'Seated hamstring stretch', c: ['Καθιστοί στην άκρη της καρέκλας, το ένα πόδι τεντωμένο, φτέρνα κάτω', 'Γείρετε μπροστά από τη λεκάνη, πλάτη ίσια', 'Νιώθετε τη διάταση πίσω στον μηρό· 20–30 δευτ., μετά αλλάξτε'] },
+      k: [{ hip: [84, 93], t: -88, f1: [130, 117], f2: [102, 120], w1: [100, 88], w2: [101, 88], d: 1300, p: ['Sit up, then switch legs', 'Ανεβείτε, μετά το άλλο πόδι'] },
+          { hip: [84, 93], t: -88, f1: [130, 117], f2: [102, 120], w1: [100, 88], w2: [101, 88], d: 800, p: ['Sit tall, one leg straight', 'Καθιστοί όρθια, το ένα πόδι τεντωμένο'] },
+          { hip: [84, 93], t: -52, f1: [130, 117], f2: [102, 120], w1: [123, 97], w2: [124, 97], d: 1600, p: ['Lean forward from the hips', 'Γείρετε μπροστά από τη λεκάνη'] },
+          { hip: [84, 93], t: -52, f1: [130, 117], f2: [102, 120], w1: [123, 97], w2: [124, 97], d: 3000, p: ['Hold 20–30 seconds', 'Κρατήστε 20–30 δευτερόλεπτα'] }] },
+    sk: { g: 'gentle', prop: 'chairL', en: { n: 'Seated knee hug', a: 'Αγκάλιασμα γονάτου σε καρέκλα', c: ['Sit tall near the front of the chair', 'Lift one knee, hands around the shin', 'Gently pull it toward your chest; 20–30 s, then switch'] },
+      gr: { n: 'Αγκάλιασμα γονάτου σε καρέκλα', a: 'Seated knee hug', c: ['Καθιστοί όρθια στην άκρη της καρέκλας', 'Σηκώστε το ένα γόνατο, χέρια γύρω από την κνήμη', 'Τραβήξτε το απαλά προς το στήθος· 20–30 δευτ., μετά αλλάξτε'] },
+      k: [{ hip: [82, 93], t: -86, f1: [104, 120], f2: [102, 120], w1: [95, 89], w2: [97, 89], d: 1200, p: ['Lower, then the other knee', 'Κατεβάστε, μετά το άλλο γόνατο'] },
+          { hip: [82, 93], t: -86, f1: [104, 120], f2: [102, 120], w1: [95, 89], w2: [97, 89], d: 800, p: ['Sit tall', 'Καθιστοί όρθια'] },
+          { hip: [82, 93], t: -84, f1: [102, 100], f2: [102, 120], w1: [104, 84], w2: [105, 85], d: 1200, p: ['Lift one knee, hands around the shin', 'Σηκώστε το γόνατο, χέρια γύρω από την κνήμη'] },
+          { hip: [82, 93], t: -84, f1: [102, 100], f2: [102, 120], w1: [104, 84], w2: [105, 85], d: 3000, p: ['Hug it toward your chest, hold', 'Τραβήξτε το προς το στήθος, κρατήστε'] }] },
   };
-  const ORDER = { warm: ['mr', 'br', 'lu', 'sb', 'wm', 'pu'], main: ['pu', 'sq', 'lu', 'pl', 'fk', 'yr'], cool: ['oa', 'rl', 'th', 'so', 'hs'] };
+  const ORDER = { warm: ['mr', 'br', 'lu', 'sb', 'wm', 'pu'], main: ['pu', 'sq', 'lu', 'pl', 'fk', 'yr'], cool: ['oa', 'rl', 'th', 'so', 'hs'], gentle: ['ar', 'wp', 'ss', 'hr', 'wpl', 'sm', 'ys', 'sh', 'sk'] };
   const VIEW = { front: ['Seen from the front', 'Όψη από μπροστά'], top: ['Seen from above, lying on the floor', 'Όψη από πάνω, ξαπλωμένοι στο πάτωμα'] };
 
   const PROPS = {
+    wall: '<line x1="171" y1="4" x2="171" y2="121.5" stroke="var(--floor)" stroke-width="4" stroke-linecap="round"/>',
     chairL: '<g stroke="var(--floor)" stroke-width="3" fill="none" stroke-linecap="round"><line x1="70" y1="100" x2="92" y2="100"/><line x1="72" y1="100" x2="72" y2="120"/><line x1="90" y1="100" x2="90" y2="120"/><line x1="70" y1="100" x2="70" y2="66"/></g>',
     chairR: '<g stroke="var(--floor)" stroke-width="3" fill="none" stroke-linecap="round"><line x1="126" y1="100" x2="148" y2="100"/><line x1="128" y1="100" x2="128" y2="120"/><line x1="146" y1="100" x2="146" y2="120"/><line x1="126" y1="100" x2="126" y2="64"/></g>'
   };
@@ -174,6 +227,7 @@ window.CCMoves = (() => {
       const [knee, ank] = l, sd = unit(sub(ank, knee));
       let fd = [-sd[1], sd[0]]; if (fd[0] * fw[0] + fd[1] * fw[1] < 0) fd = [-fd[0], -fd[1]];
       if (view) fd = sd;
+      else if (ank[1] > 108 && ank[1] < 118.5 && Math.abs(sd[1]) > 0.85) fd = unit([fw[0] * 0.55, 0.85]);
       const sk = far ? COL.skin2 : COL.skin;
       out.push(P(cap(p.hip, knee, 5.1, 3.7), sk), P(cap(knee, ank, 3.7, 2.3), sk),
         P(cap(add(ank, sd, -0.6), add(ank, fd, view ? 3 : 6.2), 2.6, 2.1), far ? COL.shoe2 : COL.shoe),
