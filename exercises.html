@@ -46,18 +46,18 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--s
 </head>
 <body>
 <header><div class="top">
-<div><a class="back" id="bk" href="./">‹ Back to the coach</a><h1 id="t">Exercise animations</h1><p id="s">Every move in the plan, from warm-up to cool-down. Each figure loops one slow, controlled rep. The orange line names the part of the move you are in. The darker limbs are the near side.</p></div>
+<div><a class="back" id="bk" href="./">‹ Back to the coach</a><h1 id="t">Exercise animations</h1><p id="s">Every move in the plan, from warm-up to cool-down. Each figure loops one slow, controlled rep. The orange line names the part of the move you are in. The lighter arm and leg are the side nearest you.</p></div>
 <div class="ctl"><button id="en" aria-pressed="true">English</button><button id="gr" aria-pressed="false">Ελληνικά</button></div>
 </div></header>
 <main id="m"></main>
-<footer id="f">Simple stick figures to show the movement and timing; they are not medical advice. Stop for chest pain, dizziness or a racing heartbeat, as the plan says.</footer>
+<footer id="f">Simple drawings to show the movement and timing; they are not medical advice. Stop for chest pain, dizziness or a racing heartbeat, as the plan says.</footer>
 <script src="moves.js"></script>
 <script>
 {
 const MV=window.CCMoves;
 const txt={
-en:{t:'Exercise animations',s:'Every move in the plan, from warm-up to cool-down. Each figure loops one slow, controlled rep. The orange line names the part of the move you are in. The darker limbs are the near side.',f:'Simple stick figures to show the movement and timing; they are not medical advice. Stop for chest pain, dizziness or a racing heartbeat, as the plan says.',pause:'Pause',play:'Play',easier:'Easier',harder:'Harder',bk:'‹ Back to the coach',warm:'Warm-up, about 6 minutes',main:'The workout',cool:'Cool-down, about 5 minutes'},
-gr:{t:'Οι ασκήσεις σε κίνηση',s:'Όλες οι κινήσεις του προγράμματος, από την προθέρμανση ως την αποθεραπεία. Κάθε φιγούρα επαναλαμβάνει μία αργή, ελεγχόμενη επανάληψη. Η πορτοκαλί γραμμή λέει σε ποιο σημείο της κίνησης είστε. Τα σκούρα άκρα είναι η κοντινή πλευρά.',f:'Απλές φιγούρες για να φαίνεται η κίνηση και ο ρυθμός· δεν είναι ιατρική συμβουλή. Σταματήστε αν νιώσετε πόνο στο στήθος, ζάλη ή γρήγορο χτύπο της καρδιάς, όπως λέει το πρόγραμμα.',pause:'Παύση',play:'Αναπαραγωγή',easier:'Ευκολότερη',harder:'Δυσκολότερη',bk:'‹ Πίσω στον προπονητή',warm:'Προθέρμανση, περίπου 6 λεπτά',main:'Η προπόνηση',cool:'Αποθεραπεία, περίπου 5 λεπτά'}
+en:{t:'Exercise animations',s:'Every move in the plan, from warm-up to cool-down. Each figure loops one slow, controlled rep. The orange line names the part of the move you are in. The lighter arm and leg are the side nearest you.',f:'Simple drawings to show the movement and timing; they are not medical advice. Stop for chest pain, dizziness or a racing heartbeat, as the plan says.',pause:'Pause',play:'Play',easier:'Easier',harder:'Harder',bk:'‹ Back to the coach',warm:'Warm-up, about 6 minutes',main:'The workout',cool:'Cool-down, about 5 minutes'},
+gr:{t:'Οι ασκήσεις σε κίνηση',s:'Όλες οι κινήσεις του προγράμματος, από την προθέρμανση ως την αποθεραπεία. Κάθε φιγούρα επαναλαμβάνει μία αργή, ελεγχόμενη επανάληψη. Η πορτοκαλί γραμμή λέει σε ποιο σημείο της κίνησης είστε. Το πιο ανοιχτόχρωμο χέρι και πόδι είναι η πλευρά προς το μέρος σας.',f:'Απλές φιγούρες για να φαίνεται η κίνηση και ο ρυθμός· δεν είναι ιατρική συμβουλή. Σταματήστε αν νιώσετε πόνο στο στήθος, ζάλη ή γρήγορο χτύπο της καρδιάς, όπως λέει το πρόγραμμα.',pause:'Παύση',play:'Αναπαραγωγή',easier:'Ευκολότερη',harder:'Δυσκολότερη',bk:'‹ Πίσω στον προπονητή',warm:'Προθέρμανση, περίπου 6 λεπτά',main:'Η προπόνηση',cool:'Αποθεραπεία, περίπου 5 λεπτά'}
 };
 let lang='en';
 try{const c=JSON.parse(localStorage.getItem('cc-state')||'null');if(c&&(c.lang==='gr'||c.lang==='en'))lang=c.lang;else if(localStorage.getItem('exlang')==='gr')lang='gr'}catch(e){}

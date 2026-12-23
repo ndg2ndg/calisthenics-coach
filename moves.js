@@ -1,4 +1,4 @@
-// Calisthenics coach: every move in the plan, drawn as a looping stick figure.
+// Calisthenics coach: every move in the plan, drawn as a looping animated person.
 // Used by index.html (coach) and exercises.html (animations page).
 // A pose gives the hip, torso angle, feet (f1 near, f2 far) and hands (w1 near, w2 far);
 // knees and elbows are worked out by two-bone inverse kinematics.
@@ -92,7 +92,7 @@ window.CCMoves = (() => {
       gr: { n: 'Σανίδα', a: 'Plank', c: ['Αγκώνες κάτω από τους ώμους', 'Ευθεία γραμμή από το κεφάλι ως τις φτέρνες', 'Σφίξτε κοιλιά και γλουτούς· αναπνέετε κανονικά'], e: 'πήχεις σε γραφείο ή πάγκο, ή από τα γόνατα', h: 'τεντωμένα χέρια, αργά αγγίγματα στον ώμο' },
       k: [{ hip: [90.8, 109], t: -12.2, kb: 1, f1: [40, 120], f2: [40.5, 120], w1: [147, 120], w2: [149, 120], d: 1600, p: ['Hold: breathe in', 'Κρατήστε: εισπνοή'] },
           { hip: [90.8, 108.4], t: -12.6, kb: 1, f1: [40, 120], f2: [40.5, 120], w1: [147, 120], w2: [149, 120], d: 1600, p: ['Hold: breathe out', 'Κρατήστε: εκπνοή'] }] },
-    fk: { g: 'main', en: { n: 'Flutter kick', a: 'Ψαλιδάκι', c: ['On your back, hands under the hips', 'Small kicks a few inches off the floor', 'Lower back stays pressed to the floor'], e: 'knees bent, march one foot at a time', h: 'shoulders lifted off the floor' },
+    fk: { g: 'main', face: -1, en: { n: 'Flutter kick', a: 'Ψαλιδάκι', c: ['On your back, hands under the hips', 'Small kicks a few inches off the floor', 'Lower back stays pressed to the floor'], e: 'knees bent, march one foot at a time', h: 'shoulders lifted off the floor' },
       gr: { n: 'Ψαλιδάκι', a: 'Flutter kick', c: ['Ανάσκελα, χέρια κάτω από τη λεκάνη', 'Μικρά κτυπήματα λίγο πάνω από το πάτωμα', 'Η μέση μένει κολλημένη στο πάτωμα'], e: 'γόνατα λυγισμένα, ένα πόδι τη φορά', h: 'ώμοι σηκωμένοι από το πάτωμα' },
       k: [{ hip: [85, 113], t: 0, f1: [36, 102], f2: [36, 111], w1: [86, 115], w2: [88, 115], eb: -1, d: 550, p: ['Left, right…', 'Αριστερό, δεξί…'] },
           { hip: [85, 113], t: 0, f1: [36, 111], f2: [36, 102], w1: [86, 115], w2: [88, 115], eb: -1, d: 550, p: ['Left, right…', 'Αριστερό, δεξί…'] }] },
@@ -147,27 +147,80 @@ window.CCMoves = (() => {
     const floor = m.floor === 0 ? '' : '<line x1="6" y1="121.5" x2="184" y2="121.5" stroke="var(--floor)" stroke-width="3" stroke-linecap="round"/>';
     const guide = m.guide ? `<line x1="${m.guide[0][0]}" y1="${m.guide[0][1]}" x2="${m.guide[1][0]}" y2="${m.guide[1][1]}" stroke="var(--acc)" stroke-width="1.2" stroke-dasharray="4 4" opacity=".7"/>` : '';
     const aria = label ? `role="img" aria-label="${String(label).replace(/[&<>"']/g, '')}"` : 'aria-hidden="true"';
-    return `<svg viewBox="${vb}" ${aria}>${floor}${PROPS[m.prop] || ''}${guide}<g fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline class="L2" stroke="var(--far)" stroke-width="5"/><polyline class="A2" stroke="var(--far)" stroke-width="4.5"/><line class="B" stroke="var(--ink)" stroke-width="6"/><polyline class="L1" stroke="var(--ink)" stroke-width="5.5"/><polyline class="A1" stroke="var(--ink)" stroke-width="5"/></g><circle class="H" r="7.5" fill="var(--ink)"/></svg>`;
+    return `<svg viewBox="${vb}" ${aria}>${floor}${PROPS[m.prop] || ''}${guide}<g class="fig" stroke="rgba(0,0,0,.3)" stroke-width=".7" stroke-linejoin="round"></g></svg>`;
   }
-  const pl = (a, b, c) => [a, b, c].map(v => v[0].toFixed(1) + ',' + v[1].toFixed(1)).join(' ');
+  // ---------- the person ----------
+  // Draws a simple person (head with a face, neck, torso, tapered limbs, t-shirt, shorts, shoes)
+  // over the joints that pose() works out. Returns a list of [tag, attributes], back to front.
+  const COL = { skin: '#e2a77f', skin2: '#c48c69', shirt: '#2f74c0', shirt2: '#255d9b', shorts: '#4b5563', shorts2: '#3a424f',
+    shoe: '#e4572e', shoe2: '#b9461f', hair: '#a9aeb4', eye: '#2a2a2a' };
+  const add = (a, b, k) => [a[0] + b[0] * k, a[1] + b[1] * k];
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+  const unit = v => { const d = Math.hypot(v[0], v[1]) || 0.001; return [v[0] / d, v[1] / d] };
+  const f1 = x => (Math.round(x * 10) / 10).toString();
+  const pt = v => f1(v[0]) + ' ' + f1(v[1]);
+  // A capsule from a (radius ra) to b (radius rb): a limb segment that tapers.
+  function cap(a, b, ra, rb) {
+    const u = unit(sub(b, a)), n = [-u[1], u[0]];
+    return 'M' + pt(add(a, n, ra)) + 'L' + pt(add(b, n, rb)) + 'A' + f1(rb) + ' ' + f1(rb) + ' 0 0 0 ' + pt(add(b, n, -rb)) +
+      'L' + pt(add(a, n, -ra)) + 'A' + f1(ra) + ' ' + f1(ra) + ' 0 0 0 ' + pt(add(a, n, ra)) + 'Z';
+  }
+  const P = (d, fill) => ['path', { d, fill }];
+  const C = (c, r, fill) => ['circle', { cx: f1(c[0]), cy: f1(c[1]), r: f1(r), fill }];
+  function person(p, face, view) {
+    const dv = unit(sub(p.neck, p.hip)), fw = [-dv[1] * face, dv[0] * face];
+    const out = [];
+    const leg = (l, far) => {
+      const [knee, ank] = l, sd = unit(sub(ank, knee));
+      let fd = [-sd[1], sd[0]]; if (fd[0] * fw[0] + fd[1] * fw[1] < 0) fd = [-fd[0], -fd[1]];
+      if (view) fd = sd;
+      const sk = far ? COL.skin2 : COL.skin;
+      out.push(P(cap(p.hip, knee, 5.1, 3.7), sk), P(cap(knee, ank, 3.7, 2.3), sk),
+        P(cap(add(ank, sd, -0.6), add(ank, fd, view ? 3 : 6.2), 2.6, 2.1), far ? COL.shoe2 : COL.shoe),
+        P(cap(p.hip, add(p.hip, sub(knee, p.hip), 0.5), 5.7, 5.1), far ? COL.shorts2 : COL.shorts));
+    };
+    const arm = (a, far) => {
+      const [elb, wr] = a, sk = far ? COL.skin2 : COL.skin, hd = unit(sub(wr, elb));
+      out.push(P(cap(p.neck, elb, 3.4, 2.7), sk), P(cap(elb, wr, 2.7, 2.0), sk), P(cap(wr, add(wr, hd, 2.4), 2.3, 1.9), sk),
+        P(cap(p.neck, add(p.neck, sub(elb, p.neck), 0.45), 4.1, 3.6), far ? COL.shirt2 : COL.shirt));
+    };
+    arm(p.a2, 1); leg(p.l2, 1);
+    const sh = add(p.neck, dv, -3);
+    out.push(P(cap(p.hip, sh, 7, 7), COL.shirt), P(cap(add(p.hip, dv, -1), add(p.hip, dv, 6), 7.3, 7.1), COL.shorts));
+    leg(p.l1, 0);
+    const H = add(p.neck, dv, 12.5);
+    out.push(P(cap(add(p.neck, dv, 2), H, 2.8, 2.6), COL.skin), C(H, 7, COL.hair));
+    if (view) {
+      const sd = [-dv[1], dv[0]];
+      out.push(C(add(H, dv, -1), 6.3, COL.skin), C(add(add(H, sd, 2.3), dv, -0.6), 0.9, COL.eye), C(add(add(H, sd, -2.3), dv, -0.6), 0.9, COL.eye),
+        ['path', { d: 'M' + pt(add(add(H, sd, 1.6), dv, -3.4)) + 'Q' + pt(add(H, dv, -4.4)) + ' ' + pt(add(add(H, sd, -1.6), dv, -3.4)), fill: 'none', stroke: COL.eye, 'stroke-width': '.7' }]);
+    } else {
+      out.push(C(add(add(H, fw, 1.4), dv, -0.8), 6.3, COL.skin),
+        P('M' + pt(add(add(H, fw, 5.6), dv, 0.9)) + 'L' + pt(add(add(H, fw, 8.1), dv, -0.9)) + 'L' + pt(add(add(H, fw, 5.6), dv, -1.7)) + 'Z', COL.skin),
+        C(add(add(H, fw, 3.7), dv, 1.3), 0.9, COL.eye), C(add(add(H, fw, -0.6), dv, -0.4), 1.5, COL.skin2));
+    }
+    arm(p.a1, 0);
+    return out;
+  }
   // Attach an animation to an element that holds svg(id). getLang() returns 'en' or 'gr'.
   function make(root, id, phaseEl, getLang) {
     const m = M[id]; if (!m) return null;
     const L = Object.assign({}, BASE, m.len || {}), k = m.k, n = k.length, total = k.reduce((s, x) => s + x.d, 0);
-    const q = s => root.querySelector(s), el = { L1: q('.L1'), L2: q('.L2'), A1: q('.A1'), A2: q('.A2'), B: q('.B'), H: q('.H') };
+    const g = root.querySelector('.fig'), face = m.face || 1, view = m.view ? 1 : 0, els = [];
     let t = 0, last = -1;
     function draw() {
-      if (!el.B) return;
+      if (!g) return;
       let r = t % total, i = 0; while (r > k[(i + 1) % n].d) { r -= k[(i + 1) % n].d; i++ }
-      const j = (i + 1) % n, p = pose(k[i], k[j], ease(Math.min(r / k[j].d, 1)), L);
-      el.L1.setAttribute('points', pl(p.hip, p.l1[0], p.l1[1])); el.L2.setAttribute('points', pl(p.hip, p.l2[0], p.l2[1]));
-      el.A1.setAttribute('points', pl(p.neck, p.a1[0], p.a1[1])); el.A2.setAttribute('points', pl(p.neck, p.a2[0], p.a2[1]));
-      el.B.setAttribute('x1', p.hip[0]); el.B.setAttribute('y1', p.hip[1]); el.B.setAttribute('x2', p.neck[0]); el.B.setAttribute('y2', p.neck[1]);
-      el.H.setAttribute('cx', p.head[0]); el.H.setAttribute('cy', p.head[1]);
+      const j = (i + 1) % n, parts = person(pose(k[i], k[j], ease(Math.min(r / k[j].d, 1)), L), face, view);
+      parts.forEach(([tag, at], x) => {
+        let e = els[x];
+        if (!e || e.tagName !== tag) { e = document.createElementNS('http://www.w3.org/2000/svg', tag); if (els[x]) g.replaceChild(e, els[x]); else g.appendChild(e); els[x] = e }
+        for (const a in at) e.setAttribute(a, at[a]);
+      });
       if (phaseEl && j !== last) { last = j; phaseEl.textContent = k[j].p[getLang() === 'gr' ? 1 : 0] }
     }
     draw();
     return { step(dt) { t += dt; draw() }, relabel() { last = -1; draw() }, alive: () => root.isConnected };
   }
-  return { M, ORDER, VIEW, svg, make, pose, BASE };
+  return { M, ORDER, VIEW, svg, make, pose, person, BASE };
 })();
