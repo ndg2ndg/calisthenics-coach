@@ -587,7 +587,7 @@ const ICO={share:SV('<path d="M18 20h-5v22h22V20h-5"/><path d="M24 6v24M17 13l7-
 folder:SV('<path d="M5 14v24h38V18H23l-4-4z"/>'),
 kb:SV('<rect x="4" y="13" width="40" height="24" rx="4"/><path d="M11 20h2M18 20h2M25 20h2M32 20h2M11 27h2M35 27h2M17 31h14"/>'),
 home:SV('<rect x="13" y="3" width="22" height="42" rx="5"/><path d="M24 38V20M18 26l6-6 6 6" stroke="#2fa84f"/>'),
-preview:`<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="10" fill="#2f7fe6"/><circle cx="21" cy="21" r="9" fill="none" stroke="#fff" stroke-width="4"/><path d="M28 28l10 10" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>`,
+preview:`<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="pvg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cb6ff"/><stop offset="1" stop-color="#1f6fe0"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="10" fill="url(#pvg)"/><rect x="15" y="10" width="18" height="28" rx="7" fill="#2b2f36"/><ellipse cx="24" cy="15" rx="7" ry="3" fill="#9aa3ad"/></svg>`,
 coach:'<img src="icon-180.png" alt="">',
 form:SV('<rect x="4" y="16" width="30" height="20" rx="3" stroke-dasharray="3 4"/><circle cx="12" cy="26" r="1"/><circle cx="18" cy="26" r="1"/><circle cx="24" cy="26" r="1"/><path d="M31 31l12-16-3-3-12 16-1 4z"/>'),
 tick:SV('<rect x="6" y="10" width="14" height="14" rx="2"/><path d="M9 17l3 3 6-7"/><rect x="28" y="10" width="14" height="14" rx="2"/><text x="13" y="38" font-size="9" fill="currentColor" stroke="none" text-anchor="middle" font-family="system-ui" font-weight="700">YES</text><text x="35" y="38" font-size="9" fill="currentColor" stroke="none" text-anchor="middle" font-family="system-ui" font-weight="700">NO</text>'),
@@ -609,11 +609,11 @@ function pqEnd(){const from=pq.from,r=pq.r;pq=null;delete S.pqg;
   save();render();window.scrollTo(0,0)}
 const pqList=l=>`<ol class="gl">${l.map(([k,t])=>`<li><span class="ic">${ICO[k]||''}</span><span>${esc(t)}</span></li>`).join('')}</ol>`;
 function renderPQ(m){
-  const P=L().pq,pg=pq.pg,two=(a,b,bp)=>`<div class="btns"><button class="btn sec" data-act="pq-back">${esc(P.back)}</button><button class="btn" data-act="${a}">${esc(b)}</button></div>`+(bp?`<div class="btns one"><button class="btn sec" data-act="pq-paper">${esc(P.stuck)}</button></div>`:'');
+  const P=L().pq,pg=pq.pg,two=(a,b,bp,q)=>`<div class="btns"><button class="btn sec" data-act="pq-back">${esc(P.back)}</button><button class="btn${q?' sec':''}" data-act="${a}">${esc(b)}</button></div>`+(bp?`<div class="btns one"><button class="btn sec" data-act="pq-paper">${esc(P.stuck)}</button></div>`:'');
   let h='';const st=PQ_STEP[pg]&&(pg==='save'||pq.hist.includes('save'))?`<p class="muted">${esc(fmt(P.step,{s:PQ_STEP[pg]}))}</p>`:'';
   if(pg==='intro')h=`<h2>${esc(P.introH)}</h2><p class="bt">${esc(P.introP)}</p><ol class="pqr">${P.introL.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p class="note">${esc(P.priv)}</p><p class="note">${esc(P.needP)}</p>${P.lang?`<p class="note">${esc(P.lang)}</p>`:''}
 <div class="btns one"><button class="btn" data-act="pq-go" data-v="save">${esc(P.start)}</button><button class="btn sec" data-act="pq-paper">${esc(P.paper)}</button><button class="btn sec" data-act="pq-go" data-v="ans">${esc(P.already)}</button><button class="btn sec" data-act="pq-back">${esc(P.back)}</button></div>`;
-  if(pg==='save')h=`<h2>${esc(P.saveH)}</h2><p class="bt">${esc(P.saveP)}</p>${pqList(P.saveL)}<a class="lnk go" href="${PQ_PDF}" target="_blank" rel="noopener">${esc(P.openB)}</a>`+two('pq-go" data-v="prev',P.saveOk,1);
+  if(pg==='save')h=`<h2>${esc(P.saveH)}</h2><p class="bt">${esc(P.saveP)}</p>${pqList(P.saveL)}<a class="lnk go" href="${PQ_PDF}" target="_blank" rel="noopener">${esc(P.openB)}</a>`+two('pq-go" data-v="prev',P.saveOk,1,1);
   if(pg==='prev')h=`<h2>${esc(P.prevH)}</h2>${pqList(P.prevL)}`+two('pq-go" data-v="fill',P.prevOk,1);
   if(pg==='fill')h=`<h2>${esc(P.fillH)}</h2>${pqList(P.fillL)}<h3>${esc(P.rulesH)}</h3><ul class="pqr">${P.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`+two('pq-go" data-v="sign',P.fillOk,1);
   if(pg==='sign')h=`<h2>${esc(P.signH)}</h2>${pqList(P.signL)}`+two('pq-go" data-v="ans',P.signOk,1);
