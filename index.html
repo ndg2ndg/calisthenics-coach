@@ -68,7 +68,7 @@ svg{width:100%;height:auto;display:block;max-height:34vh}
 .warn{border-left:4px solid var(--acc);padding-left:10px}
 .mile{font-size:20px;margin:0}
 .opts{display:grid;gap:8px;margin:8px 0 14px}.opts.two{grid-template-columns:1fr 1fr}.opt{text-align:left}.opt[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
-.sq{margin:0 0 14px}.sq p{margin:0 0 6px}.yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hw{display:flex;gap:8px;align-items:center;margin:6px 0 12px;flex-wrap:wrap}.hw input{width:88px}.su1{border:2px solid var(--acc)}.dsteps{padding-left:22px}.dsteps li{margin:0 0 8px}.err{color:var(--acc);font-weight:600}.dayl{font-weight:600;margin:0}
+.sq{margin:0 0 14px}.sq p{margin:0 0 6px}.yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hw{display:flex;gap:8px;align-items:center;margin:6px 0 12px;flex-wrap:wrap}.hw input{width:88px}.su1{border:2px solid var(--acc)}.dsteps{padding-left:22px}.gl{list-style:none;padding:0;margin:10px 0 0;counter-reset:g}.gl li{counter-increment:g;display:grid;grid-template-columns:32px 52px minmax(0,1fr);gap:10px;align-items:center;margin:0 0 14px;font-size:19px;line-height:1.35}.gl li::before{content:counter(g);display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700}.gl .ic{width:52px;height:52px;border-radius:12px;background:light-dark(#eef0ea,#262d23);display:flex;align-items:center;justify-content:center;color:var(--ink)}.gl .ic svg,.gl .ic img{width:40px;height:40px;border-radius:9px}.big{font-size:19px}.btn.tall{min-height:64px;font-size:19px;text-align:left;justify-content:flex-start;line-height:1.3;padding:10px 18px}a.lnk.go{background:var(--acc);color:#fff;border-color:var(--acc);min-height:60px;font-size:19px}.pqr{font-size:19px;padding-left:22px}.pqr li{margin:0 0 10px}.dsteps li{margin:0 0 8px}.err{color:var(--acc);font-weight:600}.dayl{font-weight:600;margin:0}
 .kp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0}.kp div{background:var(--bg);border-radius:12px;padding:10px 12px}.kp b{display:block;font-size:34px;line-height:1.1}.kp span{font-size:14px;color:var(--soft)}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.days .btn{padding:0;font-size:15px;min-height:48px}.days .btn[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
 a.lnk{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;margin-top:10px}
@@ -91,6 +91,36 @@ const T={
 en:{ttl:'Calisthenics coach',today:'Today',nums:'My numbers',log:'Progress',
 hist:'History',
 lvl:{g:'Gentle start',s:'Standard'},
+pq:{myH:'Health form (PAR-Q+)',myNone:'Not filled in yet.',myOld:'Your form is more than 12 months old. The form says to fill it in again.',myP:'Coach keeps only your result and the date, on this phone. Your answers stay in the form.',myB:'Fill in the PAR-Q+ form',
+res:{n:'Page 1: all NO',f:'Pages 2 and 3: all NO',c:'Cleared to start after the ePARmed-X+',w:'Not cleared yet'},logL:'Health form (PAR-Q+)',
+step:'Step {s} of 5',back:'Back',next:'Next',stuck:'Stuck? Use paper instead',
+introH:'Fill in the PAR-Q+ health form',introP:'This is the official form. It takes about 10 minutes. Coach shows you one small step at a time.',
+introL:['Open the form and save it on your iPhone.','Open it in the Preview app.','Fill it in and sign it.','Come back to Coach and tap your answer.'],
+priv:'Your answers stay in the form, on your iPhone. Coach keeps only your result and the date, on this phone.',
+needP:'You need the Preview app. It comes with iOS 26 and later. If your iPhone does not have it, use paper.',lang:'',
+start:'Start',paper:'Use paper instead',already:'I already filled it in',
+saveH:'Save the form on your iPhone',saveP:'Read these steps first. Then tap the orange button. The form opens on a new screen.',
+saveL:[['share','Tap the Share button. If you don\'t see it, tap the More button first, then tap Share.'],['folder','Tap Save to Files.'],['kb','Type the name PAR-Q, then tap Save.'],['home','Come back to Coach: swipe up from the bottom edge of the screen (or press the Home button), then tap Coach.']],
+openB:'Open the PAR-Q+ form',saveOk:'I saved it',
+prevH:'Open the form in Preview',
+prevL:[['home','Go to your Home Screen: swipe up from the bottom edge of the screen (or press the Home button).'],['preview','Tap the Preview app.'],['folder','Tap Browse, then tap PAR-Q. If you don\'t see it, tap the Back button, then tap a place under Locations.'],['coach','Leave the form open. Come back to Coach for the next step.']],
+prevOk:'It\'s open',
+fillH:'Fill in page 1',
+fillL:[['form','Tap the Form Filling button at the bottom of the screen.'],['tick','For each of the 7 questions, tap the YES box or the NO box.'],['kb','To write in a box, tap it and type.']],
+rulesH:'What the form says next',rules:['If all 7 answers are NO: sign at the bottom of page 1. You don\'t need pages 2 and 3.','If any answer is YES: also fill in pages 2 and 3, then sign on page 4.'],
+fillOk:'I filled in the pages',
+signH:'Sign and close',
+signL:[['kb','Type your name in NAME and today\'s date in DATE.'],['add','Tap the Add button, then tap Add Signature.'],['pen','Sign with your finger, then tap Done.'],['drag','Drag your signature onto the SIGNATURE line.'],['done','Tap Done to close the form. Then come back to Coach.']],
+signOk:'I signed it',
+ansH:'What did your form show?',ansP:'Tap the one that matches your form.',
+ans:{n:'Page 1: all 7 answers are NO',f:'Page 1 had a YES, and pages 2 and 3 are all NO',y:'There is a YES on page 2 or page 3'},
+ansN:'Coach saves only this answer and today\'s date, on this phone.',
+exH:'One more step: the ePARmed-X+',exP:'The form says: before you get more active, complete the ePARmed-X+ on the official site, or work through it with a qualified exercise professional.',exB:'Open the ePARmed-X+',exOk:'I\'ve been cleared to start',exNo:'Not cleared yet',
+okH:'You can start, slowly',okP:'The form says to start slowly and build up gradually.',valid:'The form is good for up to 12 months, or until your health changes. Then fill it in again.',
+waitH:'That\'s okay. Wait until you are cleared',waitP:'Your answer is saved. When you are cleared, open My numbers, tap Fill in the PAR-Q+ form, then tap I already filled it in.',
+cont:'Continue setup',done:'Done',
+paperH:'Use paper instead',paperL:['Open the form and print it, or ask someone to print it for you.','Fill it in with a pen. Page 1 tells you which pages you need.','Sign it and keep it in a safe place.','Come back here and tap Next to give your answer.'],paperB:'Open the form to print it',
+docIntro:'The next step is the official PAR-Q+ form. Coach shows you how, one step at a time.',docLast:'Your form: {r}, {d}.',docNeed:'Fill in the form first, or tap I already filled it in.',docB:'Fill in the form, step by step'},
 su:{newH:'New: a 2-minute setup',newP:'A few questions fit the program to you. Your numbers and log stay as they are.',startSu:'Start setup',notNow:'Not now',
 firstH:'Start with a 2-minute setup',firstP:'A few questions about your health, your body and your goal. The app then picks the right level for you.',skip:'Skip setup, go to the test day',
 step:'Setup, step {s} of {n}',next:'Next',back:'Back',yes:'Yes',no:'No',answerAll:'Answer every question to go on.',
@@ -137,6 +167,36 @@ pause:'Pause',resume:'Resume',voiceOn:'Voice: on',voiceOff:'Voice: off',voiceH:'
 gr:{ttl:'Προπονητής γυμναστικής',today:'Σήμερα',nums:'Οι αριθμοί μου',log:'Πρόοδος',
 hist:'Ιστορικό',
 lvl:{g:'Ήπιο ξεκίνημα',s:'Κανονικό'},
+pq:{myH:'Έντυπο υγείας (PAR-Q+)',myNone:'Δεν έχει συμπληρωθεί ακόμα.',myOld:'Το έντυπό σας είναι παλαιότερο από 12 μήνες. Το έντυπο λέει να το συμπληρώσετε ξανά.',myP:'Το Coach κρατά μόνο το αποτέλεσμα και την ημερομηνία, σε αυτό το τηλέφωνο. Οι απαντήσεις σας μένουν στο έντυπο.',myB:'Συμπλήρωση του εντύπου PAR-Q+',
+res:{n:'Σελίδα 1: όλα ΟΧΙ',f:'Σελίδες 2 και 3: όλα ΟΧΙ',c:'Πράσινο φως μετά το ePARmed-X+',w:'Χωρίς πράσινο φως ακόμα'},logL:'Έντυπο υγείας (PAR-Q+)',
+step:'Βήμα {s} από 5',back:'Πίσω',next:'Επόμενο',stuck:'Κολλήσατε; Χρησιμοποιήστε χαρτί',
+introH:'Συμπληρώστε το έντυπο υγείας PAR-Q+',introP:'Αυτό είναι το επίσημο έντυπο. Θέλει περίπου 10 λεπτά. Το Coach σας δείχνει ένα μικρό βήμα τη φορά.',
+introL:['Ανοίξτε το έντυπο και αποθηκεύστε το στο iPhone σας.','Ανοίξτε το στην εφαρμογή «Προεπισκόπηση».','Συμπληρώστε το και υπογράψτε το.','Γυρίστε στο Coach και αγγίξτε την απάντησή σας.'],
+priv:'Οι απαντήσεις σας μένουν στο έντυπο, στο iPhone σας. Το Coach κρατά μόνο το αποτέλεσμα και την ημερομηνία, σε αυτό το τηλέφωνο.',
+needP:'Χρειάζεστε την εφαρμογή «Προεπισκόπηση», που υπάρχει από το iOS 26 και μετά. Αν το iPhone σας δεν την έχει, χρησιμοποιήστε χαρτί.',lang:'Το επίσημο έντυπο υπάρχει μόνο στα αγγλικά. Στα κουτάκια, YES σημαίνει ΝΑΙ και NO σημαίνει ΟΧΙ.',
+start:'Έναρξη',paper:'Θα χρησιμοποιήσω χαρτί',already:'Το έχω ήδη συμπληρώσει',
+saveH:'Αποθηκεύστε το έντυπο στο iPhone σας',saveP:'Διαβάστε πρώτα αυτά τα βήματα. Μετά αγγίξτε το πορτοκαλί κουμπί. Το έντυπο ανοίγει σε νέα οθόνη.',
+saveL:[['share','Αγγίξτε το κουμπί «Κοινή χρήση». Αν δεν το βλέπετε, αγγίξτε πρώτα το κουμπί «Περισσότερα» και μετά «Κοινή χρήση».'],['folder','Αγγίξτε «Αποθήκευση στα Αρχεία».'],['kb','Γράψτε το όνομα PAR-Q και αγγίξτε «Αποθήκευση».'],['home','Γυρίστε στο Coach: σαρώστε προς τα πάνω από την κάτω πλευρά της οθόνης (ή πατήστε το κουμπί Αφετηρίας) και αγγίξτε το Coach.']],
+openB:'Άνοιγμα του εντύπου PAR-Q+',saveOk:'Το αποθήκευσα',
+prevH:'Ανοίξτε το έντυπο στην «Προεπισκόπηση»',
+prevL:[['home','Μεταβείτε στην οθόνη Αφετηρίας: σαρώστε προς τα πάνω από την κάτω πλευρά της οθόνης (ή πατήστε το κουμπί Αφετηρίας).'],['preview','Αγγίξτε την εφαρμογή «Προεπισκόπηση».'],['folder','Αγγίξτε «Περιήγηση» και μετά το PAR-Q. Αν δεν το βλέπετε, αγγίξτε το κουμπί «Πίσω» και μετά μια επιλογή στις «Τοποθεσίες».'],['coach','Αφήστε το έντυπο ανοιχτό. Γυρίστε στο Coach για το επόμενο βήμα.']],
+prevOk:'Το άνοιξα',
+fillH:'Συμπληρώστε τη σελίδα 1',
+fillL:[['form','Αγγίξτε το κουμπί «Συμπλήρωση φόρμας» στο κάτω μέρος της οθόνης.'],['tick','Σε καθεμία από τις 7 ερωτήσεις, αγγίξτε το κουτάκι YES (ναι) ή το κουτάκι NO (όχι).'],['kb','Για να γράψετε σε ένα πλαίσιο, αγγίξτε το και πληκτρολογήστε.']],
+rulesH:'Τι λέει μετά το έντυπο',rules:['Αν και οι 7 απαντήσεις είναι NO (όχι): υπογράψτε στο κάτω μέρος της σελίδας 1. Δεν χρειάζεστε τις σελίδες 2 και 3.','Αν κάποια απάντηση είναι YES (ναι): συμπληρώστε και τις σελίδες 2 και 3 και υπογράψτε στη σελίδα 4.'],
+fillOk:'Συμπλήρωσα τις σελίδες',
+signH:'Υπογράψτε και κλείστε',
+signL:[['kb','Γράψτε το όνομά σας στο NAME και τη σημερινή ημερομηνία στο DATE.'],['add','Αγγίξτε το κουμπί «Προσθήκη» και μετά «Προσθήκη υπογραφής».'],['pen','Υπογράψτε με το δάχτυλό σας και αγγίξτε «Τέλος».'],['drag','Σύρετε την υπογραφή σας πάνω στη γραμμή SIGNATURE.'],['done','Αγγίξτε «Τέλος» για να κλείσετε το έντυπο. Μετά γυρίστε στο Coach.']],
+signOk:'Υπέγραψα',
+ansH:'Τι έδειξε το έντυπό σας;',ansP:'Αγγίξτε αυτό που ταιριάζει με το έντυπό σας.',
+ans:{n:'Σελίδα 1: και οι 7 απαντήσεις είναι NO (όχι)',f:'Η σελίδα 1 είχε YES, αλλά στις σελίδες 2 και 3 όλα είναι NO',y:'Υπάρχει YES στη σελίδα 2 ή στη σελίδα 3'},
+ansN:'Το Coach αποθηκεύει μόνο αυτή την απάντηση και τη σημερινή ημερομηνία, σε αυτό το τηλέφωνο.',
+exH:'Ένα βήμα ακόμα: το ePARmed-X+',exP:'Το έντυπο λέει: πριν γίνετε πιο δραστήριοι, συμπληρώστε το ePARmed-X+ στον επίσημο ιστότοπο ή κάντε το μαζί με πιστοποιημένο επαγγελματία άσκησης.',exB:'Άνοιγμα του ePARmed-X+',exOk:'Πήρα το πράσινο φως να ξεκινήσω',exNo:'Δεν έχω πάρει ακόμα πράσινο φως',
+okH:'Μπορείτε να ξεκινήσετε, σιγά σιγά',okP:'Το έντυπο λέει να ξεκινήσετε αργά και να ανεβαίνετε σταδιακά.',valid:'Το έντυπο ισχύει έως 12 μήνες ή μέχρι να αλλάξει η υγεία σας. Μετά, συμπληρώστε το ξανά.',
+waitH:'Εντάξει. Περιμένετε το πράσινο φως',waitP:'Η απάντησή σας αποθηκεύτηκε. Όταν πάρετε πράσινο φως, ανοίξτε «Οι αριθμοί μου», αγγίξτε «Συμπλήρωση του εντύπου PAR-Q+» και μετά «Το έχω ήδη συμπληρώσει».',
+cont:'Συνέχεια ρύθμισης',done:'Τέλος',
+paperH:'Χρήση χαρτιού',paperL:['Ανοίξτε το έντυπο και τυπώστε το, ή ζητήστε από κάποιον να σας το τυπώσει.','Συμπληρώστε το με στυλό. Η σελίδα 1 σας λέει ποιες σελίδες χρειάζεστε.','Υπογράψτε το και φυλάξτε το σε ασφαλές μέρος.','Γυρίστε εδώ και αγγίξτε Επόμενο για να δώσετε την απάντησή σας.'],paperB:'Άνοιγμα του εντύπου για εκτύπωση',
+docIntro:'Το επόμενο βήμα είναι το επίσημο έντυπο PAR-Q+. Το Coach σας δείχνει πώς, ένα βήμα τη φορά.',docLast:'Το έντυπό σας: {r}, {d}.',docNeed:'Συμπληρώστε πρώτα το έντυπο ή αγγίξτε «Το έχω ήδη συμπληρώσει».',docB:'Συμπλήρωση του εντύπου, βήμα βήμα'},
 su:{newH:'Νέο: ρύθμιση 2 λεπτών',newP:'Λίγες ερωτήσεις προσαρμόζουν το πρόγραμμα σε εσάς. Οι αριθμοί και το ιστορικό σας μένουν ως έχουν.',startSu:'Έναρξη ρύθμισης',notNow:'Όχι τώρα',
 firstH:'Ξεκινήστε με μια ρύθμιση 2 λεπτών',firstP:'Λίγες ερωτήσεις για την υγεία, το σώμα και τον στόχο σας. Μετά η εφαρμογή διαλέγει το σωστό επίπεδο για εσάς.',skip:'Παράλειψη, πάμε στην ημέρα τεστ',
 step:'Ρύθμιση, βήμα {s} από {n}',next:'Επόμενο',back:'Πίσω',yes:'Ναι',no:'Όχι',answerAll:'Απαντήστε σε όλες τις ερωτήσεις για να συνεχίσετε.',
@@ -476,6 +536,8 @@ function render(){
   headerUI();const m=document.getElementById('m');fig=null;
   if(run&&tab==='to'){renderRun();return}
   if(tab==='su'){renderSetup(m);return}
+  if(tab==='pq'&&pq){renderPQ(m);return}
+  if(tab==='pq')tab='to';
   if(tab==='to'){
     const top=topHTML();
     if(!hasTest()){m.innerHTML=top+(!S.setup&&!S.suSkip?`<section class="su1"><h2>${esc(L().su.firstH)}</h2><p>${esc(L().su.firstP)}</p><div class="btns one"><button class="btn" data-act="su-start">${esc(L().su.startSu)}</button><button class="btn sec" data-act="su-skip">${esc(L().su.skip)}</button></div></section>`:'')+`<section><h2>${esc(L().noTest)}</h2><p>${esc(L().noTestP)}</p><div class="btns one"><button class="btn${!S.setup&&!S.suSkip?' sec':''}" id="st">${esc(L().startTest)}</button><button class="btn sec" id="ei">${esc(L().enterInstead)}</button></div></section><section><p class="note warn">${esc(L().safety)}</p><a class="lnk" href="exercises.html">${esc(L().exAll)}</a></section>`;
@@ -494,6 +556,7 @@ function render(){
     const rows=EX.map(e=>`<div class="ex"><label for="n-${e.id}">${esc(nm(e))} (${e.hold?esc(L().sec):esc(L().reps)})</label><input id="n-${e.id}" type="number" inputmode="numeric" min="0" max="300" value="${esc(S.test?S.test[e.id]??'':'')}"><select id="v-${e.id}" aria-label="${esc(nm(e))}">${['e','s','h'].map(k=>`<option value="${k}"${S.ver[e.id]===k?' selected':''}>${esc(T[lang].ver[k])}: ${esc(e.v[lang][k])}</option>`).join('')}</select></div>`).join('');
     m.innerHTML=`<section><h2>${esc(L().numsH)}</h2><p class="muted">${esc(L().numsP)}</p><div>${rows}</div><div class="btns one"><button class="btn" id="sv">${esc(L().save)}</button></div></section>${hasTest()?`<section><h3>${esc(L().targets)}</h3>${targetsTable(S.week)}</section>`:''}
 <section><h3>${esc(L().su.levelH)}</h3><p><b>${esc(S.setup?L().lvl[S.level]:L().su.none)}</b></p>${S.nofloor?`<p class="muted">${esc(L().su.noFloorOn)}</p>`:''}<div class="btns one"><button class="btn sec" data-act="su-start">${esc(S.setup?L().su.redo:L().su.startSu)}</button></div></section>
+<section><h3>${esc(L().pq.myH)}</h3><p>${S.pq&&L().pq.res[S.pq.r]?`<b>${esc(L().pq.res[S.pq.r])}</b> · ${esc(pqDate(S.pq.ts))}`:esc(L().pq.myNone)}</p>${S.pq&&!pqFresh()?`<p class="note warn">${esc(L().pq.myOld)}</p>`:''}<p class="note">${esc(L().pq.myP)}</p><div class="btns one"><button class="btn sec" data-act="pq-start">${esc(L().pq.myB)}</button></div></section>
 <section><h3>${esc(L().daysH)}</h3><p class="muted">${esc(L().daysP)}</p><div class="days">${[1,2,3,4,5,6,0].map(d=>`<button class="btn sec dbt" data-d="${d}" aria-pressed="${(S.days||[]).includes(d)}">${esc(L().dayN[d])}</button>`).join('')}</div></section>
 <section><h3>${esc(L().voiceH)}</h3><p class="muted">${esc(L().voiceP)}</p><label for="vs" style="display:block;font-weight:600;margin-top:10px">${esc(L().vPick)}</label><select id="vs"></select><p class="note" id="vn"></p><p class="note">${esc(L().vHelp)}</p><div class="btns"><button class="btn sec" id="vt">${esc(L().testVoice)}</button><button class="btn sec" id="vo2">${esc(S.voice===false?L().voiceOff:L().voiceOn)}</button></div></section>
 <section><h3>${esc(L().resetH)}</h3><button class="btn sec" id="rs">${esc(L().resetB)}</button></section>`;
@@ -508,7 +571,7 @@ function render(){
   }
   if(tab==='lo'){
     const items=logs.map(x=>{const d=new Date(x.ts),ds=d.toLocaleDateString(lang==='en'?'en-US':'el-GR',{weekday:'short',month:'short',day:'numeric'});
-      const what=x.kind==='t'?(L().testDay+': '+EXALL.filter(e=>x.test&&x.test[e.id]!=null).map(e=>nm(e)+' '+x.test[e.id]).join(', ')):(L().week+' '+x.week+' · '+L().sessionL+' · '+(x.hard?L().hard1:L().good1));
+      const what=x.kind==='pq'?(L().pq.logL+': '+(L().pq.res[x.r]||'')):x.kind==='t'?(L().testDay+': '+EXALL.filter(e=>x.test&&x.test[e.id]!=null).map(e=>nm(e)+' '+x.test[e.id]).join(', ')):(L().week+' '+x.week+' · '+L().sessionL+' · '+(x.hard?L().hard1:L().good1));
       return `<li><b>${esc(ds)}</b> · ${esc(what)}</li>`}).join('');
     m.innerHTML=progressHTML()+`<section><h2>${esc(L().hist)}</h2>${items?`<ul class="log">${items}</ul>`:`<p class="muted">${esc(L().logEmpty)}</p>`}</section>
 <section><h3>${esc(L().backupH)}</h3><p class="muted">${esc(L().backupP)}</p>${flash?`<p class="ok" role="status">${esc(flash)}</p>`:''}<div class="btns one"><button class="btn sec" id="bx">${esc(L().exportB)}</button><button class="btn sec" id="bi">${esc(L().importB)}</button></div><input type="file" id="bf" hidden></section>`;
@@ -517,6 +580,57 @@ function render(){
     const bf=document.getElementById('bf');document.getElementById('bi').onclick=()=>{bf.value='';bf.click()};bf.onchange=()=>{if(bf.files&&bf.files[0])importBackup(bf.files[0])};
   }
 }
+/* ---------- PAR-Q+ form guide (answers stay in the form; Coach keeps only the result and date) ---------- */
+const PQ_PDF='https://eparmedx.com/wp-content/uploads/2025/01/PARQPlus2025Fillable.pdf',PQ_EX='https://eparmedx.com/eparmed-x/';
+const SV=b=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
+const ICO={share:SV('<path d="M18 20h-5v22h22V20h-5"/><path d="M24 6v24M17 13l7-7 7 7"/>'),
+folder:SV('<path d="M5 14v24h38V18H23l-4-4z"/>'),
+kb:SV('<rect x="4" y="13" width="40" height="24" rx="4"/><path d="M11 20h2M18 20h2M25 20h2M32 20h2M11 27h2M35 27h2M17 31h14"/>'),
+home:SV('<rect x="13" y="3" width="22" height="42" rx="5"/><path d="M24 38V20M18 26l6-6 6 6" stroke="#2fa84f"/>'),
+preview:`<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="10" fill="#2f7fe6"/><circle cx="21" cy="21" r="9" fill="none" stroke="#fff" stroke-width="4"/><path d="M28 28l10 10" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>`,
+coach:'<img src="icon-180.png" alt="">',
+form:SV('<rect x="4" y="16" width="30" height="20" rx="3" stroke-dasharray="3 4"/><circle cx="12" cy="26" r="1"/><circle cx="18" cy="26" r="1"/><circle cx="24" cy="26" r="1"/><path d="M31 31l12-16-3-3-12 16-1 4z"/>'),
+tick:SV('<rect x="6" y="10" width="14" height="14" rx="2"/><path d="M9 17l3 3 6-7"/><rect x="28" y="10" width="14" height="14" rx="2"/><text x="13" y="38" font-size="9" fill="currentColor" stroke="none" text-anchor="middle" font-family="system-ui" font-weight="700">YES</text><text x="35" y="38" font-size="9" fill="currentColor" stroke="none" text-anchor="middle" font-family="system-ui" font-weight="700">NO</text>'),
+add:`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#7c7f86"/><path d="M24 14v20M14 24h20" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`,
+pen:SV('<path d="M5 34c6-14 9-14 10-6s5 8 9-2 6-8 7 0 5 5 12-4"/><path d="M6 42h36"/>'),
+drag:SV('<path d="M6 30c4-8 6-8 7-3s3 5 6-1 4-5 5 0"/><path d="M8 40h32" stroke-dasharray="3 3"/><path d="M34 12v16M28 22l6 6 6-6"/>'),
+done:`<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="12" width="44" height="24" rx="12" fill="#2f7fe6"/><path d="M15 24l6 6 12-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`};
+const PQ_STEP={save:1,prev:2,fill:3,sign:4,ans:5};
+let pq=null;
+const pqFresh=()=>S.pq&&Number.isFinite(S.pq.ts)&&Date.now()-S.pq.ts<365*864e5;
+const pqOk=()=>pqFresh()&&['n','f','c'].includes(S.pq.r);
+const pqDate=ts=>new Date(ts).toLocaleDateString(lang==='en'?'en-US':'el-GR',{year:'numeric',month:'short',day:'numeric'});
+function pqKeep(){if(pq)S.pqg={t:Date.now(),g:pq,su:pq.from==='su'?su:null};else delete S.pqg;save()}
+function pqStart(from,pg){pq={pg:pg||'intro',hist:[],from,r:null};tab='pq';pqKeep();render();window.scrollTo(0,0)}
+function pqGo(pg){pq.hist.push(pq.pg);pq.pg=pg;pqKeep();render();window.scrollTo(0,0)}
+function pqSet(r){S.pq={r,ts:Date.now()};pq.r=r;addLog({ts:S.pq.ts,kind:'pq',r})}
+function pqEnd(){const from=pq.from,r=pq.r;pq=null;delete S.pqg;
+  if(from==='su'&&su){if(['n','f','c'].includes(r)){tab='su';su.p++}else{su=null;tab='to'}}else tab=from==='su'?'to':'nu';
+  save();render();window.scrollTo(0,0)}
+const pqList=l=>`<ol class="gl">${l.map(([k,t])=>`<li><span class="ic">${ICO[k]||''}</span><span>${esc(t)}</span></li>`).join('')}</ol>`;
+function renderPQ(m){
+  const P=L().pq,pg=pq.pg,two=(a,b,bp)=>`<div class="btns"><button class="btn sec" data-act="pq-back">${esc(P.back)}</button><button class="btn" data-act="${a}">${esc(b)}</button></div>`+(bp?`<div class="btns one"><button class="btn sec" data-act="pq-paper">${esc(P.stuck)}</button></div>`:'');
+  let h='';const st=PQ_STEP[pg]&&(pg==='save'||pq.hist.includes('save'))?`<p class="muted">${esc(fmt(P.step,{s:PQ_STEP[pg]}))}</p>`:'';
+  if(pg==='intro')h=`<h2>${esc(P.introH)}</h2><p class="big">${esc(P.introP)}</p><ol class="pqr">${P.introL.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p class="note">${esc(P.priv)}</p><p class="note">${esc(P.needP)}</p>${P.lang?`<p class="note">${esc(P.lang)}</p>`:''}
+<div class="btns one"><button class="btn" data-act="pq-go" data-v="save">${esc(P.start)}</button><button class="btn sec" data-act="pq-paper">${esc(P.paper)}</button><button class="btn sec" data-act="pq-go" data-v="ans">${esc(P.already)}</button><button class="btn sec" data-act="pq-back">${esc(P.back)}</button></div>`;
+  if(pg==='save')h=`<h2>${esc(P.saveH)}</h2><p class="big">${esc(P.saveP)}</p>${pqList(P.saveL)}<a class="lnk go" href="${PQ_PDF}" target="_blank" rel="noopener">${esc(P.openB)}</a>`+two('pq-go" data-v="prev',P.saveOk,1);
+  if(pg==='prev')h=`<h2>${esc(P.prevH)}</h2>${pqList(P.prevL)}`+two('pq-go" data-v="fill',P.prevOk,1);
+  if(pg==='fill')h=`<h2>${esc(P.fillH)}</h2>${pqList(P.fillL)}<h3>${esc(P.rulesH)}</h3><ul class="pqr">${P.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`+two('pq-go" data-v="sign',P.fillOk,1);
+  if(pg==='sign')h=`<h2>${esc(P.signH)}</h2>${pqList(P.signL)}`+two('pq-go" data-v="ans',P.signOk,1);
+  if(pg==='paper')h=`<h2>${esc(P.paperH)}</h2><ol class="pqr">${P.paperL.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><a class="lnk" href="${PQ_PDF}" target="_blank" rel="noopener">${esc(P.paperB)}</a>`+two('pq-go" data-v="ans',P.next,0);
+  if(pg==='ans')h=`<h2>${esc(P.ansH)}</h2><p class="big">${esc(P.ansP)}</p><div class="btns one">${['n','f','y'].map(k=>`<button class="btn sec tall" data-act="pq-r" data-v="${k}">${esc(P.ans[k])}</button>`).join('')}</div><p class="note">${esc(P.ansN)}</p><div class="btns one"><button class="btn sec" data-act="pq-back">${esc(P.back)}</button></div>`;
+  if(pg==='ex')h=`<h2>${esc(P.exH)}</h2><p class="big">${esc(P.exP)}</p><a class="lnk go" href="${PQ_EX}" target="_blank" rel="noopener">${esc(P.exB)}</a><div class="btns one" style="margin-top:18px"><button class="btn sec tall" data-act="pq-r" data-v="c">${esc(P.exOk)}</button><button class="btn sec tall" data-act="pq-r" data-v="w">${esc(P.exNo)}</button><button class="btn sec" data-act="pq-back">${esc(P.back)}</button></div>`;
+  if(pg==='end'){const ok=pq.r!=='w';h=`<h2>${esc(ok?P.okH:P.waitH)}</h2><p class="big"><b>${esc(P.res[pq.r])}</b> · ${esc(pqDate(S.pq.ts))}</p><p class="big">${esc(ok?P.okP:P.waitP)}</p>${ok?`<p class="note">${esc(P.valid)}</p>`:''}<div class="btns one"><button class="btn" data-act="pq-end">${esc(pq.from==='su'&&ok?P.cont:P.done)}</button></div>`}
+  m.innerHTML=`<section class="setup">${st}${h}</section>`}
+function pqClick(b){const act=b.dataset.act,v=b.dataset.v;
+  if(act==='pq-start'){pqStart(tab==='su'?'su':'nu',v);return true}
+  if(!pq||!act||!act.startsWith('pq-'))return false;
+  if(act==='pq-go')pqGo(v);
+  else if(act==='pq-paper')pqGo('paper');
+  else if(act==='pq-back'){if(pq.hist.length){pq.pg=pq.hist.pop();pqKeep();render();window.scrollTo(0,0)}else{const f=pq.from;pq=null;delete S.pqg;save();tab=f==='su'&&su?'su':(f==='su'?'to':'nu');render();window.scrollTo(0,0)}}
+  else if(act==='pq-r'){if(v==='y'){pq.r='y';pqGo('ex')}else{pqSet(v);pqGo('end')}}
+  else if(act==='pq-end')pqEnd();
+  return true}
 /* ---------- setup questions (answers stay on this phone) ---------- */
 let su=null;
 function suStart(){const p=S.setup||{};su={p:0,err:'',a:{sf:Array(7).fill(null),age:p.age||'',units:p.units||(lang==='gr'?'m':'us'),hft:p.hft??'',hin:p.hin??'',hcm:p.hcm??'',wlb:p.wlb??'',wkg:p.wkg??'',act:p.act||'',joints:Array.isArray(p.joints)?p.joints.slice():[],floor:p.floor||'',goal:p.goal||'',days:p.days||3}};tab='su';render();window.scrollTo(0,0)}
@@ -534,6 +648,7 @@ function suReasons(){const a=su.a,b=suBody(),r=[],R=L().su.rs;
 function suValid(pg){const a=su.a,U=L().su;
   if(pg==='safe')return a.sf.every(x=>x!==null)?'':U.answerAll;
   if(pg==='about'){if(!a.age||!a.act)return U.answerAll;return suBody().ok?'':U.hwBad}
+  if(pg==='doc')return pqOk()?'':L().pq.docNeed;
   if(pg==='lim')return a.floor?'':U.answerAll;
   if(pg==='goal')return a.goal&&a.days?'':U.answerAll;
   return ''}
@@ -541,9 +656,8 @@ const opt=(k,v,label,on)=>`<button class="btn sec opt" data-k="${k}" data-v="${v
 function renderSetup(m){
   const U=L().su,a=su.a,pages=suPages();if(su.p>=pages.length)su.p=pages.length-1;const pg=pages[su.p];let h='';
   if(pg==='safe')h=`<h2>${esc(U.safeH)}</h2><p class="muted">${esc(U.safeP)}</p>${U.q.map((q,i)=>`<div class="sq"><p>${i+1}. ${esc(q)}</p><div class="yn">${opt('sf'+i,'y',U.yes,a.sf[i]===true)}${opt('sf'+i,'n',U.no,a.sf[i]===false)}</div></div>`).join('')}<p class="note">${esc(U.sick)}</p>`;
-  if(pg==='doc')h=`<h2>${esc(U.docH)}</h2><p>${esc(U.docP)}</p><ul>${a.sf.map((x,i)=>x?`<li>${esc(U.q[i])}</li>`:'').join('')}</ul><ol class="dsteps">${U.docSteps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
-<div class="btns one"><a class="lnk" href="https://eparmedx.com/wp-content/uploads/2025/01/PARQPlus2025Fillable.pdf" target="_blank" rel="noopener">${esc(U.docForm)}</a><a class="lnk" href="https://eparmedx.com/eparmed-x/" target="_blank" rel="noopener">${esc(U.docEx)}</a></div>
-<p class="note">${esc(U.docP2)}</p>${U.docLang?`<p class="note">${esc(U.docLang)}</p>`:''}`;
+  if(pg==='doc'){const P=L().pq;h=`<h2>${esc(U.docH)}</h2><p>${esc(U.docP)}</p><ul>${a.sf.map((x,i)=>x?`<li>${esc(U.q[i])}</li>`:'').join('')}</ul><p class="big">${esc(P.docIntro)}</p>${S.pq&&pqFresh()?`<p class="ok">${esc(fmt(P.docLast,{r:P.res[S.pq.r],d:pqDate(S.pq.ts)}))}</p>`:''}
+<div class="btns one"><button class="btn${pqOk()?' sec':''}" data-act="pq-start">${esc(P.docB)}</button><button class="btn sec" data-act="pq-start" data-v="ans">${esc(P.already)}</button></div>`}
   if(pg==='about')h=`<h2>${esc(U.aboutH)}</h2><h3>${esc(U.ageL)}</h3><div class="opts two">${Object.entries(U.ages).map(([k,v])=>opt('age',k,v,a.age===k)).join('')}</div>
 <h3>${esc(U.unitsL)}</h3><div class="opts two">${opt('units','us',U.us,a.units==='us')}${opt('units','m',U.met,a.units==='m')}</div>
 <h3>${esc(U.hL)}</h3><div class="hw">${a.units==='us'?`<input id="hft" type="number" inputmode="numeric" min="3" max="7" value="${esc(a.hft)}" aria-label="${esc(U.hL+' '+U.ft)}"> ${esc(U.ft)} <input id="hin" type="number" inputmode="numeric" min="0" max="11" value="${esc(a.hin)}" aria-label="${esc(U.hL+' '+U.inch)}"> ${esc(U.inch)}`:`<input id="hcm" type="number" inputmode="numeric" min="100" max="230" value="${esc(a.hcm)}" aria-label="${esc(U.hL)}"> ${esc(U.cm)}`}</div>
@@ -557,7 +671,7 @@ function renderSetup(m){
     h=`<h2>${esc(U.resH)}</h2><p><b>${esc(g?U.recG:U.recS)}</b></p>${g?`<p>${esc(U.why)}</p><ul>${r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p class="muted">${esc(U.sOK)}</p>`}
 <p class="note">${esc(U.gDesc)}</p><p class="note">${esc(U.sDesc)}</p>${nf?`<p class="note">${esc(U.floorSwap)}</p>`:''}${a.goal==='w'||a.goal==='m'?`<p class="note">${esc(U.walkTip)}</p>`:''}
 <div class="btns one">${g?`<button class="btn" data-act="su-g">${esc(U.useG)}</button><button class="btn sec" data-act="su-s">${esc(U.useS)}</button>`:`<button class="btn" data-act="su-s">${esc(U.useS)}</button><button class="btn sec" data-act="su-g">${esc(U.useG)}</button>`}</div>`}
-  const nav=pg==='res'?`<div class="btns one"><button class="btn sec" data-act="su-back">${esc(U.back)}</button></div>`:`<div class="btns"><button class="btn sec" data-act="su-back">${esc(U.back)}</button><button class="btn" data-act="su-next">${esc(pg==='doc'?U.docOk:U.next)}</button></div>`;
+  const nav=pg==='res'||(pg==='doc'&&!pqOk())?`<div class="btns one"><button class="btn sec" data-act="su-back">${esc(U.back)}</button></div>`:`<div class="btns"><button class="btn sec" data-act="su-back">${esc(U.back)}</button><button class="btn" data-act="su-next">${esc(U.next)}</button></div>`;
   m.innerHTML=`<section class="setup"><p class="muted">${esc(fmt(U.step,{s:su.p+1,n:pages.length}))}</p>${h}${su.err?`<p class="err" role="alert">${esc(su.err)}</p>`:''}${nav}</section>`;
   for(const id of ['hft','hin','hcm','wlb','wkg']){const el=document.getElementById(id);if(el)el.oninput=()=>{a[id]=el.value;su.err=''}}
 }
@@ -572,6 +686,7 @@ function suApply(level){
 document.getElementById('m').addEventListener('click',e=>{
   const b=e.target.closest('[data-act],[data-k]');if(!b)return;
   const act=b.dataset.act;
+  if(act&&act.startsWith('pq-')&&pqClick(b))return;
   if(act==='su-start'){suStart();return}
   if(act==='su-skip'){S.suSkip=true;save();render();return}
   if(!su)return;
@@ -586,11 +701,12 @@ document.getElementById('m').addEventListener('click',e=>{
   if(act==='su-g'||act==='su-s')suApply(act==='su-g'?'g':'s');
 });
 
-const setTab=t=>{tab=t;render()};
+const setTab=t=>{if(tab==='pq'&&t!=='pq'){pq=null;delete S.pqg;save()}tab=t;render()};
 document.getElementById('tTo').onclick=()=>setTab('to');document.getElementById('tNu').onclick=()=>setTab('nu');document.getElementById('tLo').onclick=()=>setTab('lo');
 const setLang=l=>{lang=l;S.lang=l;save();if(run){const keep=run.i,res=run.res;run.steps=run.mode==='test'?testSteps():sessionSteps();run.res=res;run.i=Math.min(keep,run.steps.length-1);run.on=false}render()};
 document.getElementById('len').onclick=()=>setLang('en');document.getElementById('lgr').onclick=()=>setLang('gr');
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&run)wake(true)});
+if(S.pqg&&S.pqg.g&&Date.now()-S.pqg.t<3*3600e3){pq=S.pqg.g;if(S.pqg.su){su=S.pqg.su}tab='pq'}else if(S.pqg){delete S.pqg;save()}
 render();
 requestAnimationFrame(tick);
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
