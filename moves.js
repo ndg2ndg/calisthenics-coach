@@ -293,6 +293,9 @@ window.CCMoves = (() => {
     const m = M[id]; if (!m) return null;
     const L = Object.assign({}, BASE, m.len || {}), k = m.k, n = k.length, total = k.reduce((s, x) => s + x.d, 0);
     const g = root.querySelector('.fig'), face = m.face || 1, view = m.view ? 1 : 0, els = [];
+    // Start from an empty figure: when a step restarts its animation (the rep count starting), the old
+    // figure must go, or it stays frozen behind the new one.
+    if (g) while (g.firstChild) g.removeChild(g.firstChild);
     let t = 0, last = -1;
     function draw() {
       if (!g) return;
@@ -303,6 +306,9 @@ window.CCMoves = (() => {
         if (!e || e.tagName !== tag) { e = document.createElementNS('http://www.w3.org/2000/svg', tag); if (els[x]) g.replaceChild(e, els[x]); else g.appendChild(e); els[x] = e }
         for (const a in at) e.setAttribute(a, at[a]);
       });
+      // A pose can have fewer parts than the last one (e.g. a foot or face detail): remove the leftovers,
+      // or they stay drawn where they were.
+      while (els.length > parts.length) { const e = els.pop(); if (e.parentNode === g) g.removeChild(e) }
       if (phaseEl && j !== last) { last = j; phaseEl.textContent = k[j].p[getLang() === 'gr' ? 1 : 0] }
     }
     draw();
