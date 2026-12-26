@@ -58,7 +58,7 @@ th:first-child,td:first-child{text-align:left;white-space:normal}
 .big small{font-size:.4em;font-weight:600;margin-left:6px}
 svg{width:100%;height:auto;display:block;max-height:34vh}
 .phase{color:var(--acc);font-weight:600;text-align:center;min-height:1.5em}
-.cue{text-align:center;color:var(--soft)}
+.cue{text-align:center;color:var(--soft)}.tline{font-size:19px;line-height:1.35;font-weight:600;text-align:center;margin:8px 0}
 .week{display:flex;gap:6px;margin:8px 0 4px}
 .week span{flex:1;height:10px;border-radius:5px;background:var(--line)}
 .week span.on{background:var(--acc)}
@@ -143,14 +143,17 @@ levelH:'Your level',redo:'Redo setup',none:'Not set up yet',noFloorOn:'Floor mov
 progH:'Your progress',thisWeek:'This week',ofThree:'{d} of 3 workouts',streak:'Weeks in a row with all 3 workouts',total:'Workouts done',testsH:'Test day results',firstT:'First test',lastT:'Latest test',change:'Change',retestLater:'Your gains show here after the retest at the end of week 4.',trainToday:'Training day today',restToday:'Rest day today. Next workout: {d}',restNone:'Rest day today',daysH:'Training days',daysP:'Pick the days you plan to train. 3 days with a rest day between works best.',dayN:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mWeek:'Week {w} done. Well done!',mAll:'All 4 weeks done. Great work!',mBeat:'New best: {x}',
 enc:{set:['Good set','Nice work','Strong set','Well done','That is the way'],mid:['Halfway there','Halfway through the round, keep going','Half done, stay strong'],last:['Last round. Strong finish','Last round, you have got this','Final round, finish strong'],finish:['Great session','You showed up and did the work','Another one done']},
 week:'Week',of:'of',session:'Session',cycle:'Cycle',
-noTest:'Start with the test day',noTestP:'You do each exercise once for as many clean reps as you can, so the app can set your targets. It takes about 20 minutes.',
+noTest:'Start with the test day',noTestP:'You do each exercise once for as many clean reps as you can, so the app can set your targets. It takes about {m} minutes.',
 startTest:'Start test day',enterInstead:'I already have my numbers',
 todayIs:'Today: week {w}, session {s} of 3',retestIs:'Today: week 4 retest',
 plan:'{n} rounds of 6 exercises, about 25 minutes',start:'Start workout',
 targets:'Your targets this week',reps:'reps',sec:'sec',
 next:'Next',done:'Done',back:'Back',skip:'Skip',startT:'Start',end:'End workout',endQ:'End this workout? It will not be logged.',yes:'Yes, end it',no:'Keep going',
 warm:'Warm-up',march:'March in place',slow5:'5 slow reps',round:'Round {r} of {n}',restB:'Rest between rounds',restS:'Short rest',getready:'Get ready',cool:'Cool-down',sides:'Switch sides at halfway',
-testOf:'Test',maxReps:'Count your clean reps, then type the number',maxHold:'Press Start, hold as long as you can with a straight body, press Stop',stop:'Stop',saveNext:'Save and next',testRest:'Rest before the next test',
+testOf:'Test',tdH:'Test day: what happens',tdP:'The test finds your starting numbers. The app then sets your workouts from them.',
+tdParts:['Warm-up, about {w} minutes: march in place, then {k} easy moves. The app counts for you.','The test, about {x} minutes: {n} exercises, once each. Do as many as you can with good form, then type your number. You rest {r} minutes between exercises.','Cool-down, about {c} minutes: {q} gentle stretches.'],
+tdAll:'About {t} minutes in all. You can tap Back or End workout at any time.',tdGo:'Start the warm-up',tdNot:'Not now',
+tLine:'Test {i} of {n}: do as many as you can with good form, then type your number.',tLineH:'Test {i} of {n}: tap Start, hold as long as you can with a straight body, then tap Stop.',maxReps:'Count your clean reps, then type the number',maxHold:'Press Start, hold as long as you can with a straight body, press Stop',stop:'Stop',saveNext:'Save and next',testRest:'Rest before the next test',
 finish:'Workout finished',howFelt:'How did it go?',good:'All sets clean, no joint pain',hard:'Too hard, or a joint hurt',
 weekDone:'Week {w} is done',moveOn:'Move to week {n}',repeat:'Repeat week {w}',sugRepeat:'You marked a session too hard this week, so repeating it is the safer choice.',sugMove:'Every session went well, so you can move on.',
 testSaved:'Your numbers are saved. Week 1 starts with your next workout.',
@@ -219,14 +222,17 @@ levelH:'Το επίπεδό σας',redo:'Νέα ρύθμιση',none:'Δεν έ
 progH:'Η πρόοδός σας',thisWeek:'Αυτή την εβδομάδα',ofThree:'{d} από 3 προπονήσεις',streak:'Συνεχόμενες εβδομάδες με 3 προπονήσεις',total:'Προπονήσεις συνολικά',testsH:'Αποτελέσματα τεστ',firstT:'Πρώτο τεστ',lastT:'Τελευταίο τεστ',change:'Διαφορά',retestLater:'Τη βελτίωσή σας θα τη δείτε εδώ μετά το νέο τεστ στο τέλος της 4ης εβδομάδας.',trainToday:'Σήμερα είναι μέρα προπόνησης',restToday:'Σήμερα ξεκούραση. Επόμενη προπόνηση: {d}',restNone:'Σήμερα ξεκούραση',daysH:'Μέρες προπόνησης',daysP:'Διαλέξτε τις μέρες που θα προπονείστε. 3 μέρες με μια μέρα ξεκούραση ανάμεσα είναι το καλύτερο.',dayN:['Κυρ','Δευ','Τρί','Τετ','Πέμ','Παρ','Σάβ'],mWeek:'Η εβδομάδα {w} τελείωσε. Μπράβο!',mAll:'Τελειώσατε και τις 4 εβδομάδες. Εξαιρετικά!',mBeat:'Νέο ρεκόρ: {x}',
 enc:{set:['Ωραίο σετ','Μπράβο','Δυνατό σετ','Πολύ καλά','Έτσι μπράβο'],mid:['Στη μέση του γύρου','Μισός γύρος, συνεχίστε','Στα μισά, δυνατά'],last:['Τελευταίος γύρος, δυνατό φινάλε','Τελευταίος γύρος, το έχετε','Τελευταίος γύρος, τελειώστε δυνατά'],finish:['Εξαιρετική προπόνηση','Ήρθατε και την κάνατε','Άλλη μία ολοκληρώθηκε']},
 week:'Εβδομάδα',of:'από',session:'Προπόνηση',cycle:'Κύκλος',
-noTest:'Ξεκινήστε με την ημέρα τεστ',noTestP:'Κάνετε κάθε άσκηση μία φορά για όσες σωστές επαναλήψεις μπορείτε, ώστε η εφαρμογή να βάλει τους στόχους σας. Διαρκεί περίπου 20 λεπτά.',
+noTest:'Ξεκινήστε με την ημέρα τεστ',noTestP:'Κάνετε κάθε άσκηση μία φορά για όσες σωστές επαναλήψεις μπορείτε, ώστε η εφαρμογή να βάλει τους στόχους σας. Διαρκεί περίπου {m} λεπτά.',
 startTest:'Έναρξη τεστ',enterInstead:'Έχω ήδη τους αριθμούς μου',
 todayIs:'Σήμερα: εβδομάδα {w}, προπόνηση {s} από 3',retestIs:'Σήμερα: νέο τεστ 4ης εβδομάδας',
 plan:'{n} γύροι με 6 ασκήσεις, περίπου 25 λεπτά',start:'Έναρξη προπόνησης',
 targets:'Οι στόχοι σας αυτή την εβδομάδα',reps:'επαν.',sec:'δευτ.',
 next:'Επόμενο',done:'Έγινε',back:'Πίσω',skip:'Παράλειψη',startT:'Έναρξη',end:'Τέλος προπόνησης',endQ:'Να τελειώσει η προπόνηση; Δεν θα καταγραφεί.',yes:'Ναι, τέλος',no:'Συνέχεια',
 warm:'Προθέρμανση',march:'Βάδισμα επί τόπου',slow5:'5 αργές επαναλήψεις',round:'Γύρος {r} από {n}',restB:'Ξεκούραση ανάμεσα στους γύρους',restS:'Μικρή ξεκούραση',getready:'Ετοιμαστείτε',cool:'Αποθεραπεία',sides:'Αλλάξτε πλευρά στη μέση',
-testOf:'Τεστ',maxReps:'Μετρήστε τις σωστές επαναλήψεις και γράψτε τον αριθμό',maxHold:'Πατήστε Έναρξη, κρατήστε όσο μπορείτε με ίσιο σώμα, πατήστε Στοπ',stop:'Στοπ',saveNext:'Αποθήκευση και επόμενο',testRest:'Ξεκούραση πριν το επόμενο τεστ',
+testOf:'Τεστ',tdH:'Ημέρα τεστ: τι θα γίνει',tdP:'Το τεστ βρίσκει τους αριθμούς σας για αρχή. Μετά η εφαρμογή φτιάχνει τις προπονήσεις σας από αυτούς.',
+tdParts:['Ζέσταμα, περίπου {w} λεπτά: βάδισμα επί τόπου και μετά {k} εύκολες κινήσεις. Η εφαρμογή μετρά για εσάς.','Το τεστ, περίπου {x} λεπτά: {n} ασκήσεις, μία φορά η καθεμία. Κάντε όσες μπορείτε σωστά και μετά γράψτε τον αριθμό σας. Ξεκουράζεστε {r} λεπτά ανάμεσα στις ασκήσεις.','Αποθεραπεία, περίπου {c} λεπτά: {q} ήπιες διατάσεις.'],
+tdAll:'Περίπου {t} λεπτά συνολικά. Μπορείτε να πατήσετε Πίσω ή Τέλος προπόνησης όποτε θέλετε.',tdGo:'Έναρξη ζεστάματος',tdNot:'Όχι τώρα',
+tLine:'Τεστ {i} από {n}: κάντε όσες μπορείτε σωστά και μετά γράψτε τον αριθμό σας.',tLineH:'Τεστ {i} από {n}: πατήστε Έναρξη, κρατήστε όσο μπορείτε με ίσιο σώμα και μετά πατήστε Στοπ.',maxReps:'Μετρήστε τις σωστές επαναλήψεις και γράψτε τον αριθμό',maxHold:'Πατήστε Έναρξη, κρατήστε όσο μπορείτε με ίσιο σώμα, πατήστε Στοπ',stop:'Στοπ',saveNext:'Αποθήκευση και επόμενο',testRest:'Ξεκούραση πριν το επόμενο τεστ',
 finish:'Η προπόνηση τελείωσε',howFelt:'Πώς πήγε;',good:'Όλα τα σετ σωστά, χωρίς πόνο σε άρθρωση',hard:'Πολύ δύσκολο, ή πόνεσε άρθρωση',
 weekDone:'Η εβδομάδα {w} τελείωσε',moveOn:'Πάμε στην εβδομάδα {n}',repeat:'Επανάληψη εβδομάδας {w}',sugRepeat:'Σημειώσατε μια προπόνηση ως πολύ δύσκολη, οπότε η επανάληψη είναι η πιο ασφαλής επιλογή.',sugMove:'Όλες οι προπονήσεις πήγαν καλά, μπορείτε να προχωρήσετε.',
 testSaved:'Οι αριθμοί σας αποθηκεύτηκαν. Η 1η εβδομάδα ξεκινά με την επόμενη προπόνηση.',
@@ -385,9 +391,12 @@ function sessionSteps(){
   }
   return s.concat(coolSteps(),[{k:'finish'}]);
 }
+const TEST_REST=150;
+function testMins(){const wsec=120+WARM.length*5*4,tsec=EX.length*60+(EX.length-1)*TEST_REST,csec=COOL.length*60;
+  const w=Math.round(wsec/60),x=Math.floor(tsec/60),c=Math.round(csec/60);return {w,x,c,t:w+x+c,k:WARM.length,n:EX.length,q:COOL.length}}
 function testSteps(){
-  const s=warmSteps();
-  EX.forEach((e,i)=>{s.push({k:e.hold?'thold':'treps',ex:e.id,title:nm(e),sub:L().testOf+' '+(i+1)+' '+L().of+' '+EX.length,cue:e.v[lang][S.ver[e.id]]+'. '+(e.hold?L().maxHold:L().maxReps),fig:e.id,voice:nm(e)});if(i<EX.length-1)s.push({k:'timer',title:L().testRest,sub:L().testOf,secs:150,rest:1,nextName:nm(EX[i+1])})});
+  const s=[{k:'tintro'}].concat(warmSteps());
+  EX.forEach((e,i)=>{s.push({k:e.hold?'thold':'treps',ex:e.id,title:nm(e),sub:L().testOf+' '+(i+1)+' '+L().of+' '+EX.length,tline:fmt(e.hold?L().tLineH:L().tLine,{i:i+1,n:EX.length}),cue:e.v[lang][S.ver[e.id]],fig:e.id,voice:nm(e)});if(i<EX.length-1)s.push({k:'timer',title:L().testRest,sub:L().testOf,secs:TEST_REST,rest:1,nextName:nm(EX[i+1])})});
   return s.concat(coolSteps(),[{k:'tfinish'}]);
 }
 const isRetest=()=>S.week===4&&S.done===2;
@@ -467,6 +476,10 @@ function renderRun(){
     const fin=hard=>{addLog({ts:Date.now(),kind:'s',week:S.week,cycle:S.cycle,hard});S.done++;if(hard)S.hard=true;if(S.week<4&&S.done===3){mile=fmt(L().mWeek,{w:S.week});say(mile)}save();run=null;wake(false);render()};
     document.getElementById('fg').onclick=()=>fin(false);document.getElementById('fh').onclick=()=>fin(true);return;
   }
+  if(st.k==='tintro'){const T=testMins(),r=TEST_REST%60===30?Math.floor(TEST_REST/60)+'½':String(Math.round(TEST_REST/60));
+    m.innerHTML=`<section class="player"><h2>${esc(L().tdH)}</h2><p class="bt">${esc(L().tdP)}</p><ol class="pqr">${L().tdParts.map(x=>`<li>${esc(fmt(x,{w:T.w,k:T.k,x:T.x,n:T.n,r,c:T.c,q:T.q}))}</li>`).join('')}</ol><p class="bt"><b>${esc(fmt(L().tdAll,{t:T.t}))}</b></p><p class="note warn">${esc(L().safety)}</p><div class="btns one"><button class="btn" id="tg">${esc(L().tdGo)}</button><button class="btn sec" id="tn">${esc(L().tdNot)}</button></div></section>`;
+    document.getElementById('tg').onclick=()=>stepTo(run.i+1);document.getElementById('tn').onclick=endRun;return;
+  }
   if(st.k==='tfinish'){
     const r=run.res,EXs=EX.map(e=>`<tr><td>${esc(nm(e))}</td><td>${esc(r[e.id]??'')} ${e.hold?esc(L().sec):esc(L().reps)}</td></tr>`).join('');
     m.innerHTML=`<section class="player"><h2>${esc(L().finish)}</h2><div class="tw"><table><tbody>${EXs}</tbody></table></div><p>${esc(L().testSaved)}</p><div class="btns one"><button class="btn" id="tf">${esc(L().done)}</button></div></section>`;
@@ -483,7 +496,7 @@ function renderRun(){
   m.innerHTML=`<section class="player"><div class="bar"><i style="width:${pct}%"></i></div>
 <div class="stepn">${esc(st.sub||'')}</div><h2>${esc(st.title)}</h2>
 ${st.fig?`<div id="fg">${figSVG(st.fig)}</div><div class="phase" id="ph"></div>`:''}
-${body}${showCue?`<p class="cue">${esc(st.cue)}</p>`:''}
+${st.tline?`<p class="tline">${esc(st.tline)}</p>`:''}${body}${showCue?`<p class="cue">${esc(st.cue)}</p>`:''}
 ${st.rest&&st.nextName?`<p class="cue">${esc(L().voice.next+st.nextName)}</p>`:''}
 <div class="btns${st.k==='reps'&&COUNT[st.fig]?' three':''}">${btns}</div></section>
 <section><div class="btns"><button class="btn sec" id="vo">${esc(S.voice===false?L().voiceOff:L().voiceOn)}</button><button class="btn sec" id="en">${esc(L().end)}</button></div><p class="note">${esc(L().screen)}</p>${st.k==='reps'&&COUNT[st.fig]?`<p class="note">${esc(L().tempo)}</p>`:''}</section>`;
@@ -540,13 +553,13 @@ function render(){
   if(tab==='pq')tab='to';
   if(tab==='to'){
     const top=topHTML();
-    if(!hasTest()){m.innerHTML=top+(!S.setup&&!S.suSkip?`<section class="su1"><h2>${esc(L().su.firstH)}</h2><p>${esc(L().su.firstP)}</p><div class="btns one"><button class="btn" data-act="su-start">${esc(L().su.startSu)}</button><button class="btn sec" data-act="su-skip">${esc(L().su.skip)}</button></div></section>`:'')+`<section><h2>${esc(L().noTest)}</h2><p>${esc(L().noTestP)}</p><div class="btns one"><button class="btn${!S.setup&&!S.suSkip?' sec':''}" id="st">${esc(L().startTest)}</button><button class="btn sec" id="ei">${esc(L().enterInstead)}</button></div></section><section><p class="note warn">${esc(L().safety)}</p><a class="lnk" href="exercises.html">${esc(L().exAll)}</a></section>`;
+    if(!hasTest()){m.innerHTML=top+(!S.setup&&!S.suSkip?`<section class="su1"><h2>${esc(L().su.firstH)}</h2><p>${esc(L().su.firstP)}</p><div class="btns one"><button class="btn" data-act="su-start">${esc(L().su.startSu)}</button><button class="btn sec" data-act="su-skip">${esc(L().su.skip)}</button></div></section>`:'')+`<section><h2>${esc(L().noTest)}</h2><p>${esc(fmt(L().noTestP,{m:testMins().t}))}</p><div class="btns one"><button class="btn${!S.setup&&!S.suSkip?' sec':''}" id="st">${esc(L().startTest)}</button><button class="btn sec" id="ei">${esc(L().enterInstead)}</button></div></section><section><p class="note warn">${esc(L().safety)}</p><a class="lnk" href="exercises.html">${esc(L().exAll)}</a></section>`;
       document.getElementById('st').onclick=()=>startRun('test');document.getElementById('ei').onclick=()=>{tab='nu';render()};return}
     if(S.week<4&&S.done>=3){
       m.innerHTML=top+`<section><h2>${esc(fmt(L().weekDone,{w:S.week}))}</h2><p>${esc(S.hard?L().sugRepeat:L().sugMove)}</p><div class="btns one"><button class="btn${S.hard?' sec':''}" id="mv">${esc(fmt(L().moveOn,{n:S.week+1}))}</button><button class="btn${S.hard?'':' sec'}" id="rp">${esc(fmt(L().repeat,{w:S.week}))}</button></div></section>`;
       document.getElementById('mv').onclick=()=>{S.week++;S.done=0;S.hard=false;save();render()};
       document.getElementById('rp').onclick=()=>{S.done=0;S.hard=false;save();render()};return}
-    if(isRetest()){m.innerHTML=top+`<section><h2>${esc(L().retestIs)}</h2><p>${esc(L().noTestP)}</p><div class="btns one"><button class="btn" id="st">${esc(L().startTest)}</button></div></section>`;document.getElementById('st').onclick=()=>startRun('test');return}
+    if(isRetest()){m.innerHTML=top+`<section><h2>${esc(L().retestIs)}</h2><p>${esc(fmt(L().noTestP,{m:testMins().t}))}</p><div class="btns one"><button class="btn" id="st">${esc(L().startTest)}</button></div></section>`;document.getElementById('st').onclick=()=>startRun('test');return}
     const W=WEEKS[S.week-1];
     m.innerHTML=top+`<section><h2>${esc(fmt(L().todayIs,{w:S.week,s:S.done+1}))}</h2><div class="week">${[1,2,3,4].map(i=>`<span class="${i<=S.week?'on':''}"></span>`).join('')}</div><p class="muted">${esc(fmt(L().plan,{n:W.sets}))}</p><div class="btns one"><button class="btn" id="st">${esc(L().start)}</button></div></section>
 <section><h3>${esc(L().targets)}</h3>${targetsTable(S.week)}</section><section><p class="note warn">${esc(L().safety)}</p><p class="note">${esc(L().screen)}</p><p class="note">${esc(L().saveLocal)}</p></section><section><a class="lnk" href="exercises.html">${esc(L().exAll)}</a></section>`;
